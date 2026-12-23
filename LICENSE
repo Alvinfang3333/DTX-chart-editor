@@ -1,0 +1,33 @@
+MIT License (with Attribution Requirement)
+
+Copyright (c) 2026 一條海參
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+Attribution requirement: the author attribution shown by the Software (the
+author name "一條海參" displayed in the main window header and window title)
+must be kept, visible and unaltered in every copy, modified version and
+derivative work. It must not be removed, hidden, replaced or renamed.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+中文說明（以上英文為準）：
+本軟體以 MIT 授權釋出，可自由使用、修改、再發布，但必須：
+1. 保留上方版權聲明與本授權文字；
+2. 保留軟體畫面上的作者署名「一條海參」（主視窗右上角與視窗標題），
+   在任何複製、修改或衍生版本中都不得刪除、隱藏、替換或更名。

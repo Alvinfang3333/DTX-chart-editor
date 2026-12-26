@@ -1,0 +1,45 @@
+# Runtime logs (may contain local paths)
+Logs/
+*.log
+*.jsonl
+
+# Per-user settings written by the editor
+UiLanguage.txt
+FFmpeg_Path.txt
+BGM_BPM_Tags.txt
+ProjectFolder.txt
+DTXMania_Path.txt
+DTXMania_Programs.txt
+AutoBackup.txt
+SoundPanel.txt
+Waveform.txt
+WaveformRefs.txt
+LaneLayout.txt
+Recovery/
+
+# Third-party binaries: not redistributed in this repo
+ffmpeg.exe
+ffprobe.exe
+Lib/*.dll
+
+# Chart side files and backups the editor creates next to charts
+*.bak
+*.marks.txt
+*.bgmcut.txt
+*.anchors.txt
+*.quickslots.txt
+*.bpm.txt
+_editor/
+._dtx_preview.dtx
+
+# Personal / archive material
+_archive/
+Docs/_archive/
+Test_Project/
+*.zip
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

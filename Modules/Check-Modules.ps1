@@ -23,7 +23,7 @@ try {
   }
   Log 'RENDERER_COMPILE_OK'
   $naudio=Join-Path $root 'Lib\NAudio.dll'
-  if(-not (Test-Path -LiteralPath $naudio)){throw '找不到 Lib\NAudio.dll。先執行 安裝_NAudio.bat'}
+  if(-not (Test-Path -LiteralPath $naudio)){throw '找不到 Lib\NAudio.dll。請重新完整解壓縮 ZIP（NAudio.dll 隨 ZIP 附帶）。'}
   $asm=[Reflection.Assembly]::LoadFrom($naudio)
   if($asm.GetName().Name -ne 'NAudio'){throw 'NAudio.dll 不是有效的 NAudio 組件'}
   Log ('NAUDIO_OK '+$asm.GetName().Version)

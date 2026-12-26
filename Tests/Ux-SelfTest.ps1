@@ -18,7 +18,7 @@ function Fn([string]$name){
 function Log([string]$s){}
 Invoke-Expression (Fn 'Copy-Selection')
 $status=[pscustomobject]@{Text=''}
-$script:channels=@('1A','11','12','13','14','15','16','17','18','19','1B')
+$script:channels=@('1A','11','12','13','14','15','16','17','18','19','1B');$script:laneCount=$script:channels.Count
 $script:laneByChannel=@{};for($li=0;$li -lt $script:channels.Count;$li++){$script:laneByChannel[[string]$script:channels[$li]]=$li}
 Invoke-Expression (Fn 'Get-LaneIndex')   # Copy-Selection stores the lane via Get-LaneIndex
 function N($bar,$num,$den,$ch){[pscustomobject]@{Bar=$bar;Channel=$ch;Numer=$num;Denom=$den;Id='02'}}
@@ -241,7 +241,7 @@ Check ($mainTrim.Contains('x:Name="SnapCombo"') -and $mainTrim.Contains('Get-Tri
 $fnToggle=$ast2.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -in @('Show-BgmTrimDialog','Invoke-TrimExport','Export-TrimmedBgm')},$true)
 Check (-not (($fnToggle | ForEach-Object {$_.Extent.Text}) -match 'Save-UndoState|Complete-UndoState|\$script:events\b|\$script:lines\b')) 'trim dialog/export never touch Undo, notes or DTX lines'
 # ---- one BGM only: "set as BGM" swaps the reference (v0.7.2)
-foreach($fnName in 'Set-BgmSource','Get-ActiveBgmId','Get-BgmNoteIds','Sync-WavReferenceLines','Set-HeaderLine','Get-BgmAdjustMs','MakeNote','Mark-Edited','Add-AudioLibraryFile'){
+foreach($fnName in 'Set-BgmSource','Get-ActiveBgmId','Get-BgmNoteIds','Sync-WavReferenceLines','Set-HeaderLine','Get-BgmAdjustMs','MakeNote','Mark-Edited','Add-AudioLibraryFile','Resolve-BgmDuplicateRefs','Test-SameAudioFile','Get-WavSourceForDedupe','Format-BgmDuplicateNote'){
  $f=$ast2.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $fnName},$true)[0].Extent.Text
  Invoke-Expression $f
 }
@@ -306,7 +306,7 @@ foreach($fnName in 'Copy-BarRange','Get-BarClipboardSpan','Copy-WholeBar','Paste
  $f=$ast2.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $fnName},$true)[0].Extent.Text
  Invoke-Expression $f
 }
-$script:channels=@('1A','11','1B','12','13','14','15','17','16','01','66');$script:displayChannels=@($script:channels)
+$script:channels=@('1A','11','1B','12','13','14','15','17','16','19','01','66');$script:laneCount=$script:channels.Count;$script:displayChannels=@($script:channels)
 $script:selection=New-Object System.Collections.ArrayList;$script:dragSelectionOriginal=@()
 $script:sounds=@{'01'='kick.wav';'02'='snare.wav';'ZZ'='bgm.ogg'};$script:barClipboard=$null;$script:testChoice=-1
 function Show-ChoiceDialog([string]$t,[string]$m,[string[]]$l){return [int]$script:testChoice}

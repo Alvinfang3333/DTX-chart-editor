@@ -29,7 +29,7 @@ Check ($cs.Length -gt 100) 'console guard source found'
 Add-Type -TypeDefinition $cs -ReferencedAssemblies @('WindowsBase','System.dll')
 Check ([bool]('DtxConsoleGuard' -as [type])) 'console guard (close / log off / shut down handler) compiles'
 # recovery round trip with the real functions
-foreach($n in 'Get-RecoveryFile','Write-RecoveryFile','ConvertTo-PlainHashtable','Read-RecoveryState','MakeNote','Assert-EditorSnapshotValid'){Invoke-Expression (Fn $n)}
+foreach($n in 'Get-RecoveryFile','Get-RecoveryJson','Write-RecoveryFile','ConvertTo-PlainHashtable','Read-RecoveryState','MakeNote','Assert-EditorSnapshotValid'){Invoke-Expression (Fn $n)}
 function Log([string]$s){}
 $script:appDir=$tmp;$script:file=Join-Path $tmp 'song\chart.dtx';$script:dirty=$true
 $script:lines=[string[]]@('#TITLE: t','#BPM: 120','#WAV01: kick.wav','#00113: 01010101')

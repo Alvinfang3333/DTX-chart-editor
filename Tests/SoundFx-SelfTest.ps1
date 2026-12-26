@@ -164,18 +164,21 @@ try{
  $script:lines=[string[]]@($script:lines)+'#PREVIEW: pre.wav'
  $other=Join-Path $dir 'bsc.dtx';[IO.File]::WriteAllText($other,"#WAV01: other.wav`r`n#WAV02: ghost.ogg ; missing, played from ghost.wav`r`n#00112: 0102`r`n",[Text.Encoding]::GetEncoding(932))
  $rel=@((Get-FxUnusedScan).Files | ForEach-Object {$_.Rel})
- Check (($rel -contains 'renamed by me.ogg') -and ($rel -contains 'kit\x.wav')) 'any name and subfolders are checked'
+ Check (($rel -notcontains 'renamed by me.ogg') -and ($rel -notcontains 'kit\x.wav')) 'v0.9.5: files this chart never used are not listed (the folder is not walked)'
+ [IO.File]::Copy((Join-Path $dir 'bd.wav'),(Join-Path $dir 'kit\old.wav'));[IO.File]::AppendAllText($chart,"#WAV0Z: kit\old.wav`r`n",[Text.Encoding]::GetEncoding(932))
+ $rel=@((Get-FxUnusedScan).Files | ForEach-Object {$_.Rel})
+ Check ($rel -contains 'kit\old.wav') 'a file the saved chart referred to (now removed in the editor) is listed, subfolder too'
  Check (-not ($rel -match '^_editor\\|^_backup')) '_editor and _backup folders are left alone'
  Check (($rel -notcontains 'pre.wav') -and ($rel -notcontains 'other.wav') -and ($rel -notcontains 'ghost.wav')) '#PREVIEW, other difficulties and the .ogg->.wav fallback count as used'
  Check ($null -eq (Invoke-FxUnusedBeforeSave (Join-Path $tmp 'elsewhere\x.dtx')) -and $null -eq $script:shown) 'Save As into another folder: no question'
  $refs0=$script:sounds.Count;$lines0=$script:lines.Count
  Check ($null -eq (Invoke-FxUnusedBeforeSave $chart) -and $null -ne $script:shown -and $script:sounds.Count -eq $refs0 -and $script:lines.Count -eq $lines0) 'keep all: nothing removed'
- $script:answer=[pscustomobject]@{Ids=@($ra.Id);Files=@((Join-Path $dir 'sn_fx01.ogg'),(Join-Path $dir 'sn_fx02.ogg'),(Join-Path $dir 'kit\x.wav'))}
+ $script:answer=[pscustomobject]@{Ids=@($ra.Id);Files=@((Join-Path $dir 'sn_fx01.ogg'),(Join-Path $dir 'sn_fx02.ogg'),(Join-Path $dir 'kit\old.wav'),(Join-Path $dir 'kit\x.wav'))}
  $picked=@(Invoke-FxUnusedBeforeSave $chart)
- Check ((-not $script:sounds.ContainsKey($ra.Id)) -and @($script:lines | Where-Object {$_ -match ('^#(WAV|VOLUME)'+$ra.Id)}).Count -eq 0 -and $picked.Count -eq 3) 'ticked reference removed from the chart (with its volume line)'
+ Check ((-not $script:sounds.ContainsKey($ra.Id)) -and @($script:lines | Where-Object {$_ -match ('^#(WAV|VOLUME)'+$ra.Id)}).Count -eq 0 -and $picked.Count -eq 4) 'ticked reference removed from the chart (with its volume line)'
  Check ([IO.File]::Exists((Join-Path $dir 'sn_fx01.ogg'))) 'files are not touched before the save'
  $script:recycled.Clear()
- Check ((Remove-FxUnusedFiles $picked) -eq 3 -and -not [IO.File]::Exists((Join-Path $dir 'kit\x.wav')) -and -not [IO.File]::Exists((Join-Path $dir 'sn_fx01.ogg')) -and [IO.File]::Exists((Join-Path $dir 'renamed by me.ogg'))) 'after the save: only the ticked files go to the Recycle Bin'
+ Check ((Remove-FxUnusedFiles $picked) -eq 3 -and [IO.File]::Exists((Join-Path $dir 'kit\x.wav')) -and -not [IO.File]::Exists((Join-Path $dir 'kit\old.wav')) -and -not [IO.File]::Exists((Join-Path $dir 'sn_fx01.ogg')) -and [IO.File]::Exists((Join-Path $dir 'renamed by me.ogg'))) 'after the save: only the ticked files that were offered go to the Recycle Bin (kit\x.wav was never offered)'
  $rd=Invoke-FxCreate 'a' '02' $p
  $fd=Join-Path $dir $rd.File
  Check ((Remove-FxUnusedFiles @($fd)) -eq 0 -and [IO.File]::Exists($fd)) 'a ticked file whose reference was kept is not deleted'
@@ -202,7 +205,7 @@ try{
  $back=Read-FxPreset $pf;Check ($back.Pitch -eq 12 -and $back.Gain -eq 0) 'settings file values clamped'
  [IO.File]::WriteAllText($pf,'{"Type":"other"}');Check (Throws {Read-FxPreset $pf}) 'other JSON refused'
  # ---- 12. wiring
- Check ($appText.Contains('x:Name="SoundFxBtn"') -and $appText.Contains("'DtxmPlayBtn','SoundFxBtn')") -and $appText.Contains('$SoundFxBtn.Add_Click({UiSafe {Show-SoundFxWindow}})')) 'top-right button wired'
+ Check ($appText.Contains('x:Name="SoundFxBtn"') -and ($appText.Contains("'DtxmPlayBtn','SoundFxBtn',") -or $appText.Contains("'DtxmPlayBtn','DtxmPickBtn','SoundFxBtn',")) -and $appText.Contains('$SoundFxBtn.Add_Click({UiSafe {if($script:fxOpen){Close-FxPanel}else{Show-SoundFxWindow}}})')) 'top-right button wired (opens / closes the side panel)'
  Check ($appText.Contains('$fxUnusedFiles=Invoke-FxUnusedBeforeSave $dest') -and $appText.Contains('if($script:saveCommitted -and $fxUnusedFiles){try{[void](Remove-FxUnusedFiles $fxUnusedFiles)}')) 'asked before writing; files removed only after a successful save'
  $lits=@([regex]::Matches($appText.Substring($appText.IndexOf('# ===== v0.9.2: sound adjust'),$appText.IndexOf('function Get-BpmTagMode {')-$appText.IndexOf('# ===== v0.9.2: sound adjust')),"\(T '((?:[^']|'')*)'") | ForEach-Object {$_.Groups[1].Value.Replace("''","'")} | Select-Object -Unique)
  $miss=@($lits | Where-Object {-not $appText.Contains("`n"+$_+"`t")})

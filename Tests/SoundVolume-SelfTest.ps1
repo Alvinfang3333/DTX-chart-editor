@@ -19,7 +19,7 @@ foreach($line in ($txt -split "`n")){
 }
 foreach($name in 'ConvertTo-WavVolume','Get-WavVolumeMap','Set-WavVolumeLine','Get-WavLaneLabel','Get-SoundVolumeRows','Get-ChartAudioIndex','Find-SoundCandidates',
     'Get-ChartRelativePath','Set-SoundRelinkCore','Invoke-SoundRelink','Test-PlainPcmWav','Get-DtxTempoMap','Next-WavId','Get-SoundFilePath','Sync-WavReferenceLines',
-    'Move-WavIdOptions','Assert-SafeWavIdOptionMove','Assert-BgmReferenceEditable','Invoke-VolumeApply','Get-EditorSnapshot','Restore-EditorSnapshot','Assert-EditorSnapshotValid','MakeNote','Gcd',
+    'Move-WavIdOptions','Assert-SafeWavIdOptionMove','Assert-BgmReferenceEditable','Invoke-VolumeApply','Get-EditorSnapshot','Restore-EditorSnapshot','Get-SoundListSignature','Get-ActiveBgmId','Get-BgmNoteIds','Get-BgmProtectedWavIds','Assert-EditorSnapshotValid','MakeNote','Gcd',
     'Brush','Get-VolTicked','Get-EvenVolumes','Set-VolTickAll','Initialize-LoudnessType','New-VolText','New-VolRowUi','Get-VolCurrent','Read-VolBox','Set-VolPending','Update-VolRowLook','Update-VolSummary','Update-VolFilter','Build-VolRows','Set-VolStatus'){Invoke-Expression (Fn $name)}
 $script:total=0
 function Check([bool]$c,[string]$t){if(-not $c){throw ('FAIL: '+$t)};$script:total++;Write-Host ('PASS: '+$t)}

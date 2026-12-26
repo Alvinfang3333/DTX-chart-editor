@@ -32,7 +32,7 @@ function Confirm-XmlImport {$true}
 function Get-XmlImportBgmLine {''}
 function New-Box {[pscustomobject]@{Text='';IsEnabled=$true;IsChecked=$false;SelectedItem=$null;SelectedIndex=-1}}
 foreach($n in 'status','fileLabel','InfoName','SelectedSound','RefIdBox','RefPathBox','UndoBtn','HistoryRedoBtn','ReplaceBtn'){Set-Variable -Name $n -Value (New-Box)}
-$soundList=$null;$window=$null;$HistoryList=$null;$script:lanes=@('LC','HH','LP','SD','HT','BD','LT','FT','CY','BGM','CY2')
+$soundList=$null;$window=$null;$HistoryList=$null;$script:lanes=@('LC','HH','LP','SN','BD','HT','MT','FT','CY','RD','BGM','伴奏')
 $script:laneByChannel=@{};for($i=0;$i -lt $script:channels.Count;$i++){$script:laneByChannel[[string]$script:channels[$i]]=$i};foreach($k in @($script:channelAlias.Keys)){$script:laneByChannel[[string]$k]=$script:laneByChannel[[string]$script:channelAlias[$k]]}
 $script:playbackEditLocked=$false;$script:bgmRefLocked=$false;$script:waveEnabled=$false;$script:quickSlots=@{}
 $script:selection=New-Object System.Collections.ArrayList;$script:anchors=New-Object System.Collections.ArrayList;$script:marks=New-Object System.Collections.ArrayList
@@ -127,7 +127,7 @@ try{
  Clear-Selection;foreach($n in @($script:events|Where-Object {$_.Channel -eq '18'})){[void]$script:selection.Add($n)}
  $before=Get-StateSig;$u0=$script:undoStack.Count
  Check ((Get-DragLaneDelta 85.0 40.0 $script:selection) -eq 2 -and (Get-DragLaneDelta 39.0 40.0 $script:selection) -eq 0 -and (Get-DragLaneDelta (-39.0) 40.0 $script:selection) -eq 0) 'lane drag: needs one whole lane width, then counts whole lanes'
- Check ((Get-DragLaneDelta (-400.0) 40.0 $script:selection) -eq -1 -and (Get-DragLaneDelta 4000.0 40.0 $script:selection) -eq 7) 'lane drag: clamped at LC and CY, never into BGM / 伴奏'
+ Check ([string]$script:channels[$script:drumLaneMax] -eq '19' -and $script:drumLaneMax -eq 9 -and (Get-DragLaneDelta (-400.0) 40.0 $script:selection) -eq -1 -and (Get-DragLaneDelta 4000.0 40.0 $script:selection) -eq 8) 'lane drag: clamped at LC and RD (v0.9.5 ride lane), never into BGM / 伴奏'
  Move-SelectionExact $null 2
  $n=Get-FileNotes
  Check ($n['001|12|0|03'] -eq 1 -and $n['001|12|345600|03'] -eq 1 -and -not $n.ContainsKey('001|12|0|01') -and @($n.Keys|Where-Object {$_ -like '*|18|*'}).Count -eq 0) 'lane drag: open HH notes land on SN as SN notes and replace the SN note in that range'
@@ -139,6 +139,29 @@ try{
  Check ((Get-StateSig) -eq $before) 'no lane change and no vertical change: nothing happens'
  $bgmSel=New-Object System.Collections.ArrayList;[void]$bgmSel.Add((MakeNote 1 '01' 0 1 'ZZ'));[void]$bgmSel.Add((MakeNote 1 '13' 0 1 '05'))
  Check ((Get-DragLaneDelta 200.0 40.0 $bgmSel) -eq 0) 'a selection with a BGM note never moves sideways'
+ # v0.9.5 ride lane: 19 has its own RD lane (right of CY 16). Old charts save back unchanged; RD notes are written on 19;
+ # moving a sound's notes CY <-> RD keeps every note (a taken place stays put), is one undo step and saves what is shown.
+ $p=Open-Text @('#00116: 0A000A00','#00119: 00001B00','#00218: 01','#00319: 1B1B')
+ Check ((Get-LaneIndex '19') -eq 9 -and (Get-LaneIndex '16') -eq 8 -and $script:laneCount -eq 12) 'ride lane: 19 = RD (lane 9), 16 = CY (lane 8)'
+ Check ([Convert]::ToBase64String((Get-DtxSafeSavePlan $p).Bytes) -eq [Convert]::ToBase64String([IO.File]::ReadAllBytes($p))) 'ride lane: an old chart with CY + ride notes saves back byte for byte when nothing was edited'
+ $script:gridSlots=16;$script:beatGrid=$false;$script:selectedWav='1B';$u0=$script:undoStack.Count
+ Set-Note 4 '19' 4 $false;$n=Get-FileNotes
+ Check ($n['004|19|172800|1B'] -eq 1 -and $n['001|16|0|0A'] -eq 1 -and $script:undoStack.Count -eq $u0+1 -and (Test-Save 'place on RD')) 'ride lane: a note placed on the RD lane is saved on channel 19; CY untouched'
+ function Confirm-SoundChannelMove([string]$m){$script:moveAsk=$m;$true}
+ $before=Get-StateSig;$u0=$script:undoStack.Count
+ Move-SoundNotesToChannel '0A' '16' '19';$n=Get-FileNotes
+ Check ($n['001|19|0|0A'] -eq 1 -and $n['001|16|345600|0A'] -eq 1 -and $n['001|19|345600|1B'] -eq 1 -and -not $n.ContainsKey('001|16|0|0A') -and $script:undoStack.Count -eq $u0+1 -and (Test-Save 'move CY to RD')) 'CY -> RD: free places move, a taken place stays on CY, nothing lost, one undo step'
+ Check ($script:moveAsk.Contains('1') -and $script:moveAsk.Contains('Ctrl+Z')) 'CY -> RD: the question says how many stay and that Ctrl+Z undoes it'
+ Undo-LastEdit;Check ((Get-StateSig) -eq $before -and (Test-Save 'undo CY to RD')) 'CY -> RD: Ctrl+Z gives the chart back exactly'
+ $script:prompts.Clear();$sig=Get-StateSig;Move-SoundNotesToChannel '1B' '19' '16'
+ $n=Get-FileNotes;Check ($n['001|19|345600|1B'] -eq 1 -and $n['001|16|345600|0A'] -eq 1 -and $n['003|16|0|1B'] -eq 1 -and $n['003|16|345600|1B'] -eq 1 -and $n['004|16|172800|1B'] -eq 1 -and -not $n.ContainsKey('003|19|0|1B') -and (Test-Save 'move RD to CY')) 'RD -> CY: the notes move back; the one whose CY place is taken stays on RD'
+ Undo-LastEdit;Undo-LastEdit;$null=Open-Text @('#00116: 0A','#00119: 1B');$script:prompts.Clear();$sig=Get-StateSig;Move-SoundNotesToChannel '1B' '19' '16'
+ Check ((Get-StateSig) -eq $sig -and $script:prompts.Count -eq 1 -and $script:prompts[0].Contains('1')) 'nothing can move (every place taken): a message, no change'
+ $null=Open-Text @('#00116: 0A00','#00113: 01')
+ Clear-Selection;foreach($x in @($script:events|Where-Object {$_.Channel -eq '16'})){[void]$script:selection.Add($x)}
+ Check ((Get-DragLaneDelta 45.0 40.0 $script:selection) -eq 1 -and (Get-DragLaneDelta 400.0 40.0 $script:selection) -eq 1) 'CY notes can be dragged one lane right onto RD, never further (BGM / 伴奏)'
+ Move-SelectionExact $null 1;$n=Get-FileNotes
+ Check ($n['001|19|0|0A'] -eq 1 -and -not $n.ContainsKey('001|16|0|0A') -and $n['001|13|0|01'] -eq 1 -and (Test-Save 'drag CY to RD')) 'a CY note dragged onto RD becomes a channel 19 note'
  # two notes at one place (two lines for one lane): another edit in that bar can be saved and keeps both
  $null=Open-Text @('#00212: 01000000','#00212: 02000000','#00212: 00000100');$hit=@($script:events|Where-Object {$_.Numer -eq 1 -and $_.Denom -eq 2})[0]
  Save-UndoState 'x';Remove-HitNoteData $hit;$script:dirty=$true;Complete-UndoState;$n=Get-FileNotes;Check ($n.Count -eq 2 -and $n['002|12|0|01'] -eq 1 -and $n['002|12|0|02'] -eq 1) 'both notes at one place are saved, only the deleted one is gone'

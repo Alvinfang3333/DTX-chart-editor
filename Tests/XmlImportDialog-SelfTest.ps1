@@ -177,7 +177,7 @@ Check ($script:prompt.Contains('選擇 MusicXML') -and $script:events.Count -eq 
 $script:xmlData=$script:xmlData2
 
 # ---------------- F. closing without importing: keep or roll back the dialog's additions
-foreach($n in 'Get-EditorSnapshot','Restore-EditorSnapshot','Assert-EditorSnapshotValid'){Invoke-Expression (Fn $n)}
+foreach($n in 'Get-EditorSnapshot','Restore-EditorSnapshot','Get-SoundListSignature','Assert-EditorSnapshotValid'){Invoke-Expression (Fn $n)}
 function Stop-SoundPreview{};function Clear-Selection{};function Refresh-Sounds{};function Refresh-References{};function Update-EditHistoryUI{}
 $RefIdBox=[pscustomobject]@{Text=''};$RefPathBox=[pscustomobject]@{Text=''}
 Reset-Chart;$script:sourcePaths=@{};$script:pendingSoundCopies=@{};$script:audioLibrary=@{};$script:selectedWav='';$script:selectedRefId='';$script:pendingBgmId=''

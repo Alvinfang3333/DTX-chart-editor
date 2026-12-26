@@ -23,12 +23,13 @@ try{
  Check ($src -match '(?m)^\[void\]\(Initialize-AuthorMark \$window\)') 'Initialize-AuthorMark still runs at startup'
  Check ($src.Substring(0,4000).Contains('AUTHOR ATTRIBUTION NOTICE')) 'attribution notice kept in header'
  # --- version
- Check ($src.Contains('Title="DTX Chart Editor v0.9.2"')) 'window title says v0.9.2'
- Check ($src.Contains('<TextBlock Text=" · v0.9.2"')) 'header label says v0.9.2'
+ Check ($src.Contains('Title="DTX Chart Editor v0.9.5"')) 'window title says v0.9.5'
+ Check ($src.Contains('<TextBlock Text=" · v0.9.5"')) 'header label says v0.9.5'
  # --- DTX encodings untouched: every line that picks a text encoding matches the original editor (reference hash)
  $encRe='(?m)^.*(GetEncoding\(|Encoding\]::(Default|GetEncoding)|-Encoding\s).*$'
  $ea=@([regex]::Matches($src,$encRe) | ForEach-Object {$_.Value.Trim()} | Sort-Object)
- Check ($ea.Count -eq 6 -and (Sha ($ea -join "`n")) -eq '6194DA5171E00CDBF1954A5B2665C0E36D5130F911DB98F0FA5A87999A81C904') ('file encoding lines unchanged ('+$ea.Count+')')
+ # 2026-12-26: only the set.def writer changed (it now reads set.def with Read-SetDefText, keeping UTF-16 and each line ending); the DTX encoding lines are the same
+Check ($ea.Count -eq 5 -and (Sha ($ea -join "`n")) -eq 'AE1A31D130BF7D5DA2ECF9E5838DB6ED617942C33A6AF58762FE6F324509ED9E') ('file encoding lines unchanged ('+$ea.Count+')')
  # --- lookup table + real functions
  $asg=@($ast.FindAll({param($x) $x -is [System.Management.Automation.Language.AssignmentStatementAst] -and $x.Left.Extent.Text -eq '$script:uiTextData'},$true))
  Check ($asg.Count -eq 1) 'one UI text table'

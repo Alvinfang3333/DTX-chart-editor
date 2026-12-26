@@ -21,7 +21,7 @@ try {
            '目前找不到 Lib\NAudio.dll（NAudio 1.10）。'+"`n`n"+
            '完整編輯器仍可啟動、編輯 Note、管理引用及儲存 DTX，但播放功能需要 NAudio。'+"`n`n"+
            '是否現在從 NuGet 官方來源下載並安裝 NAudio 1.10？（選否可先測試編輯功能）',
-           'DTX Chart Editor v0.9.2 — 播放元件', 'YesNo','Question')
+           'DTX Chart Editor v0.9.5 — 播放元件', 'YesNo','Question')
         if($reply -eq [System.Windows.MessageBoxResult]::Yes) {
             try {
                 & (Join-Path $root 'Modules/Install-NAudio.ps1')
@@ -33,7 +33,7 @@ try {
             }
         }
     }
-    Write-LauncherLog 'FULL_EDITOR_START v0.9.2'
+    Write-LauncherLog 'FULL_EDITOR_START v0.9.5'
     & (Join-Path $root 'App/DTXChartEditor.ps1')
     Write-LauncherLog 'FULL_EDITOR_CLOSED'
     exit 0

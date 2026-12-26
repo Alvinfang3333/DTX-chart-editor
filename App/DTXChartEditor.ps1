@@ -1,4 +1,5 @@
 ﻿# DTX Chart Editor v0.4.6 C# playback renderer based on v0.4.4
+# Version 0.9.5 (2026-12-26). Comments marked "v0.9.5" are the changes since v0.9.2.
 # v0.9: UI language switch (繁體中文 / English / 日本語 / 한국어). All UI text goes through T / Convert-UiXaml and the $script:uiTextData table below.
 # Windows PowerShell 5.1 / .NET Framework WPF. Does not connect to the Internet.
 # Orientation: bottom-up; scrollbar position is inverted relative to measure index.
@@ -504,7 +505,7 @@ BGM 已裁切到小節 	The BGM was trimmed to bar 	BGM は小節 	BGM이 마디
 請先從左側選擇有效音效引用；可使用新增音效自動建立引用	Select a valid sound reference on the left first; "Add sound" creates a reference automatically	先に左側で有効なサウンド参照を選んでください。「サウンド追加」で参照を自動作成できます	먼저 왼쪽에서 유효한 사운드 참조를 선택하세요. "사운드 추가"로 참조를 자동으로 만들 수 있습니다
 放置或刪除 Note	Place or delete Note	Note の配置・削除	Note 배치 또는 삭제
 小節 {0:D3} / {1} / {2} / WAV {3}	Bar {0:D3} / {1} / {2} / WAV {3}	小節 {0:D3} / {1} / {2} / WAV {3}	마디 {0:D3} / {1} / {2} / WAV {3}
-高亮	Highlight	ハイライト	강조
+高亮	Hlight	ハイライト	강조
 只高亮 	Highlight only the 	ハイライト対象：	강조할 레인: 
  軌道 (約 10% 不透明度)	 lane (about 10% opacity)	 レーンのみ（不透明度 約 10%）	 레인만(불투명도 약 10%)
 BGM (Channel 01) 已鎖：Note 唯讀	BGM (Channel 01) locked: Notes are read-only	BGM (Channel 01) ロック中：Note は読み取り専用	BGM (Channel 01) 잠김: Note 읽기 전용
@@ -629,14 +630,14 @@ a. 另存新音效並建立引用	a. Save as new sound and add a reference	a. �
 🎚 音效調整	🎚 Sound adjust	🎚 サウンド調整	🎚 사운드 조정
 調整音效的音量、音高、音色、殘響，另存成新音效	Adjust a sound's volume, pitch, tone and reverb and save it as a new sound	サウンドの音量・ピッチ・音色・リバーブを調整し、新しいサウンドとして保存	사운드의 음량, 피치, 음색, 리버브를 조정해 새 사운드로 저장
 存檔前：沒被使用的音效	Before saving: unused sounds	保存前：使われていないサウンド	저장 전: 사용하지 않는 사운드
-存檔前檢查了整個譜面資料夾（包含其他難度的譜面）。下面這些音效目前沒有被使用。預設全部不勾，只會刪除你勾選的；不勾就保留。	The whole chart folder (other difficulties included) was checked before saving. The sounds below are not used. Nothing is ticked; only what you tick is removed, everything else is kept.	保存前に譜面フォルダー全体（他の難易度の譜面を含む）を確認しました。下のサウンドは使われていません。最初はどれもチェックされておらず、チェックしたものだけを削除します。	저장 전에 채보 폴더 전체(다른 난이도 포함)를 확인했습니다. 아래 사운드는 사용되지 않습니다. 처음엔 아무것도 체크되어 있지 않으며 체크한 것만 삭제합니다.
+存檔前檢查了這份譜面用過的音效（也和同資料夾其他難度的譜面比對）。下面這些目前沒有被使用。預設全部不勾，只會刪除你勾選的；不勾就保留。	Before saving, the sounds this chart has used were checked (also against the other charts in the folder). The sounds below are not used. Nothing is ticked; only what you tick is removed, everything else is kept.	保存前に、この譜面が使ったサウンドを確認しました（同じフォルダーの他の難易度の譜面とも照合）。下のサウンドは使われていません。最初はどれもチェックされておらず、チェックしたものだけを削除します。	저장 전에 이 채보가 사용한 사운드를 확인했습니다(같은 폴더의 다른 난이도 채보와도 대조). 아래 사운드는 사용되지 않습니다. 처음엔 아무것도 체크되어 있지 않으며 체크한 것만 삭제합니다.
 ☑ 全部勾選	☑ Tick all	☑ すべてチェック	☑ 모두 체크
 ☐ 全部不勾	☐ Untick all	☐ すべて解除	☐ 모두 해제
 全部保留，直接存檔	Keep all and save	すべて残して保存	모두 남기고 저장
 🗑 刪除勾選的，然後存檔	🗑 Remove ticked, then save	🗑 チェックしたものを削除して保存	🗑 체크한 항목 삭제 후 저장
 已勾選 {0} 項	{0} ticked	{0} 項目をチェック	{0}개 체크됨
 ① 有引用、但譜面上沒有任何 Note（{0} 個）：勾選＝從譜面刪掉這個 #WAV 引用和它的音量設定，不會刪檔案	① Referenced but no Note in the chart ({0}): ticking removes the #WAV reference and its volume setting from the chart; the file is not deleted	① 参照はあるが譜面に Note がない（{0} 個）：チェックすると譜面からこの #WAV 参照と音量設定を削除します。ファイルは削除しません	① 참조는 있지만 채보에 Note가 없음 ({0}개): 체크하면 채보에서 이 #WAV 참조와 음량 설정을 지웁니다. 파일은 지우지 않습니다
-② 資料夾裡沒有任何譜面引用的音效檔（{0} 個）：勾選＝移到資源回收筒	② Sound files in the folder that no chart refers to ({0}): ticking moves them to the Recycle Bin	② どの譜面からも参照されていないフォルダー内のサウンドファイル（{0} 個）：チェックするとごみ箱に移動	② 어떤 채보도 참조하지 않는 폴더의 사운드 파일 ({0}개): 체크하면 휴지통으로 이동
+② 這份譜面的音效檔，已經沒有任何譜面引用（{0} 個）：勾選＝移到資源回收筒	② Sound files of this chart that no chart refers to any more ({0}): ticking moves them to the Recycle Bin	② どの譜面からも参照されなくなったこの譜面のサウンドファイル（{0} 個）：チェックするとごみ箱に移動	② 더 이상 어떤 채보도 참조하지 않는 이 채보의 사운드 파일 ({0}개): 체크하면 휴지통으로 이동
 （只被沒有 Note 的 WAV{0} 引用；上面也勾選它才會刪）	(only used by WAV{0}, which has no Notes; tick it above too to delete)	（Note のない WAV{0} からだけ参照。上でもチェックすると削除されます）	(Note가 없는 WAV{0}만 참조; 위에서도 체크해야 삭제됨)
 存檔前移除沒有 Note 的引用 {0} 個	Remove {0} references without Notes before saving	保存前に Note のない参照を {0} 個削除	저장 전 Note 없는 참조 {0}개 삭제
 收尾速度 %	Tail decay speed %	減衰の速さ %	잔향 감쇠 속도 %
@@ -665,6 +666,47 @@ Note 位置完全照原本的格子（含 1/32、三連音）；BGM 軌不複製
 🎚 音效調整…（WAV{0}）	🎚 Sound adjust…(WAV{0})	🎚 サウンド調整…（WAV{0}）	🎚 음향 조정…(WAV{0})
 找不到音效檔，無法調整	The sound file is missing, so it can't be adjusted	サウンドファイルが見つからないため調整できません	음향 파일을 찾을 수 없어 조정할 수 없습니다
 播放中不能切換波形，請先按「⏸ 暫停」（F3）。	The waveform can't be switched while playing. Press "⏸ Pause" (F3) first.	再生中は波形を切り替えられません。先に「⏸ 一時停止」（F3）を押してください。	재생 중에는 파형을 전환할 수 없습니다. 먼저 "⏸ 일시정지"(F3)를 누르세요.
+⇱ 彈出	⇱ Pop out	⇱ 切り離す	⇱ 분리
+改成獨立的小視窗，可以放在任何地方	Turn it into a separate small window you can put anywhere	別の小さなウィンドウにして、好きな場所に置けます	별도의 작은 창으로 바꿔 원하는 곳에 둘 수 있습니다
+⇲ 放回旁邊	⇲ Dock	⇲ 横に戻す	⇲ 옆에 붙이기
+放回譜面右邊的面板	Put it back in the panel to the right of the chart	譜面の右のパネルに戻します	채보 오른쪽 패널로 되돌립니다
+收起音效調整	Close sound adjust	サウンド調整を閉じる	사운드 조정 닫기
+拖曳調整面板寬度	Drag to change the panel width	ドラッグでパネルの幅を変更	드래그해서 패널 너비 조정
+視窗太窄，音效調整已改成獨立視窗。	The window is too narrow, so sound adjust now opens as a separate window.	ウィンドウが狭いため、サウンド調整を別ウィンドウにしました。	창이 좁아서 사운드 조정을 별도 창으로 바꿨습니다.
+播放中不能試聽，請先按「⏸ 暫停」（F3）。	Can't preview while the chart is playing. Press "⏸ Pause" (F3) first.	再生中は試聴できません。先に「⏸ 一時停止」（F3）を押してください。	재생 중에는 미리 들을 수 없습니다. 먼저 "⏸ 일시정지"(F3)를 누르세요.
+選一個音效來調整（BGM 不列入）。點左側音效清單也會換到那個音效。「音量」就是 DTX 的音量設定；「進階」可以調音高、音色和殘響，調好後另存成新音效，不會動到原本的檔案。	Pick a sound to adjust (BGM is not listed). Clicking a sound in the left list switches to it too. "Volume" is the DTX volume setting; "Advanced" changes pitch, tone and reverb and saves the result as a new sound, leaving the original file unchanged.	調整するサウンドを選びます（BGM は対象外）。左のサウンド一覧をクリックしてもそのサウンドに切り替わります。「音量」は DTX の音量設定です。「詳細」で音程・音色・リバーブを調整し、新しいサウンドとして保存します（元のファイルは変更しません）。	조정할 사운드를 고르세요(BGM 제외). 왼쪽 사운드 목록을 클릭해도 그 사운드로 바뀝니다. "볼륨"은 DTX 볼륨 설정이고, "고급"에서 음높이·음색·리버브를 조정해 새 사운드로 저장합니다(원본 파일은 바뀌지 않음).
+↪ 把 WAV{0} 在 CY 軌的 Note 移到 RD（Ride）軌（{1} 個）	↪ Move WAV{0}'s notes from the CY lane to the RD (ride) lane ({1})	↪ WAV{0} の CY レーンのノートを RD（ライド）レーンへ移動（{1} 個）	↪ WAV{0}의 CY 레인 노트를 RD(라이드) 레인으로 이동({1}개)
+↩ 把 WAV{0} 在 RD 軌的 Note 移回 CY 軌（{1} 個）	↩ Move WAV{0}'s notes from the RD lane back to the CY lane ({1})	↩ WAV{0} の RD レーンのノートを CY レーンへ戻す（{1} 個）	↩ WAV{0}의 RD 레인 노트를 CY 레인으로 되돌리기({1}개)
+把 WAV{0} 的 {1} 個 Note 從 {2} 軌移到 {3} 軌？	Move {1} notes of WAV{0} from the {2} lane to the {3} lane?	WAV{0} のノート {1} 個を {2} レーンから {3} レーンへ移動しますか？	WAV{0}의 노트 {1}개를 {2} 레인에서 {3} 레인으로 옮길까요?
+其中 {0} 個的位置在 {1} 軌已經有 Note，這些會留在原軌，不會被刪掉或覆蓋。	{0} of them are at positions where the {1} lane already has a note; those stay in their lane and nothing is deleted or overwritten.	うち {0} 個は {1} レーンの同じ位置に既にノートがあるため、元のレーンに残します（削除・上書きはしません）。	그중 {0}개는 {1} 레인의 같은 위치에 이미 노트가 있어 원래 레인에 남깁니다(삭제·덮어쓰기 없음).
+可以用 Ctrl+Z 一次復原。	One Ctrl+Z undoes it.	Ctrl+Z で一度に元に戻せます。	Ctrl+Z 한 번으로 되돌릴 수 있습니다.
+移動 Note 到其他軌	Move notes to another lane	ノートを別のレーンへ移動	노트를 다른 레인으로 이동
+沒有可以移動的 Note：{0} 個位置在目標軌都已經有 Note。	No notes can be moved: all {0} positions already have a note in the target lane.	移動できるノートがありません：{0} 個すべて移動先レーンの同じ位置にノートがあります。	옮길 수 있는 노트가 없습니다. {0}개 위치 모두 대상 레인에 이미 노트가 있습니다.
+已把 WAV{0} 的 {1} 個 Note 從 {2} 軌移到 {3} 軌（可 Ctrl+Z）。	Moved {1} notes of WAV{0} from the {2} lane to the {3} lane (Ctrl+Z to undo).	WAV{0} のノート {1} 個を {2} レーンから {3} レーンへ移動しました（Ctrl+Z で元に戻せます）。	WAV{0}의 노트 {1}개를 {2} 레인에서 {3} 레인으로 옮겼습니다(Ctrl+Z로 되돌리기).
+{0} 個因為目標位置已有 Note，留在原軌。	{0} stayed in their lane because the target position already had a note.	{0} 個は移動先に既にノートがあるため元のレーンに残しました。	{0}개는 대상 위치에 이미 노트가 있어 원래 레인에 남았습니다.
+移動 WAV{0} 的 Note：{1} → {2}	Move WAV{0} notes: {1} → {2}	WAV{0} のノートを移動：{1} → {2}	WAV{0} 노트 이동: {1} → {2}
+🥁 匯入／匯出 XML	🥁 Ex/Import XML	🥁 XML 取り込み	🥁 XML 가져오기
+匯入或匯出 XML 鼓譜（MusicXML）。匯入：放進譜面，可用 Ctrl+Z 復原；匯出：另存成新的 .musicxml，不會改動譜面	Import or export an XML drum score (MusicXML). Import: placed on the chart, Ctrl+Z to undo. Export: saved as a new .musicxml file; the chart is not changed	XML ドラム譜（MusicXML）の取り込み・書き出し。取り込み：譜面に配置、Ctrl+Z で元に戻せます。書き出し：新しい .musicxml として保存し、譜面は変更しません	XML 드럼 악보(MusicXML) 가져오기/내보내기. 가져오기: 채보에 배치, Ctrl+Z로 되돌리기. 내보내기: 새 .musicxml 파일로 저장하며 채보는 바뀌지 않습니다
+🥁 匯入 XML…	🥁 Import XML…	🥁 XML を取り込む…	🥁 XML 가져오기…
+📤 匯出 XML…	📤 Export XML…	📤 XML に書き出す…	📤 XML로 내보내기…
+匯出 XML	Export XML	XML 書き出し	XML 내보내기
+把目前譜面的鼓軌匯出成 MusicXML 鼓譜（.musicxml），可以用 MuseScore 等樂譜軟體打開。只會另存新檔，不會改動譜面。	Exports the drum lanes of this chart as a MusicXML drum score (.musicxml) that score programs such as MuseScore can open. Only a new file is written; the chart is not changed.	この譜面のドラムレーンを MusicXML ドラム譜（.musicxml）として書き出します。MuseScore などの楽譜ソフトで開けます。新しいファイルを保存するだけで、譜面は変更しません。	이 채보의 드럼 레인을 MusicXML 드럼 악보(.musicxml)로 내보냅니다. MuseScore 같은 악보 프로그램에서 열 수 있습니다. 새 파일만 저장하며 채보는 바뀌지 않습니다.
+易讀（建議）：對齊到 1/32 和三連音（1/12、1/24、1/48），樂譜軟體看起來最整齊	Readable (recommended): snapped to 1/32 and triplets (1/12, 1/24, 1/48), the tidiest in score programs	読みやすさ優先（おすすめ）：1/32 と 3 連符（1/12・1/24・1/48）に揃え、楽譜ソフトで一番きれいに表示	읽기 쉽게(권장): 1/32과 셋잇단(1/12·1/24·1/48)에 맞춰 악보 프로그램에서 가장 깔끔하게 표시
+精確：每個 Note 照原本位置，需要時用其他連音（例如 5 連音）	Exact: every note at its own position, using other tuplets (e.g. quintuplets) when needed	正確：すべてのノートを元の位置のまま、必要なら別の連符（5 連符など）を使用	정확하게: 모든 노트를 원래 위치 그대로, 필요하면 다른 잇단음표(예: 5잇단)를 사용
+鼓軌 Note：{0} 個，小節 000～{1:D3}。手（上聲部）和腳（下聲部：BD、LP、LBD）分兩個聲部。	Drum notes: {0}, bars 000–{1:D3}. Hands (upper voice) and feet (lower voice: BD, LP, LBD) are written as two voices.	ドラムノート：{0} 個、小節 000～{1:D3}。手（上声部）と足（下声部：BD・LP・LBD）を 2 声部で書き出します。	드럼 노트: {0}개, 마디 000~{1:D3}. 손(위 성부)과 발(아래 성부: BD·LP·LBD)을 두 성부로 씁니다.
+鈸的樂器（選用）	Cymbal instruments (optional)	シンバルの楽器（任意）	심벌 악기(선택)
+預設：LC＝Crash 1、CY＝Crash 2、RD＝Ride。某個音效想匯出成別的鈸（Splash、China、Ride bell…）時才需要改。	Default: LC = Crash 1, CY = Crash 2, RD = Ride. Change only when a sound should be written as another cymbal (Splash, China, Ride bell…).	既定：LC＝Crash 1、CY＝Crash 2、RD＝Ride。別のシンバル（Splash・China・Ride bell…）として書き出したい音だけ変更してください。	기본: LC=Crash 1, CY=Crash 2, RD=Ride. 어떤 사운드를 다른 심벌(Splash·China·Ride bell…)로 쓰고 싶을 때만 바꾸세요.
+依軌道	By lane	レーンどおり	레인대로
+WAV{0}（{1}）在 CY 軌，但名稱像 Ride，預設匯出成 Ride。要改請展開「鈸的樂器（選用）」。	WAV{0} ({1}) is on the CY lane but its name says ride, so it is exported as Ride by default. To change it, open "Cymbal instruments (optional)".	WAV{0}（{1}）は CY レーンですが名前が Ride なので、既定で Ride として書き出します。変更は「シンバルの楽器（任意）」を開いてください。	WAV{0}({1})는 CY 레인에 있지만 이름이 Ride라서 기본으로 Ride로 내보냅니다. 바꾸려면 "심벌 악기(선택)"를 여세요.
+📤 匯出…	📤 Export…	📤 書き出す…	📤 내보내기…
+這份譜面的鼓軌沒有 Note，沒有東西可以匯出。	The drum lanes of this chart have no notes; nothing to export.	この譜面のドラムレーンにノートがないため、書き出すものがありません。	이 채보의 드럼 레인에 노트가 없어 내보낼 것이 없습니다.
+請先開啟一份 DTX 譜面，再匯出 XML。	Please open a DTX chart first, then export the XML.	先に DTX 譜面を開いてから XML を書き出してください。	먼저 DTX 채보를 연 뒤 XML을 내보내세요.
+MusicXML 鼓譜 (*.musicxml)|*.musicxml|MusicXML (*.xml)|*.xml	MusicXML drum score (*.musicxml)|*.musicxml|MusicXML (*.xml)|*.xml	MusicXML ドラム譜 (*.musicxml)|*.musicxml|MusicXML (*.xml)|*.xml	MusicXML 드럼 악보 (*.musicxml)|*.musicxml|MusicXML (*.xml)|*.xml
+已匯出 {0} 個 Note、{1} 個小節到 {2}。	Exported {0} notes in {1} bars to {2}.	{0} 個のノート・{1} 小節を {2} に書き出しました。	노트 {0}개, {1}마디를 {2}에 내보냈습니다.
+易讀模式：{0} 個 Note 對齊到最近的格子（最多移動 {1} 拍）。要完全照原位置請用「精確」。	Readable mode: {0} notes were snapped to the nearest grid (moved at most {1} beat). Use "Exact" to keep every position.	読みやすさ優先：{0} 個のノートを最寄りのグリッドに揃えました（最大 {1} 拍移動）。位置をそのまま残すには「正確」を使ってください。	읽기 쉽게: 노트 {0}개를 가장 가까운 격자에 맞췄습니다(최대 {1}박 이동). 위치를 그대로 두려면 "정확하게"를 쓰세요.
+精確模式：{0} 個 Note 的位置太細，已對齊到最接近的 1/192 拍。	Exact mode: {0} notes were finer than the score can hold and were placed at the nearest 1/192 beat.	正確：{0} 個のノートは細かすぎるため、最も近い 1/192 拍に揃えました。	정확하게: 노트 {0}개는 너무 촘촘해서 가장 가까운 1/192박에 맞췄습니다.
+小節 {0} 的長度沒辦法寫成拍號，拍號用最接近的值（Note 位置不受影響）。	The length of bar {0} cannot be written as a time signature; the nearest one is used (note positions are not affected).	小節 {0} の長さは拍子記号で表せないため、最も近い拍子にしました（ノート位置には影響しません）。	마디 {0}의 길이는 박자표로 쓸 수 없어 가장 가까운 박자표를 썼습니다(노트 위치에는 영향 없음).
+匯出 XML 失敗：	Export XML failed: 	XML の書き出しに失敗しました：	XML 내보내기 실패: 
 已取消標記：小節 {0:D3} 第 {1}/16 格	Mark removed: bar {0:D3} cell {1}/16	マークを解除しました：小節 {0:D3} 第 {1}/16 マス	마크 해제: 마디 {0:D3} {1}/16칸
 （	 (	（	 (
 已放置標記：小節 {0:D3} 第 {1}/16 格{2}	Mark placed: bar {0:D3} cell {1}/16{2}	マークを置きました：小節 {0:D3} 第 {1}/16 マス{2}	마크 배치: 마디 {0:D3} {1}/16칸{2}
@@ -1213,6 +1255,11 @@ BGM 裁切試聽需要更新 Modules\\DtxPlaybackEngine.cs	BGM trim preview need
 伴奏軌已靜音（	Accompaniment lane muted (	伴奏レーンをミュートしました（	반주 레인 음소거(
  個 Note 不播放；只影響試聽，不改譜面）	 Notes not played; affects preview only, the chart is unchanged)	 個の Note を再生しません。試聴のみに影響し、譜面は変わりません）	개 Note 재생 안 함; 미리 듣기에만 영향, 채보는 그대로)
 伴奏軌恢復播放	Accompaniment lane playing again	伴奏レーンの再生を再開しました	반주 레인 다시 재생
+參考靜音	Ref mute	参考ミュート	참고 음소거
+試聽時不播放參考音軌（從〰 ▾ 選單選的音檔）；只影響編輯器播放，不改譜面。音量在「對齊與音量…」裡調整	Don't play the reference track (the audio file picked from the 〰 ▾ menu) in preview. Editor playback only; the chart is not changed. Set its volume in "Alignment and volume…"	プレビューで参考トラック（〰 ▾ メニューで選んだ音声ファイル）を再生しません。エディターの再生だけに影響し、譜面は変わりません。音量は「位置合わせと音量…」で調整します	미리 듣기에서 참고 트랙(〰 ▾ 메뉴에서 고른 음원)을 재생하지 않습니다. 에디터 재생에만 영향을 주며 채보는 바뀌지 않습니다. 음량은 "정렬과 볼륨…"에서 조절합니다
+參考音軌已靜音（只影響試聽，不改譜面）	Reference track muted (preview only; the chart is not changed)	参考トラックをミュートしました（プレビューのみ。譜面は変わりません）	참고 트랙 음소거됨(미리 듣기만, 채보는 바뀌지 않음)
+參考音軌恢復播放	Reference track playing again	参考トラックの再生を再開しました	참고 트랙 다시 재생
+ ｜ 參考 靜音	 | Ref muted	 ｜ 参考 ミュート	 ｜ 참고 음소거
 \n復原編輯狀態時發生錯誤，請先備份現有檔案。	\nAn error occurred while restoring the editor state; please back up your files first.	\n編集状態の復元中にエラーが発生しました。先に現在のファイルをバックアップしてください。	\n편집 상태를 복원하는 중 오류가 발생했습니다. 먼저 현재 파일을 백업하세요.
 譜面必須有 BGM (Channel 01) Note，且目前沒有播放，才能啟用 BGM 鎖。	The chart must have a BGM (Channel 01) Note and nothing playing to enable the BGM lock.	BGM ロックを有効にするには、譜面に BGM (Channel 01) Note があり、再生中でないことが必要です。	BGM 잠금을 켜려면 채보에 BGM (Channel 01) Note가 있고 재생 중이 아니어야 합니다.
 已鎖定 BGM 引用 WAV	Locked BGM reference WAV	BGM 参照 WAV	BGM 참조 WAV
@@ -1316,7 +1363,16 @@ F1　放置模式\nF2　框選模式\nF3　播放／暫停（＝播放鈕，播�
 放置快捷	Place shortcuts	配置ショートカット	배치 단축키
 放置模式按鍵＝切換左鍵音效	In place mode, the key = switch the left-click sound	配置モードでキーを押す＝左クリックのサウンドを切り替え	배치 모드에서 키 = 왼쪽 클릭 사운드 전환
 設定：音效管理右鍵「導入到放置快捷」；清除：在這裡右鍵	Set: right-click a sound in the sound manager, "Add to placement shortcuts"; clear: right-click here	設定：サウンド管理で右クリック「配置ショートカットに登録」、解除：ここで右クリック	설정: 사운드 관리에서 우클릭 "배치 단축키에 등록"; 해제: 여기서 우클릭
+鼓譜編輯區  ·  10 DRUM + BGM + 伴奏	Drum chart area  ·  10 DRUM + BGM + accomp.	ドラム譜編集エリア  ·  10 DRUM + BGM + 伴奏	드럼 채보 편집 영역  ·  10 DRUM + BGM + 반주
 鼓譜編輯區  ·  9 DRUM + BGM + 伴奏	Drum chart area  ·  9 DRUM + BGM + accomp.	ドラム譜編集エリア  ·  9 DRUM + BGM + 伴奏	드럼 채보 편집 영역  ·  9 DRUM + BGM + 반주
+合併 CY＋RD	Merge CY+RD	CY＋RD を統合	CY+RD 합치기
+分離	Split	分離	분리
+CY 和 RD 合併成一軌（9 軌 DTXMania 的排法），或分開成兩軌（10 軌 DTXMania NX 的排法）。只改顯示：譜面、Note 的 Channel 和存檔都不會變。合併時 RD（Channel 19）的 Note 用綠色畫在 CY 軌；在這一軌新放的 Note 是 CY（16）。	Merge CY and RD into one lane (the 9-lane DTXMania layout) or split them into two (the 10-lane DTXMania NX layout). View only: the chart, the notes' channels and the saved file do not change. When merged, RD (channel 19) notes are drawn in green in the CY lane; new notes placed in that lane are CY (16).	CY と RD を 1 レーンにまとめる（9 レーンの DTXMania の配置）か、2 レーンに分けます（10 レーンの DTXMania NX の配置）。表示だけの切り替えで、譜面・ノートのチャンネル・保存ファイルは変わりません。統合中は RD（チャンネル 19）のノートを緑で CY レーンに表示し、このレーンに新しく置くノートは CY（16）になります。	CY와 RD를 한 레인으로 합치거나(9레인 DTXMania 배치) 두 레인으로 나눕니다(10레인 DTXMania NX 배치). 표시만 바뀌며 채보, 노트의 채널, 저장 파일은 바뀌지 않습니다. 합쳤을 때 RD(채널 19) 노트는 CY 레인에 초록색으로 그려지고, 이 레인에 새로 놓는 노트는 CY(16)입니다.
+播放中不能切換 CY／RD 合併，請先暫停（F3）。	CY / RD merging can't be switched while playing. Pause first (F3).	再生中は CY／RD の統合を切り替えられません。先に一時停止してください（F3）。	재생 중에는 CY/RD 합치기를 바꿀 수 없습니다. 먼저 일시 정지하세요(F3).
+已合併 CY 和 RD：RD（Channel 19）的 Note 用綠色畫在 CY 軌，在這一軌新放的是 CY（16）。只改顯示，譜面不變。	CY and RD merged: RD (channel 19) notes are drawn in green in the CY lane; new notes placed there are CY (16). View only; the chart is unchanged.	CY と RD を統合しました：RD（チャンネル 19）のノートは緑で CY レーンに表示され、このレーンに新しく置くと CY（16）になります。表示だけで、譜面は変わりません。	CY와 RD를 합쳤습니다: RD(채널 19) 노트는 CY 레인에 초록색으로 그려지고, 여기에 새로 놓으면 CY(16)입니다. 표시만 바뀌며 채보는 그대로입니다.
+已分開 CY 和 RD：RD 有自己的一軌。只改顯示，譜面不變。	CY and RD split: RD has its own lane again. View only; the chart is unchanged.	CY と RD を分けました：RD は専用のレーンになります。表示だけで、譜面は変わりません。	CY와 RD를 나눴습니다: RD가 자기 레인을 갖습니다. 표시만 바뀌며 채보는 그대로입니다.
+合併檢視：這個快捷設定的是 RD 軌，所以放的是 RD（Channel 19），用綠色畫在 CY 軌。	Merged view: this shortcut is set to the RD lane, so an RD note (channel 19) was placed, drawn in green in the CY lane.	統合表示：このショートカットは RD レーン指定なので、RD（チャンネル 19）として置き、CY レーンに緑で表示します。	합친 보기: 이 단축키는 RD 레인으로 설정되어 있어 RD(채널 19)로 놓았고, CY 레인에 초록색으로 그립니다.
+（合併檢視：放在 CY/RD 軌時仍是 RD，Channel 19）	 (merged view: placed in the CY/RD lane it is still RD, channel 19)	（統合表示：CY/RD レーンに置いても RD、チャンネル 19 です）	 (합친 보기: CY/RD 레인에 놓아도 RD, 채널 19)
 目前小節的 BPM 與時間（播放時顯示播放時間／結束時間）	BPM and time of the current bar (during playback: play time / end time)	現在の小節の BPM と時間（再生中は再生時間／終了時間を表示）	현재 마디의 BPM과 시간(재생 중에는 재생 시간/끝 시간 표시)
 小節 000	Bar 000	小節 000	마디 000
 拖曳快速捲動譜面小節	Drag to scroll quickly through the chart's bars	ドラッグで譜面の小節をすばやくスクロール	드래그해 채보 마디를 빠르게 스크롤
@@ -1525,6 +1581,14 @@ BGM 淡入／淡出	BGM fade in / out	BGM フェードイン／アウト	BGM 페
 難度數值	Difficulty level	難易度の値	난이도 값
 　set.def 難度	　set.def difficulty	　set.def 難易度	　set.def 난이도
 難度名稱	Difficulty name	難易度名	난이도 이름
+演出者 #ARTIST	Artist #ARTIST	アーティスト #ARTIST	아티스트 #ARTIST
+這些資料存進 DTX 譜面檔的開頭；set.def 只登記標題和難度。	These are saved at the top of the DTX chart file; set.def only records the title and the difficulty.	これらは DTX 譜面ファイルの先頭に保存されます。set.def にはタイトルと難易度だけが登録されます。	이 정보는 DTX 채보 파일 맨 앞에 저장됩니다. set.def에는 제목과 난이도만 기록됩니다.
+BPM（只顯示，請在主視窗調整）：	BPM (shown only; change it in the main window): 	BPM（表示のみ。メイン画面で調整）：	BPM(표시만, 메인 창에서 조정):
+演出者還沒填，可以之後再補	Artist not filled in yet; you can add it later	アーティストが未入力です。あとで追加できます	아티스트가 비어 있습니다. 나중에 채울 수 있습니다
+提示：歌曲資訊裡還沒填演出者	Tip: the artist is not filled in yet (Song info)	ヒント：曲情報のアーティストが未入力です	팁: 곡 정보에 아티스트가 아직 없습니다
+這份譜面的文字編碼存不下「{0}」裡的某些字，存檔時會被擋下。請改用其他字。	The text encoding of this chart cannot hold some characters in "{0}", so saving would be blocked. Please use other characters.	この譜面の文字コードでは「{0}」の一部の文字を保存できず、保存が止められます。別の文字にしてください。	이 채보의 문자 인코딩으로는 "{0}"의 일부 글자를 저장할 수 없어 저장이 막힙니다. 다른 글자를 사용하세요.
+演出者不可換行。	The artist cannot contain line breaks.	アーティストに改行は使えません。	아티스트에는 줄 바꿈을 쓸 수 없습니다.
+（存檔時才會複製檔案、寫入譜面與 set.def）	(files are copied and the chart and set.def are written when you save)	（ファイルのコピーと譜面・set.def への書き込みは保存時に行います）	(파일 복사와 채보·set.def 기록은 저장할 때 이루어집니다)
 存檔時建立／更新 set.def（標題與難度登記跟著 DTX 一起更換）	Create / update set.def when saving (the title and difficulty entry follow the DTX)	保存時に set.def を作成／更新（タイトルと難易度の登録は DTX に合わせて更新）	저장 시 set.def 생성/업데이트(제목과 난이도 등록은 DTX와 함께 변경)
 預覽圖 #PREIMAGE	Preview image #PREIMAGE	プレビュー画像 #PREIMAGE	미리 보기 이미지 #PREIMAGE
 瀏覽…	Browse…	参照…	찾아보기…
@@ -1590,7 +1654,123 @@ BGM 放在小節	Put BGM at bar	BGM を置く小節	BGM 배치 마디
 {0} 之後：歌曲約 {1} BPM，譜面 {2} BPM	After {0}: song ≈ {1} BPM, chart {2} BPM	{0} より後：曲は約 {1} BPM、譜面は {2} BPM	{0} 이후: 곡 약 {1} BPM, 채보 {2} BPM
 速度差 {0}%，下一段會多偏約 {1} ms	Speed difference {0}%; the next stretch drifts about {1} ms more	速度差 {0}%、次の区間で約 {1} ms 余分にずれます	속도 차이 {0}%, 다음 구간에서 약 {1} ms 더 어긋납니다
 建議在這附近多放幾個錨點找出確切位置；如果歌曲真的在這裡變速，在那一拍加入 BPM 變化。	Place a few more anchors around here to find the exact spot; if the song really changes speed here, add a BPM change on that beat.	この付近にアンカーをいくつか追加して正確な位置を探してください。曲が本当にここでテンポを変えているなら、その拍に BPM 変化を入れてください。	이 근처에 앵커를 몇 개 더 놓아 정확한 위치를 찾으세요. 곡이 실제로 여기서 템포가 바뀐다면 그 박에 BPM 변화를 추가하세요.
-在譜面右側顯示 BGM 的 BASS 重音（左欄，越長越亮＝越重）與速度曲線（右欄：紅色中線＝譜面 BPM，細線＝±2%，橘色＋?＝疑似變速，灰色＝節奏不明顯）。唯讀，不影響譜面	Show the BGM's BASS accents (left column; longer and brighter = stronger) and its tempo curve (right column: red centre line = chart BPM, thin lines = ±2%, orange + ? = suspected tempo change, grey = unclear beat) to the right of the chart. Read-only, does not affect the chart	譜面の右側に BGM の BASS アクセント（左列：長く明るいほど強い）とテンポ曲線（右列：赤い中央線＝譜面の BPM、細線＝±2%、オレンジ＋?＝テンポ変化の疑い、灰色＝拍がはっきりしない）を表示。読み取り専用で譜面に影響しません	채보 오른쪽에 BGM의 BASS 악센트(왼쪽 열: 길고 밝을수록 강함)와 템포 곡선(오른쪽 열: 빨간 중앙선＝채보 BPM, 가는 선＝±2%, 주황색＋?＝템포 변화 의심, 회색＝박이 불분명)을 표시합니다. 읽기 전용이며 채보에 영향을 주지 않습니다
+在譜面右側顯示 BGM 的波形（左欄：預設是低音 30–200 Hz，可看出大鼓和貝斯；右鍵或 ▾ 可換成完整波形）與速度曲線（右欄：紅色中線＝譜面 BPM，細線＝±2%，橘色＋?＝疑似變速，灰色＝節奏不明顯）。唯讀，不影響譜面	Show the BGM waveform (left column: by default the low band, 30–200 Hz, where kick and bass show; right-click or ▾ to switch to the full waveform) and its tempo curve (right column: red centre line = chart BPM, thin lines = ±2%, orange + ? = suspected tempo change, grey = unclear beat) to the right of the chart. Read-only, does not affect the chart	譜面の右側に BGM の波形（左列：既定は低音域 30–200 Hz で、バスドラムとベースが見えます。右クリックか ▾ で全帯域の波形に切り替え）とテンポ曲線（右列：赤い中央線＝譜面の BPM、細線＝±2%、オレンジ＋?＝テンポ変化の疑い、灰色＝拍がはっきりしない）を表示。読み取り専用で譜面に影響しません	채보 오른쪽에 BGM 파형(왼쪽 열: 기본은 저음 30–200 Hz로 킥과 베이스가 보입니다. 오른쪽 클릭이나 ▾로 전체 파형으로 전환)과 템포 곡선(오른쪽 열: 빨간 중앙선＝채보 BPM, 가는 선＝±2%, 주황색＋?＝템포 변화 의심, 회색＝박이 불분명)을 표시합니다. 읽기 전용이며 채보에 영향을 주지 않습니다
+波形要顯示什麼：低音／完整／低音＋完整	What the waveform shows: low band / full / low band + full	波形の表示内容：低音域／全帯域／低音域＋全帯域	파형 표시: 저음 / 전체 / 저음＋전체
+低音（30–200 Hz，大鼓和貝斯）	Low band (30–200 Hz, kick and bass)	低音域（30–200 Hz、バスドラムとベース）	저음(30–200 Hz, 킥과 베이스)
+完整波形	Full waveform	全帯域の波形	전체 파형
+低音＋完整（完整的畫淡一點）	Low band + full (the full one drawn faintly)	低音域＋全帯域（全帯域は薄く表示）	저음＋전체(전체는 흐리게 표시)
+低音	BASS	低音	저음
+完整	FULL	全帯域	전체
+低音＋完整	BASS+FULL	低音＋全	저음＋전체
+波形顯示：{0}	Waveform shows: {0}	波形の表示：{0}	파형 표시: {0}
+波形來源與顯示：BGM 或自選的檔案（音檔、MusicXML）、低音／完整、對齊與音量	Waveform source and view: the BGM or a file you pick (audio, MusicXML), low / full, alignment and volume	波形のソースと表示：BGM か選んだファイル（音声、MusicXML）、低音／全帯域、位置合わせと音量	파형 소스와 표시: BGM 또는 직접 고른 파일(오디오, MusicXML), 저음/전체, 정렬과 볼륨
+波形來源	Waveform source	波形のソース	파형 소스
+BGM（譜面的背景音樂）	BGM (the chart's background music)	BGM（譜面の BGM）	BGM(채보의 배경 음악)
+參考檔：	Reference file: 	参考ファイル：	참고 파일:
+（MusicXML 的 Bass）	 (bass of the MusicXML)	（MusicXML のベース）	(MusicXML의 베이스)
+（一起播）	 (plays along)	（一緒に再生）	(함께 재생)
+（只看波形）	 (waveform only)	（波形のみ）	(파형만)
+選擇檔案…（音檔或 MusicXML）	Choose a file… (audio or MusicXML)	ファイルを選択…（音声または MusicXML）	파일 선택…(오디오 또는 MusicXML)
+畫出別的檔案：鼓聲音軌、完整歌曲或 MusicXML（畫裡面的 Bass）；只在編輯器裡使用，不會改譜面	Draw another file: a drum stem, the full song or a MusicXML (its bass part); used in the editor only, the chart is not changed	別のファイルを表示：ドラムのステム、曲全体、または MusicXML（ベースのパート）。エディター内だけで使い、譜面は変わりません	다른 파일 표시: 드럼 스템, 전체 곡 또는 MusicXML(베이스 파트). 편집기에서만 쓰며 채보는 바뀌지 않습니다
+最近用過（這份譜面）	Recent (this chart)	最近使ったもの（この譜面）	최근 사용(이 채보)
+對齊與音量…	Alignment and volume…	位置合わせと音量…	정렬과 볼륨…
+參考檔的位移（毫秒）、自動對準 BGM、參考音軌和 BGM 的音量	Offset of the reference (ms), auto-align to the BGM, volume of the reference track and the BGM	参考ファイルのオフセット（ミリ秒）、BGM への自動位置合わせ、参考トラックと BGM の音量	참고 파일 오프셋(밀리초), BGM 자동 정렬, 참고 트랙과 BGM 볼륨
+把這個檔案設為 BGM…	Make this file the BGM…	このファイルを BGM にする…	이 파일을 BGM으로…
+把參考檔換成譜面的 BGM（會先確認；可 Ctrl+Z 復原）	Replace the chart's BGM with the reference file (asks first; Ctrl+Z undoes it)	参考ファイルを譜面の BGM にします（先に確認します。Ctrl+Z で元に戻せます）	참고 파일을 채보의 BGM으로 바꿉니다(먼저 확인; Ctrl+Z로 되돌리기)
+上次這份譜面用的參考檔找不到了：{0}。波形改回畫 BGM；可從 ▾ 選單重新選檔。	The reference file this chart used last time can't be found: {0}. The waveform shows the BGM again; choose a file again from the ▾ menu.	前回この譜面で使った参考ファイルが見つかりません：{0}。波形は BGM に戻しました。▾ メニューから選び直せます。	이 채보가 지난번에 쓴 참고 파일을 찾을 수 없습니다: {0}. 파형을 BGM으로 되돌렸습니다. ▾ 메뉴에서 다시 고를 수 있습니다.
+選擇要畫成波形的檔案（音檔或 MusicXML）	Choose a file to draw as the waveform (audio or MusicXML)	波形に表示するファイルを選択（音声または MusicXML）	파형으로 표시할 파일 선택(오디오 또는 MusicXML)
+音檔或 MusicXML|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus;*.musicxml;*.xml;*.mxl|音檔|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus|MusicXML|*.musicxml;*.xml;*.mxl|所有檔案 (*.*)|*.*	Audio or MusicXML|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus;*.musicxml;*.xml;*.mxl|Audio|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus|MusicXML|*.musicxml;*.xml;*.mxl|All files (*.*)|*.*	音声または MusicXML|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus;*.musicxml;*.xml;*.mxl|音声|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus|MusicXML|*.musicxml;*.xml;*.mxl|すべてのファイル (*.*)|*.*	오디오 또는 MusicXML|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus;*.musicxml;*.xml;*.mxl|오디오|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus|MusicXML|*.musicxml;*.xml;*.mxl|모든 파일 (*.*)|*.*
+（沒有名稱）	(no name)	（名前なし）	(이름 없음)
+{0} 個音符	{0} notes	音符 {0} 個	음표 {0}개
+ 譜號	 clef	 記号	 음자리표
+.mxl 檔太大（超過 50 MB），不讀取。	The .mxl file is too large (over 50 MB); not read.	.mxl ファイルが大きすぎます（50 MB 超）。読み込みません。	.mxl 파일이 너무 큽니다(50MB 초과). 읽지 않습니다.
+.mxl 壓縮檔裡的檔案太多，不讀取。	The .mxl archive contains too many files; not read.	.mxl アーカイブ内のファイルが多すぎます。読み込みません。	.mxl 압축 파일 안에 파일이 너무 많습니다. 읽지 않습니다.
+MusicXML 檔太大（超過 100 MB），不讀取。	The MusicXML file is too large (over 100 MB); not read.	MusicXML ファイルが大きすぎます（100 MB 超）。読み込みません。	MusicXML 파일이 너무 큽니다(100MB 초과). 읽지 않습니다.
+這份 MusicXML 只有鼓（沒有音高的音符），沒有 Bass 可以畫。鼓譜請用「匯入 XML」。	This MusicXML has only drums (no pitched notes), so there is no bass to draw. Use "Import XML" for drum scores.	この MusicXML はドラムだけ（音高のある音符なし）で、表示できるベースがありません。ドラム譜は「XML をインポート」を使ってください。	이 MusicXML에는 드럼만 있어(음높이 있는 음표 없음) 그릴 베이스가 없습니다. 드럼 악보는 "XML 가져오기"를 쓰세요.
+這份 MusicXML 沒有任何音符，沒有東西可以畫。	This MusicXML has no notes; nothing to draw.	この MusicXML には音符がなく、表示するものがありません。	이 MusicXML에는 음표가 없어 그릴 것이 없습니다.
+依聲部名稱或樂器判斷	from the part name or instrument	パート名または楽器から判断	파트 이름이나 악기로 판단
+有好幾個聲部都像 Bass	several parts look like a bass	ベースらしいパートが複数あります	베이스처럼 보이는 파트가 여러 개입니다
+沒有標成 Bass，依低音譜號推測	not named bass; guessed from the bass clef	ベースと書かれていないため、ヘ音記号から推定	베이스로 표시되지 않아 낮은음자리표로 추정
+只有這個聲部有音高音符	the only part with pitched notes	音高のある音符があるのはこのパートだけ	음높이 있는 음표가 있는 유일한 파트
+看不出哪個是 Bass	can't tell which part is the bass	どれがベースか分かりません	어느 것이 베이스인지 알 수 없습니다
+找不到聲部 	Part not found: 	パートが見つかりません：	파트를 찾을 수 없습니다:
+Bass（XML）	Bass (XML)	ベース（XML）	베이스(XML)
+讀取 MusicXML 失敗：	Could not read the MusicXML: 	MusicXML の読み込みに失敗しました：	MusicXML을 읽지 못했습니다:
+上次選的聲部	the part chosen last time	前回選んだパート	지난번에 고른 파트
+你選的聲部	the part you chose	選んだパート	고른 파트
+這個聲部沒有可以畫的音符。	This part has no notes to draw.	このパートには表示できる音符がありません。	이 파트에는 그릴 음표가 없습니다.
+波形：{0} 的 Bass 聲部「{1}」，{2} 個音符（{3}）；第 1 小節對到 DTX 小節 {4}，可在「對齊與音量…」調整。	Waveform: bass part "{1}" of {0}, {2} notes ({3}); measure 1 is at DTX bar {4}, adjustable in "Alignment and volume…".	波形：{0} のベースパート「{1}」、音符 {2} 個（{3}）。第 1 小節を DTX 小節 {4} に合わせています。「位置合わせと音量…」で調整できます。	파형: {0}의 베이스 파트 "{1}", 음표 {2}개({3}). 1마디를 DTX {4}마디에 맞췄습니다. "정렬과 볼륨…"에서 조정할 수 있습니다.
+這個音檔無法解碼：	This audio file can't be decoded: 	この音声ファイルはデコードできません：	이 오디오 파일을 디코딩할 수 없습니다:
+OGG、FLAC、M4A 等格式需要 ffmpeg（和 OGG 試聽用的是同一個）。	OGG, FLAC, M4A and similar formats need ffmpeg (the same one used to preview OGG).	OGG、FLAC、M4A などの形式には ffmpeg が必要です（OGG の試聴と同じもの）。	OGG, FLAC, M4A 같은 형식은 ffmpeg가 필요합니다(OGG 미리듣기와 같은 것).
+波形：參考音軌 {0}（和譜面一起播，只在編輯器裡；不會存進譜面）	Waveform: reference track {0} (plays with the chart, in the editor only; not saved in the chart)	波形：参考トラック {0}（譜面と一緒に再生。エディター内だけで、譜面には保存しません）	파형: 참고 트랙 {0}(채보와 함께 재생, 편집기에서만; 채보에 저장하지 않음)
+波形：{0}（只看波形，不播）	Waveform: {0} (waveform only, not played)	波形：{0}（波形のみ、再生しません）	파형: {0}(파형만, 재생 안 함)
+不支援這種檔案。可以選音檔（WAV、MP3、OGG、FLAC、M4A）或 MusicXML（.musicxml、.xml、.mxl）。	This file type is not supported. Choose audio (WAV, MP3, OGG, FLAC, M4A) or MusicXML (.musicxml, .xml, .mxl).	このファイル形式には対応していません。音声（WAV、MP3、OGG、FLAC、M4A）か MusicXML（.musicxml、.xml、.mxl）を選んでください。	지원하지 않는 파일 형식입니다. 오디오(WAV, MP3, OGG, FLAC, M4A) 또는 MusicXML(.musicxml, .xml, .mxl)을 고르세요.
+波形：改回畫 BGM	Waveform: showing the BGM again	波形：BGM の表示に戻しました	파형: 다시 BGM 표시
+播放中不能改位移，請先暫停（F3）。	The offset can't be changed while playing; pause first (F3).	再生中はオフセットを変更できません。先に一時停止してください（F3）。	재생 중에는 오프셋을 바꿀 수 없습니다. 먼저 일시정지하세요(F3).
+參考檔位移：{0} 毫秒	Reference offset: {0} ms	参考ファイルのオフセット：{0} ミリ秒	참고 파일 오프셋: {0}ms
+沒有可以復原的位移	No offset change to undo	元に戻せるオフセットの変更はありません	되돌릴 오프셋 변경이 없습니다
+自動對準只適用於音檔參考。	Auto-align works only with an audio reference.	自動位置合わせは音声の参考ファイルだけで使えます。	자동 정렬은 오디오 참고 파일에만 쓸 수 있습니다.
+這份譜面沒有可用的 BGM，沒辦法自動對準。	This chart has no usable BGM, so it can't auto-align.	この譜面には使える BGM がないため、自動位置合わせできません。	이 채보에는 쓸 수 있는 BGM이 없어 자동 정렬할 수 없습니다.
+參考檔無法解碼。	The reference file can't be decoded.	参考ファイルをデコードできません。	참고 파일을 디코딩할 수 없습니다.
+對準中…（先分析兩個檔案）	Aligning… (analysing both files first)	位置合わせ中…（まず両方のファイルを解析）	정렬 중…(먼저 두 파일 분석)
+自動對準失敗：	Auto-align failed: 	自動位置合わせに失敗しました：	자동 정렬 실패:
+等太久了（超過 2 分鐘）	took too long (over 2 minutes)	時間がかかりすぎました（2 分超）	너무 오래 걸렸습니다(2분 초과)
+對準中…（比對兩個波形）	Aligning… (comparing the two waveforms)	位置合わせ中…（2 つの波形を比較）	정렬 중…(두 파형 비교)
+兩個檔案的節奏不太像	the two files' rhythms are not similar enough	2 つのファイルのリズムがあまり似ていません	두 파일의 리듬이 그다지 비슷하지 않습니다
+有好幾個位置都差不多像（例如重複的段落）	several positions match about equally well (e.g. repeated sections)	同じくらい合う位置が複数あります（繰り返しの部分など）	비슷하게 맞는 위치가 여러 곳입니다(반복 구간 등)
+差距超過 30 秒	the difference is over 30 seconds	差が 30 秒を超えています	차이가 30초를 넘습니다
+沒辦法可靠地自動對準：{0}。最接近的位置是 {1} 毫秒，但不一定對，所以不套用。請用位移按鈕或 Alt＋拖曳自己對。	Can't auto-align reliably: {0}. The closest position is {1} ms, but it may be wrong, so it is not applied. Use the offset buttons or Alt+drag.	確実に自動位置合わせできません：{0}。最も近い位置は {1} ミリ秒ですが正しいとは限らないため、適用しません。オフセットのボタンか Alt＋ドラッグで合わせてください。	확실하게 자동 정렬할 수 없습니다: {0}. 가장 가까운 위치는 {1}ms지만 틀릴 수 있어 적용하지 않습니다. 오프셋 버튼이나 Alt+드래그로 맞추세요.
+自動對準結果：位移 {0} 毫秒（目前 {1} 毫秒；相似度 {2}）。要套用嗎？套用後可按「復原」改回來。	Auto-align result: offset {0} ms (now {1} ms; similarity {2}). Apply it? You can press "Undo" afterwards to go back.	自動位置合わせの結果：オフセット {0} ミリ秒（現在 {1} ミリ秒、類似度 {2}）。適用しますか？適用後「元に戻す」で戻せます。	자동 정렬 결과: 오프셋 {0}ms(현재 {1}ms, 유사도 {2}). 적용할까요? 적용 후 "되돌리기"로 돌아갈 수 있습니다.
+已套用自動對準：{0} 毫秒	Auto-align applied: {0} ms	自動位置合わせを適用しました：{0} ミリ秒	자동 정렬 적용: {0}ms
+沒有套用（結果是 {0} 毫秒）	Not applied (the result was {0} ms)	適用しませんでした（結果は {0} ミリ秒）	적용하지 않았습니다(결과 {0}ms)
+自動對準 BGM	Auto-align to the BGM	BGM に自動位置合わせ	BGM에 자동 정렬
+小節請輸入 0～999 的整數。	Enter a whole bar number from 0 to 999.	小節は 0～999 の整数で入力してください。	마디는 0~999의 정수로 입력하세요.
+位移請輸入數字（毫秒）。	Enter the offset as a number (ms).	オフセットは数値（ミリ秒）で入力してください。	오프셋은 숫자(밀리초)로 입력하세요.
+目前波形：	Waveform now: 	現在の波形：	현재 파형:
+目前波形：BGM（譜面的背景音樂）。要對齊或調音量，先從 ▾ 選單選一個參考檔。	Waveform now: the BGM (the chart's background music). To align or set volumes, first choose a reference file from the ▾ menu.	現在の波形：BGM（譜面の BGM）。位置合わせや音量の調整は、まず ▾ メニューで参考ファイルを選んでください。	현재 파형: BGM(채보의 배경 음악). 정렬이나 볼륨 조정은 먼저 ▾ 메뉴에서 참고 파일을 고르세요.
+請先選一個音檔當參考。	Choose an audio file as the reference first.	先に音声ファイルを参考として選んでください。	먼저 오디오 파일을 참고로 고르세요.
+播放中不能換 BGM，請先暫停（F3）。	The BGM can't be changed while playing; pause first (F3).	再生中は BGM を変更できません。先に一時停止してください（F3）。	재생 중에는 BGM을 바꿀 수 없습니다. 먼저 일시정지하세요(F3).
+BGM 只能用 WAV 或 OGG（遊戲的限制），這個檔是 {0}。請先轉成 WAV 或 OGG，再選它當參考並設為 BGM。	The BGM can only be WAV or OGG (a limit of the game); this file is {0}. Convert it to WAV or OGG first, then pick that as the reference and make it the BGM.	BGM に使えるのは WAV か OGG だけです（ゲームの制限）。このファイルは {0} です。先に WAV か OGG に変換し、それを参考に選んでから BGM にしてください。	BGM은 WAV 또는 OGG만 쓸 수 있습니다(게임 제한). 이 파일은 {0}입니다. 먼저 WAV나 OGG로 변환한 뒤 그것을 참고로 골라 BGM으로 설정하세요.
+注意：參考檔現在要從譜面開頭之前 {0} 毫秒開始才對得上，BGM 沒辦法比譜面早開始。設為 BGM 後它會從譜面開頭開始播，整首會比現在晚 {0} 毫秒。想保持對齊，請先用「音檔剪裁」把這個檔的開頭剪掉 {0} 毫秒，再設為 BGM。	Note: the reference has to start {0} ms before the chart starts to line up, and a BGM can't start before the chart. As the BGM it will start at the chart start, so the whole song is heard {0} ms later than now. To keep it aligned, first cut {0} ms off the start of this file with "Audio trim", then make it the BGM.	注意：参考ファイルは譜面の開始より {0} ミリ秒前から始めないと合いませんが、BGM は譜面より前に始められません。BGM にすると譜面の先頭から再生され、曲全体が今より {0} ミリ秒遅れて聞こえます。位置を保つには、先に「音声トリム」でこのファイルの先頭を {0} ミリ秒切ってから BGM にしてください。	주의: 참고 파일은 채보 시작보다 {0}ms 앞에서 시작해야 맞는데, BGM은 채보보다 먼저 시작할 수 없습니다. BGM으로 하면 채보 처음부터 재생되어 곡 전체가 지금보다 {0}ms 늦게 들립니다. 정렬을 유지하려면 먼저 "음원 자르기"로 이 파일의 앞부분 {0}ms를 잘라낸 뒤 BGM으로 설정하세요.
+（目前沒有 BGM）	(no BGM now)	（今は BGM なし）	(현재 BGM 없음)
+要把「{0}」設為這份譜面的 BGM 嗎？	Make "{0}" the BGM of this chart?	「{0}」をこの譜面の BGM にしますか？	"{0}"을(를) 이 채보의 BGM으로 할까요?
+・會取代：	• Replaces: 	・置き換えるもの：	• 대체 대상:
+（舊的檔案留在清單和資料夾裡，不會刪除）	 (the old file stays in the list and the folder; nothing is deleted)	（古いファイルはリストとフォルダーに残り、削除しません）	(이전 파일은 목록과 폴더에 남고 삭제하지 않습니다)
+・BGM Note 放在第 {0} 小節，#BGMADJUST 設為 {1}，讓音樂維持在現在對齊的位置。	• The BGM Note goes to bar {0} and #BGMADJUST is set to {1}, so the music stays where it is aligned now.	・BGM Note を第 {0} 小節に置き、#BGMADJUST を {1} にして、今の位置合わせのまま鳴るようにします。	• BGM Note를 {0}마디에 두고 #BGMADJUST를 {1}(으)로 설정해 지금 정렬한 위치를 유지합니다.
+・BGM Note 放在第 {0} 小節，#BGMADJUST 設為 {1}（沒辦法完全保持對齊，見下方注意）。	• The BGM Note goes to bar {0} and #BGMADJUST is set to {1} (the alignment can't be kept fully; see the note below).	・BGM Note を第 {0} 小節に置き、#BGMADJUST を {1} にします（位置合わせを完全には保てません。下の注意を参照）。	• BGM Note를 {0}마디에 두고 #BGMADJUST를 {1}(으)로 설정합니다(정렬을 완전히 유지할 수 없음, 아래 주의 참고).
+・歌曲資料夾已經有另一個同名檔案，這個檔會存成「{0}」，不會覆蓋。	• The song folder already has a different file with this name; this file is saved as "{0}", nothing is overwritten.	・曲フォルダーに同じ名前の別のファイルがあるため、このファイルは「{0}」として保存し、上書きしません。	• 노래 폴더에 같은 이름의 다른 파일이 있어 이 파일은 "{0}"(으)로 저장하며 덮어쓰지 않습니다.
+・存檔時才複製到歌曲資料夾，不會覆蓋任何檔案。	• It is copied into the song folder when you save; no file is overwritten.	・保存するときに曲フォルダーへコピーします。ファイルは上書きしません。	• 저장할 때 노래 폴더로 복사하며 어떤 파일도 덮어쓰지 않습니다.
+之後這個檔就是 BGM（會存進譜面，遊戲也會播），不再當參考音軌。可用 Ctrl+Z 一次復原。	After this the file is the BGM (saved in the chart and played in the game), no longer a reference track. Ctrl+Z undoes it in one step.	この後このファイルは BGM になり（譜面に保存され、ゲームでも鳴ります）、参考トラックではなくなります。Ctrl+Z で一度に元に戻せます。	이후 이 파일은 BGM이 되며(채보에 저장되고 게임에서도 재생) 더 이상 참고 트랙이 아닙니다. Ctrl+Z로 한 번에 되돌릴 수 있습니다.
+參考檔設為 BGM	Reference file made the BGM	参考ファイルを BGM に設定	참고 파일을 BGM으로 설정
+已把 {0} 設為 BGM（第 {1} 小節，#BGMADJUST {2}）；可用 Ctrl+Z 復原。	{0} is now the BGM (bar {1}, #BGMADJUST {2}); Ctrl+Z undoes it.	{0} を BGM にしました（第 {1} 小節、#BGMADJUST {2}）。Ctrl+Z で元に戻せます。	{0}을(를) BGM으로 설정했습니다({1}마디, #BGMADJUST {2}). Ctrl+Z로 되돌릴 수 있습니다.
+設為 BGM｜確認	Make it the BGM | Confirm	BGM に設定｜確認	BGM으로 설정 | 확인
+參考的 MusicXML 讀取失敗：	Could not read the reference MusicXML: 	参考の MusicXML の読み込みに失敗しました：	참고 MusicXML을 읽지 못했습니다:
+；波形改畫 BGM。	; the waveform shows the BGM.	。波形は BGM を表示します。	; 파형은 BGM을 표시합니다.
+參考檔無法解碼：	The reference file can't be decoded: 	参考ファイルをデコードできません：	참고 파일을 디코딩할 수 없습니다:
+參考音軌	Reference track	参考トラック	참고 트랙
+要怎麼使用這個檔案？	How do you want to use this file?	このファイルをどう使いますか？	이 파일을 어떻게 쓸까요?
+🎧 匯入當參考音軌（和譜面一起播）	🎧 Use as a reference track (plays with the chart)	🎧 参考トラックとして使う（譜面と一緒に再生）	🎧 참고 트랙으로 사용(채보와 함께 재생)
+只在編輯器裡播放，可另外調音量或靜音；不會存進 .dtx，遊戲和預覽也不會播。這不是「伴奏」軌（Channel 66），譜面不會改。要換成 BGM，之後可在 ▾ 選單選「把這個檔案設為 BGM…」。	Played in the editor only, with its own volume and mute; never saved in the .dtx and not played in the game or the preview. This is not the "Accomp." lane (Channel 66); the chart is not changed. To make it the BGM later, use "Make this file the BGM…" in the ▾ menu.	エディター内だけで再生し、音量とミュートは別に調整できます。.dtx には保存されず、ゲームやプレビューでも鳴りません。「伴奏」レーン（Channel 66）とは別物で、譜面は変わりません。後で BGM にするには ▾ メニューの「このファイルを BGM にする…」を使います。	편집기에서만 재생하며 볼륨과 음소거를 따로 조정할 수 있습니다. .dtx에 저장되지 않고 게임이나 미리보기에서도 재생되지 않습니다. "반주" 레인(Channel 66)과는 다르며 채보는 바뀌지 않습니다. 나중에 BGM으로 하려면 ▾ 메뉴의 "이 파일을 BGM으로…"를 쓰세요.
+👁 只看波形（不播）	👁 Waveform only (not played)	👁 波形だけ表示（再生しない）	👁 파형만 보기(재생 안 함)
+選擇 Bass 聲部	Choose the bass part	ベースのパートを選択	베이스 파트 선택
+這份 MusicXML 看不出哪個是 Bass 聲部，請選一個要畫的聲部：	It isn't clear which part of this MusicXML is the bass. Choose the part to draw:	この MusicXML ではどれがベースのパートか分かりません。表示するパートを選んでください：	이 MusicXML에서 어느 파트가 베이스인지 알 수 없습니다. 그릴 파트를 고르세요:
+波形來源：對齊與音量	Waveform source: alignment and volume	波形のソース：位置合わせと音量	파형 소스: 정렬과 볼륨
+位移（毫秒）	Offset (ms)	オフセット（ミリ秒）	오프셋(ms)
+正數＝參考檔晚一點開始；輸入後按 Enter	Positive = the reference starts later; press Enter after typing	正の値＝参考ファイルが遅く始まります。入力後 Enter	양수 = 참고 파일이 늦게 시작; 입력 후 Enter
+歸零	Reset	リセット	초기화
+回到和 BGM 同一個起點	Back to the same start as the BGM	BGM と同じ開始位置に戻します	BGM과 같은 시작점으로 되돌립니다
+0 ＝ 和 BGM Note 同一個起點（沒有 BGM 時是譜面開頭）。也可以在波形上按住 Alt 拖曳。聲音和波形用同一個位移。	0 = the same start as the BGM Note (the start of the chart when there is no BGM). You can also hold Alt and drag on the waveform. Sound and waveform use the same offset.	0 ＝ BGM Note と同じ開始位置（BGM がないときは譜面の先頭）。波形上で Alt を押しながらドラッグしても動かせます。音と波形は同じオフセットを使います。	0 = BGM Note와 같은 시작점(BGM이 없으면 채보 처음). 파형 위에서 Alt를 누른 채 드래그해도 됩니다. 소리와 파형은 같은 오프셋을 씁니다.
+🎯 自動對準 BGM	🎯 Auto-align to the BGM	🎯 BGM に自動位置合わせ	🎯 BGM에 자동 정렬
+比對參考檔和 BGM 的節奏，找出位移；會先問你才套用	Compares the rhythm of the reference with the BGM to find the offset; asks before applying it	参考ファイルと BGM のリズムを比べてオフセットを探します。適用する前に確認します	참고 파일과 BGM의 리듬을 비교해 오프셋을 찾습니다. 적용하기 전에 묻습니다
+↶ 復原上一次位移	↶ Undo the last offset change	↶ 直前のオフセットを元に戻す	↶ 마지막 오프셋 되돌리기
+XML 第 1 小節放在 DTX 小節	XML measure 1 goes to DTX bar	XML の第 1 小節を置く DTX 小節	XML 1마디를 놓을 DTX 마디
+和「匯入 XML」的同一個設定；輸入後按 Enter	The same setting as in "Import XML"; press Enter after typing	「XML をインポート」と同じ設定です。入力後 Enter	"XML 가져오기"와 같은 설정; 입력 후 Enter
+換聲部…	Change part…	パートを変更…	파트 변경…
+試聽時一起播參考音軌	Play the reference track during preview	試聴時に参考トラックも再生	미리듣기할 때 참고 트랙도 재생
+參考音軌音量	Reference volume	参考トラックの音量	참고 트랙 볼륨
+BGM 音量	BGM volume	BGM 音量	BGM 볼륨
+音量只影響編輯器裡的試聽，播放中也會立刻生效；不會寫進譜面，遊戲和預覽不受影響。	Volumes affect playback in the editor only and apply at once, even while playing; nothing is written to the chart, the game and the preview are not affected.	音量はエディター内の試聴だけに影響し、再生中でもすぐ反映されます。譜面には書き込まれず、ゲームとプレビューには影響しません。	볼륨은 편집기 미리듣기에만 영향을 주며 재생 중에도 바로 적용됩니다. 채보에 기록되지 않고 게임과 미리보기에는 영향이 없습니다.
+這些設定只記在這台電腦的編輯器裡（每份譜面各自記住），不會存進 .dtx 或歌曲資料夾。	These settings are kept only in the editor on this computer (one set per chart), never in the .dtx or the song folder.	これらの設定はこのパソコンのエディターだけに保存され（譜面ごと）、.dtx や曲フォルダーには保存されません。	이 설정은 이 컴퓨터의 편집기에만 저장되며(채보마다 따로) .dtx나 노래 폴더에는 저장되지 않습니다.
 速度曲線：沒有發現疑似變速（歌曲約 {0} BPM；BASS 重音 {1} 個）	Tempo curve: no suspected tempo change (song ≈ {0} BPM; {1} BASS accents)	テンポ曲線：テンポ変化の疑いはありません（曲は約 {0} BPM、BASS アクセント {1} 個）	템포 곡선: 템포 변화 의심 없음(곡 약 {0} BPM, BASS 악센트 {1}개)
 速度曲線：{0} 處疑似變速，約從小節 {1} 開始（右側橘色 ?）	Tempo curve: {0} suspected tempo change(s), starting around bar {1} (orange ? on the right)	テンポ曲線：テンポ変化の疑いが {0} か所、小節 {1} 付近から（右側のオレンジの ?）	템포 곡선: 템포 변화 의심 {0}곳, 마디 {1} 부근부터(오른쪽 주황색 ?)
 分析中…	Analysing…	解析中…	분석 중…
@@ -1728,6 +1908,56 @@ BGM：目前沒有，匯入後不會自動對齊（之後「添加BGM」時會�
 新增 WAV 或 OGG 音效到左側音效管理（可一次選多個）	Add WAV or OGG sounds to the sound manager on the left (several at once)	WAV / OGG サウンドを左のサウンド管理に追加（複数選択可）	WAV 또는 OGG 사운드를 왼쪽 사운드 관리에 추가(여러 개 선택 가능)
 匯入 {0} 個音效到左側音效庫	Import {0} sounds into the left sound library	{0} 個のサウンドを左のサウンドライブラリに取り込み	사운드 {0}개를 왼쪽 사운드 라이브러리로 가져오기
 已加入 {0} 個音效到音效庫；未引用顯示 ?，可按「⚡ 自動建立引用」	Added {0} sounds to the library; unreferenced ones show ?, press "⚡ Auto-create references"	{0} 個のサウンドをライブラリに追加しました。未参照は ? と表示されます。「⚡ 参照を自動作成」を押してください	사운드 {0}개를 라이브러리에 추가했습니다. 참조되지 않은 항목은 ?로 표시되며 "⚡ 참조 자동 생성"을 누르세요
+⚠ 自動備份失敗（磁碟空間不足，或備份資料夾無法寫入）；修改還在編輯器裡，請記得存檔。	⚠ Automatic backup failed (disk full, or the backup folder cannot be written); your changes are still in the editor, remember to save.	⚠ 自動バックアップに失敗しました（ディスクの空き不足、またはバックアップフォルダーに書き込めません）。変更はエディター内に残っています。保存を忘れずに。	⚠ 자동 백업 실패(디스크 공간 부족 또는 백업 폴더에 쓸 수 없음). 변경 내용은 편집기에 남아 있으니 꼭 저장하세요.
+自動備份恢復正常。	Automatic backup is working again.	自動バックアップが正常に戻りました。	자동 백업이 다시 정상입니다.
+自動備份	Automatic backup	自動バックアップ	자동 백업
+上次編輯器沒有正常關閉，「{0}」有自動備份的修改（{1}），但這個 DTX 已經不在原位置，無法復原。	The editor did not close normally last time. "{0}" has automatically backed-up changes ({1}), but the DTX is no longer where it was, so they cannot be restored.	前回エディターが正常に終了しませんでした。「{0}」に自動バックアップされた変更（{1}）がありますが、DTX が元の場所にないため復元できません。	지난번에 편집기가 정상적으로 닫히지 않았습니다. "{0}"에 자동 백업된 변경({1})이 있지만 DTX가 원래 위치에 없어 복구할 수 없습니다.
+備份檔保留在：{0}	The backup is kept in: {0}	バックアップの保存先：{0}	백업 파일 위치: {0}
+知道了	OK	OK	확인
+上次編輯器沒有正常關閉（例如被強制結束、當機或停電）。「{0}」有自動備份的修改：	The editor did not close normally last time (for example it was ended by force, crashed or lost power). "{0}" has automatically backed-up changes:	前回エディターが正常に終了しませんでした（強制終了、クラッシュ、停電など）。「{0}」に自動バックアップされた変更があります：	지난번에 편집기가 정상적으로 닫히지 않았습니다(강제 종료, 충돌, 정전 등). "{0}"에 자동 백업된 변경이 있습니다:
+備份時間：{0}	Backed up: {0}	バックアップ時刻：{0}	백업 시각: {0}
+Note 數：{0}	Notes: {0}	ノート数：{0}	노트 수: {0}
+資料夾：{0}	Folder: {0}	フォルダー：{0}	폴더: {0}
+注意：這個 DTX 在備份之後又被儲存過。	Note: this DTX was saved again after the backup.	注意：この DTX はバックアップの後にも保存されています。	주의: 이 DTX는 백업 이후에 다시 저장되었습니다.
+「還原備份」＝開啟這個譜面並還原備份（還不會寫進 DTX，確認後再存檔）。	"Restore backup" = open this chart and restore the backup (nothing is written to the DTX until you save).	「バックアップを復元」＝この譜面を開いてバックアップを復元（保存するまで DTX には書き込みません）。	"백업 복원" = 이 채보를 열고 백업을 복원(저장하기 전까지 DTX에 쓰지 않음).
+「不用」＝不還原（備份檔仍保留一段時間）。	"No thanks" = do not restore (the backup is kept for a while).	「不要」＝復元しない（バックアップはしばらく残ります）。	"필요 없음" = 복원하지 않음(백업은 한동안 보관).
+「稍後再說」＝這次先不處理，下次開啟時再問。	"Later" = decide next time the editor starts.	「後で」＝今回は何もせず、次回起動時にもう一度聞きます。	"나중에" = 이번에는 그냥 두고 다음에 시작할 때 다시 묻습니다.
+自動備份：復原未儲存的修改	Automatic backup: restore unsaved changes	自動バックアップ：未保存の変更を復元	자동 백업: 저장하지 않은 변경 복구
+還原備份	Restore backup	バックアップを復元	백업 복원
+不用	No thanks	不要	필요 없음
+稍後再說	Later	後で	나중에
+已還原自動備份的修改；確認無誤後請存檔。	The automatically backed-up changes were restored; check them, then save.	自動バックアップの変更を復元しました。確認してから保存してください。	자동 백업된 변경을 복원했습니다. 확인한 뒤 저장하세요.
+「{0}」是唯讀檔，不能覆蓋。請在檔案內容取消「唯讀」，或用 a／b／c 另存新音效。	"{0}" is read-only and cannot be overwritten. Clear "Read-only" in the file's properties, or save a new sound with a / b / c.	「{0}」は読み取り専用のため上書きできません。ファイルのプロパティで「読み取り専用」を外すか、a／b／c で新しいサウンドとして保存してください。	"{0}"은(는) 읽기 전용이라 덮어쓸 수 없습니다. 파일 속성에서 "읽기 전용"을 해제하거나 a／b／c로 새 사운드를 저장하세요.
+「{0}」目前不能寫入（可能是唯讀、沒有權限，或正被其他程式使用），原檔沒有改變。	"{0}" cannot be written right now (read-only, no permission, or in use by another program); the original file was not changed.	「{0}」に今は書き込めません（読み取り専用、権限なし、または別のプログラムが使用中）。元のファイルは変更されていません。	"{0}"에 지금은 쓸 수 없습니다(읽기 전용, 권한 없음 또는 다른 프로그램이 사용 중). 원본 파일은 바뀌지 않았습니다.
+用 DTXMania 的遊戲畫面播放目前的譜面（含還沒存檔的修改），從目前小節開始；音量和畫面用遊戲自己的設定。右鍵或 ▾：選擇預覽程式（4.19／NX）或停止。	Plays the current chart (unsaved changes included) on the DTXMania game screen, from the current bar, with the game's own volume and display settings. Right-click or ▾: choose the preview program (4.19 / NX) or stop.	現在の譜面（未保存の変更を含む）を DTXMania のゲーム画面で現在の小節から再生します。音量と画面はゲーム側の設定です。右クリックまたは ▾：プレビュー用プログラム（4.19／NX）の選択、停止。	현재 채보(저장하지 않은 수정 포함)를 DTXMania 게임 화면에서 현재 마디부터 재생합니다. 볼륨과 화면은 게임 설정을 따릅니다. 오른쪽 클릭 또는 ▾: 미리보기 프로그램(4.19 / NX) 선택 또는 정지.
+選擇預覽用的程式（DTXMania 4.19／DTXMania NX），或新增、更換程式	Choose the preview program (DTXMania 4.19 / DTXMania NX), or add / change one	プレビュー用のプログラム（DTXMania 4.19／DTXMania NX）を選ぶ、または追加・変更	미리보기 프로그램(DTXMania 4.19 / DTXMania NX) 선택 또는 추가·변경
+（找不到檔案）	(file not found)	（ファイルが見つかりません）	(파일을 찾을 수 없음)
+找不到這個程式：{0}	This program cannot be found: {0}	このプログラムが見つかりません：{0}	이 프로그램을 찾을 수 없습니다: {0}
+預覽程式：{0}	Preview program: {0}	プレビュー用プログラム：{0}	미리보기 프로그램: {0}
+選擇其他程式…	Choose another program…	別のプログラムを選択…	다른 프로그램 선택…
+找不到上次用的預覽程式：	The preview program used last time cannot be found:	前回使ったプレビュー用プログラムが見つかりません：	지난번에 쓴 미리보기 프로그램을 찾을 수 없습니다:
+要改用哪一個？	Which one should be used instead?	どれを使いますか？	어느 것을 대신 쓸까요?
+找到 DTXMania NX：	DTXMania NX found:	DTXMania NX が見つかりました：	DTXMania NX를 찾았습니다:
+要用它來預覽嗎？之後可以按 🎮 旁邊的 ▾ 更換。	Use it for previews? You can change it later with the ▾ next to 🎮.	プレビューに使いますか？後で 🎮 の横の ▾ で変更できます。	미리보기에 사용할까요? 나중에 🎮 옆의 ▾로 바꿀 수 있습니다.
+用這個	Use this	これを使う	이것 사용
+第一次使用：請選擇 DTXMania 的執行檔（dtxmania.exe 或 DTXManiaNX.exe）。之後可以按 🎮 旁邊的 ▾ 更換。	First time: please choose the DTXMania program (dtxmania.exe or DTXManiaNX.exe). You can change it later with the ▾ next to 🎮.	初回のみ：DTXMania の実行ファイル（dtxmania.exe または DTXManiaNX.exe）を選んでください。後で 🎮 の横の ▾ で変更できます。	처음 사용: DTXMania 실행 파일(dtxmania.exe 또는 DTXManiaNX.exe)을 선택하세요. 나중에 🎮 옆의 ▾로 바꿀 수 있습니다.
+選擇 DTXMania 的執行檔（dtxmania.exe 或 DTXManiaNX.exe）	Choose the DTXMania program (dtxmania.exe or DTXManiaNX.exe)	DTXMania の実行ファイル（dtxmania.exe または DTXManiaNX.exe）を選択	DTXMania 실행 파일(dtxmania.exe 또는 DTXManiaNX.exe) 선택
+DTXMania NX 還在開啟中，請等視窗出現後再按一次。	DTXMania NX is still starting; press again once its window appears.	DTXMania NX はまだ起動中です。ウィンドウが表示されてからもう一度押してください。	DTXMania NX가 아직 시작 중입니다. 창이 나타나면 다시 누르세요.
+DTXMania NX 已經開著（不是編輯器開的）。	DTXMania NX is already open (not opened by the editor).	DTXMania NX はすでに開いています（エディターが開いたものではありません）。	DTXMania NX가 이미 열려 있습니다(편집기가 연 것이 아님).
+預覽會在那個視窗播放，取代它現在的畫面；編輯器不會把它關掉。要繼續嗎？	The preview will play in that window and replace what it shows now; the editor will not close it. Continue?	プレビューはそのウィンドウで再生され、今の画面は置き換わります。エディターがそれを閉じることはありません。続けますか？	미리보기가 그 창에서 재생되어 지금 화면을 대신합니다. 편집기가 그 창을 닫지는 않습니다. 계속할까요?
+在那個視窗播放	Play in that window	そのウィンドウで再生	그 창에서 재생
+DTXMania NX 預覽：從小節 {0:D3} 開始播放（用已經開著的視窗）。	DTXMania NX preview: playing from bar {0:D3} (in the window already open).	DTXMania NX プレビュー：小節 {0:D3} から再生します（開いているウィンドウを使用）。	DTXMania NX 미리보기: {0:D3} 마디부터 재생합니다(이미 열린 창 사용).
+DTXMania NX 預覽：從小節 {0:D3} 開始播放（第一次開啟要等幾秒）。	DTXMania NX preview: playing from bar {0:D3} (the first start takes a few seconds).	DTXMania NX プレビュー：小節 {0:D3} から再生します（初回の起動は数秒かかります）。	DTXMania NX 미리보기: {0:D3} 마디부터 재생합니다(처음 시작은 몇 초 걸립니다).
+DTXMania NX 沒有開啟視窗就結束了（可能另一個 DTXMania 正在執行）。請先關掉其他 DTXMania 再試一次。	DTXMania NX closed without opening a window (another DTXMania may be running). Close other DTXMania windows and try again.	DTXMania NX がウィンドウを開かずに終了しました（別の DTXMania が実行中かもしれません）。ほかの DTXMania を閉じてからもう一度試してください。	DTXMania NX가 창을 열지 않고 종료되었습니다(다른 DTXMania가 실행 중일 수 있음). 다른 DTXMania를 닫고 다시 시도하세요.
+新增或更換程式…	Add or change a program…	プログラムを追加・変更…	프로그램 추가·변경…
+⏹ 停止 DTXMania NX 的預覽播放	⏹ Stop the DTXMania NX preview playback	⏹ DTXMania NX のプレビュー再生を停止	⏹ DTXMania NX 미리보기 재생 정지
+DTXMania NX 正以一般遊戲模式開著，無法在裡面播放預覽，也不能同時再開一個。	DTXMania NX is open in normal game mode: a preview cannot play in it, and a second one cannot be opened next to it.	DTXMania NX が通常のゲームモードで開いています。その中ではプレビューを再生できず、もう 1 つ開くこともできません。	DTXMania NX가 일반 게임 모드로 열려 있습니다. 그 안에서는 미리보기를 재생할 수 없고 하나 더 열 수도 없습니다.
+要關掉它，改開預覽視窗嗎？（關掉前請先確認遊戲裡沒有進行中的東西）	Close it and open the preview window instead? (Make sure nothing is in progress in the game first.)	それを閉じて、プレビュー用ウィンドウを開きますか？（閉じる前に、ゲームで進行中のものがないか確認してください）	그것을 닫고 미리보기 창을 열까요? (닫기 전에 게임에서 진행 중인 것이 없는지 확인하세요)
+關掉它並預覽	Close it and preview	閉じてプレビュー	닫고 미리보기
+DTXMania NX 正開著，預覽已取消。	DTXMania NX is open; the preview was cancelled.	DTXMania NX が開いているため、プレビューを中止しました。	DTXMania NX가 열려 있어 미리보기를 취소했습니다.
+DTXMania NX 沒有關閉，預覽已取消。	DTXMania NX did not close; the preview was cancelled.	DTXMania NX が閉じなかったため、プレビューを中止しました。	DTXMania NX가 닫히지 않아 미리보기를 취소했습니다.
+；已移除和 BGM 重複的引用 WAV{0}	; removed WAV{0}, a duplicate reference of the BGM	。BGM と重複した参照 WAV{0} を削除しました	; BGM과 중복된 참조 WAV{0}을(를) 제거했습니다
+；WAV{0} 也是這個 BGM 檔，但其他軌道上有 Note 使用，所以保留	; WAV{0} is the same file as the BGM, but Notes on other lanes use it, so it was kept	。WAV{0} も同じ BGM ファイルですが、他のレーンの Note が使っているので残しました	; WAV{0}도 같은 BGM 파일이지만 다른 레인의 Note가 사용하므로 유지했습니다
 '@
 function ConvertFrom-UiTextField([string]$f){
  if($f -eq '∅'){return ''}
@@ -1800,11 +2030,16 @@ function Set-UiLanguage([string]$lang){
  return $true
 }
 # ================= end v0.9 UI language =================
-$script:lanes=@('LC','HH','LP','SN','BD','HT','MT','FT','CY','BGM','伴奏')
-$script:channels=@('1A','11','1B','12','13','14','15','17','16','01','66')
-# v0.7.10: channels that share an existing display lane. 1C (left bass/double kick) -> LP lane, 18 (open HH) -> HH lane, 19 (ride) -> CY lane.
+$script:lanes=@('LC','HH','LP','SN','BD','HT','MT','FT','CY','RD','BGM','伴奏')
+$script:channels=@('1A','11','1B','12','13','14','15','17','16','19','01','66')
+# v0.7.10: channels that share an existing display lane. 1C (left bass/double kick) -> LP lane, 18 (open HH) -> HH lane.
+# v0.9.5: ride (19) has its own RD lane right of CY (10 drum lanes, as in DTXMania NX). 16 stays the right crash.
 # Each note keeps its ORIGINAL channel in the DTX; only the on-screen lane is shared.
-$script:channelAlias=@{'1C'='1B';'18'='11';'19'='16'}
+$script:channelAlias=@{'1C'='1B';'18'='11'}
+$script:laneCount=$script:lanes.Count
+$script:drumLaneMax=[array]::IndexOf([object[]]$script:channels,'19')   # last DRUM lane (RD); BGM / 伴奏 come after it
+$script:bgmLane=[array]::IndexOf([object[]]$script:channels,'01')
+$script:accompLane=[array]::IndexOf([object[]]$script:channels,'66')
 $script:displayChannels=@($script:channels)+@($script:channelAlias.Keys)
 $script:laneByChannel=@{}
 for($li=0;$li -lt $script:channels.Count;$li++){$script:laneByChannel[[string]$script:channels[$li]]=$li}
@@ -1815,9 +2050,64 @@ function Get-LaneIndex([string]$channel){
   if($null -eq $v){return -1}
   return [int]$v
 }
-$script:laneHex=@('#DB65B9','#4DE0EC','#FF72BF','#FFD05B','#C9A2FF','#65D9A2','#F04850','#E69F62','#59A4FF','#8083FA','#32E0C0')
+$script:laneHex=@('#DB65B9','#4DE0EC','#FF72BF','#FFD05B','#C9A2FF','#65D9A2','#F04850','#E69F62','#59A4FF','#B7D65A','#8083FA','#32E0C0')
 # Darker, higher-contrast fills shared by edit mode and playback mode.
-$script:noteHex=@('#9A347B','#267D88','#A43C76','#9E7725','#7354A4','#317E59','#A72C38','#93603B','#326AAB','#5053A9','#187F70')
+$script:noteHex=@('#9A347B','#267D88','#A43C76','#9E7725','#7354A4','#317E59','#A72C38','#93603B','#326AAB','#6B8A26','#5053A9','#187F70')
+# v0.9.5: CY / RD 合併 (view only). Split = the 10 drum lanes above (DTXMania NX). Merged = no RD column: ride (19) notes
+# are drawn in the CY column, like 9-lane DTXMania, in the RD colour. Notes always keep their own channel; nothing in
+# the chart, the undo history or the saved file depends on the view. Remembered in LaneLayout.txt (personal setting).
+$script:laneModelFull=@{Lanes=$script:lanes;Channels=$script:channels;LaneHex=$script:laneHex;NoteHex=$script:noteHex;Alias=$script:channelAlias}
+$script:rdMergedHex='#6B8A26'
+$script:cyRdMerged=$false
+$script:laneLayoutFile=Join-Path $script:appDir 'LaneLayout.txt'
+function Set-LaneModel([bool]$merged) {
+ $m=$script:laneModelFull;$keep=@()
+ for($i=0;$i -lt $m.Channels.Count;$i++){if(-not ($merged -and [string]$m.Channels[$i] -eq '19')){$keep+=$i}}
+ $script:lanes=@(foreach($i in $keep){$m.Lanes[$i]});$script:channels=@(foreach($i in $keep){$m.Channels[$i]})
+ $script:laneHex=@(foreach($i in $keep){$m.LaneHex[$i]});$script:noteHex=@(foreach($i in $keep){$m.NoteHex[$i]})
+ $al=@{};foreach($k in @($m.Alias.Keys)){$al[$k]=$m.Alias[$k]};if($merged){$al['19']='16'}
+ $script:channelAlias=$al
+ $script:laneCount=$script:lanes.Count
+ $script:bgmLane=[array]::IndexOf([object[]]$script:channels,'01')
+ $script:accompLane=[array]::IndexOf([object[]]$script:channels,'66')
+ $script:drumLaneMax=$script:bgmLane-1   # last DRUM lane (RD, or CY when merged); BGM / 伴奏 come after it
+ $script:displayChannels=@($script:channels)+@($script:channelAlias.Keys)
+ $script:laneByChannel=@{}
+ for($li=0;$li -lt $script:channels.Count;$li++){$script:laneByChannel[[string]$script:channels[$li]]=$li}
+ foreach($ak in @($script:channelAlias.Keys)){$script:laneByChannel[[string]$ak]=$script:laneByChannel[[string]$script:channelAlias[$ak]]}
+ $script:cyRdMerged=$merged
+}
+function Read-LaneLayoutSetting {
+ try{if([IO.File]::Exists($script:laneLayoutFile)){return ([IO.File]::ReadAllText($script:laneLayoutFile).Trim() -ieq 'merged')}}catch{}
+ return $false
+}
+function Save-LaneLayoutSetting {
+ try{[IO.File]::WriteAllText($script:laneLayoutFile,$(if($script:cyRdMerged){'merged'}else{'split'}),(New-Object Text.UTF8Encoding($false)))}catch{Log ('LANE_LAYOUT_SAVE_FAILED '+$_.Exception.Message)}
+}
+# Merged view: a CY (16) and a RD (19) note at the same place are drawn side by side (CY left half, RD right half),
+# so each one can be seen, clicked, selected and deleted on its own.
+function Get-CyRdKey($n){return ('{0}|{1}' -f [int]$n.Bar,[math]::Round(691200.0*[double]$n.Numer/[double]$n.Denom))}
+function Get-CyRdPairs {
+ if(-not $script:cyRdMerged){return $null}
+ $a=New-Object 'System.Collections.Generic.HashSet[string]';$b=New-Object 'System.Collections.Generic.HashSet[string]'
+ foreach($n in $script:events){$c=[string]$n.Channel;if($c -eq '16'){[void]$a.Add((Get-CyRdKey $n))}elseif($c -eq '19'){[void]$b.Add((Get-CyRdKey $n))}}
+ $a.IntersectWith($b)
+ return ,$a
+}
+function Get-CyRdHalf($n,$pairs) {
+ if(-not $script:cyRdMerged -or $null -eq $pairs -or $pairs.Count -eq 0){return 0}
+ $c=[string]$n.Channel;if($c -ne '16' -and $c -ne '19'){return 0}
+ if(-not $pairs.Contains((Get-CyRdKey $n))){return 0}
+ if($c -eq '16'){return 1};return 2
+}
+# local x range (inside the lane) of a note drawn $nw wide in a lane $cw wide: whole, left half or right half
+function Get-NoteSpan([double]$cw,[double]$nw,[int]$half) {
+ $x0=($cw-$nw)/2.0;$x1=($cw+$nw)/2.0
+ if($half -eq 1){$x1=$cw/2.0}elseif($half -eq 2){$x0=$cw/2.0}
+ return @($x0,$x1)
+}
+if(Read-LaneLayoutSetting){Set-LaneModel $true}
+
 $script:file=$null
 # True only for a blank DTX created in this editor during the current session.
 # An existing DTX opened from disk uses its authored last measure as playback end.
@@ -1895,7 +2185,7 @@ $script:previewTimer=New-Object System.Windows.Threading.DispatcherTimer
 $script:previewTimer.Interval=[TimeSpan]::FromSeconds(3)
 $script:ffmpegExe=$null
 $script:ffmpegPrompted=$false
-$script:cacheDir=Join-Path $env:LOCALAPPDATA 'DTXChartEditor\PreviewCache'
+$script:cacheDir=$(if($env:DTX_EDITOR_CACHE_DIR){[string]$env:DTX_EDITOR_CACHE_DIR}else{Join-Path $env:LOCALAPPDATA 'DTXChartEditor\PreviewCache'})   # the variable is for tests
 [IO.Directory]::CreateDirectory($script:cacheDir) | Out-Null
 $script:ffmpegConfig=Join-Path $script:appDir 'FFmpeg_Path.txt'
 # The FFmpeg executable is NOT bundled: users can reuse the one from their existing Toolbox.
@@ -1914,7 +2204,7 @@ function Get-PreviewFFmpeg {
     $dlg=New-Object System.Windows.Forms.OpenFileDialog
     $dlg.Title=(T '選擇 DTXMania Toolbox 裡面的 ffmpeg.exe')
     $dlg.Filter='FFmpeg (ffmpeg.exe)|ffmpeg.exe'
-    if($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK){
+    if($dlg.ShowDialog((Get-FormsOwner)) -eq [System.Windows.Forms.DialogResult]::OK){
         $script:ffmpegExe=$dlg.FileName
         try{[IO.File]::WriteAllText($script:ffmpegConfig,$script:ffmpegExe,[Text.Encoding]::UTF8)}catch{Log ('FFMPEG_CONFIG_WRITE_FAILED '+$_.Exception.Message)}
         Log ('FFMPEG_SELECTED '+$script:ffmpegExe)
@@ -1930,7 +2220,11 @@ function Convert-ToPreviewWav([string]$source) {
     $sha=[System.Security.Cryptography.SHA256]::Create()
     try{$hash=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($identity)))).Replace('-','').Substring(0,24)}finally{$sha.Dispose()}
     $target=Join-Path $script:cacheDir ($hash+'.wav')
-    if((Test-Path -LiteralPath $target) -and (Get-Item -LiteralPath $target).Length -gt 44){return $target}
+    if((Test-Path -LiteralPath $target) -and (Get-Item -LiteralPath $target).Length -gt 44){
+        # mark it as used, so the start-up clean-up removes the least recently used files first
+        try{[IO.File]::SetLastAccessTimeUtc($target,[DateTime]::UtcNow)}catch{}
+        return $target
+    }
     $psi=New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName=$exe
     # File name quotes are required for spaces and Chinese paths.
@@ -1985,8 +2279,11 @@ function Write-OperationHistory([string]$kind,[long]$operationId,[string]$reason
 # BGM identity is derived from DTX Channel 01, never from the literal WAV ID "01".
 # Keep a session-local BGM choice after clicking Add BGM or deleting its Note.
 function Get-BgmNoteIds($notes) {
-    return [string[]]@($notes | Where-Object {$null -ne $_ -and [string]$_.Channel -eq '01'} |
-        ForEach-Object {([string]$_.Id).ToUpperInvariant()} | Sort-Object -Unique)
+    # v0.9.5: a plain loop (the pipeline took 20-30 ms on a big chart and runs several times per edit).
+    # Same result as Sort-Object -Unique: current culture, case ignored.
+    $set=New-Object 'System.Collections.Generic.SortedSet[string]' ([StringComparer]::CurrentCultureIgnoreCase)
+    foreach($n in @($notes)){if($null -ne $n -and [string]$n.Channel -eq '01'){[void]$set.Add(([string]$n.Id).ToUpperInvariant())}}
+    return [string[]]@($set)
 }
 function Get-ActiveBgmId {
     $ids=[string[]]@(Get-BgmNoteIds $script:events)
@@ -2275,6 +2572,7 @@ function Update-EditHistoryUI {
         }
         if($script:redoStack.Count -gt 0){[void]$HistoryList.Items.Add(((T '↷ 可重做 ')+$script:redoStack.Count+(T ' 步')))}
     }
+    try{Request-FxSync}catch{}
 }
 function Save-UndoState([string]$reason) {
     if(Test-PlaybackEditLocked){throw (T '同步播放期間禁止修改譜面')}
@@ -2313,11 +2611,21 @@ function Cancel-PendingEdit {
     Write-OperationHistory 'ROLLBACK' $rollback.OpId $rollback.Reason 'FAILED_OR_CANCELLED' $null
     Log ('HISTORY_ROLLBACK id='+$rollback.OpId+' reason='+$rollback.Reason)
 }
+# Everything the sound list shows (see Refresh-Sounds): references, their files, imported files, the BGM and its lock.
+function Get-SoundListSignature {
+    $sb=New-Object System.Text.StringBuilder
+    foreach($k in @($script:sounds.Keys|Sort-Object)){[void]$sb.Append($k).Append('=').Append([string]$script:sounds[$k]).Append('>').Append([string]$script:sourcePaths[$k]).Append('|').Append([string]$script:pendingSoundCopies[$k]).Append(';')}
+    [void]$sb.Append('#lib:');foreach($k in @($script:audioLibrary.Keys|Sort-Object)){[void]$sb.Append($k).Append('=').Append([string]$script:audioLibrary[$k]).Append(';')}
+    [void]$sb.Append('#bgm:').Append([string](Get-ActiveBgmId)).Append('#lock:').Append([bool]$script:bgmRefLocked).Append('#sel:').Append([string]$script:selectedWav)
+    if($script:bgmRefLocked){[void]$sb.Append('#prot:').Append((@(Get-BgmProtectedWavIds $script:events)) -join ',')}
+    return $sb.ToString()
+}
 function Restore-EditorSnapshot($state) {
     Assert-EditorSnapshotValid $state
     $script:historyBusy=$true
     try {
         Stop-SoundPreview
+        $sigBefore=Get-SoundListSignature
         $script:events=New-Object System.Collections.ArrayList
         foreach($n in $state.Events){[void]$script:events.Add((MakeNote ([int]$n.Bar) ([string]$n.Channel) ([int]$n.Numer) ([int]$n.Denom) ([string]$n.Id)))}
         $script:edited=@{} + $state.Edited; $script:lines=[string[]]@($state.Lines)
@@ -2329,7 +2637,10 @@ function Restore-EditorSnapshot($state) {
         $script:pendingBgmId=if($state.PSObject.Properties['PendingBgmId']){[string]$state.PendingBgmId}else{$null}
         $script:dirty=[bool]$state.Dirty
         Clear-Selection
-        Refresh-Sounds
+        # v0.9.5: rebuilding the sound list took about 0.2 s of every undo on a big chart; skip it when nothing it shows changed
+        $sigAfter=Get-SoundListSignature
+        if($soundList -and $sigAfter -eq $sigBefore -and $soundList.Items.Count -gt 0){Update-BgmLockUI;Update-QuickPanel;Log 'SOUND_LIBRARY_REFRESH_SKIPPED unchanged'}
+        else{Refresh-Sounds}
         Refresh-References
         if($script:selectedRefId -and $script:sounds.ContainsKey($script:selectedRefId)){
             $RefIdBox.Text=$script:selectedRefId
@@ -2442,6 +2753,8 @@ public static class DtxConsoleGuard {
     [DllImport("kernel32.dll")] static extern IntPtr GetConsoleWindow();
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int c);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    // false while a dialog or message box of the editor is open (the automatic backup waits for it to close)
+    [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr h);
     public delegate bool CtrlHandler(int ctrlType);
     [DllImport("kernel32.dll")] static extern bool SetConsoleCtrlHandler(CtrlHandler h, bool add);
     static CtrlHandler keep; static Dispatcher disp; static Action onClose; static bool hidden;
@@ -2469,20 +2782,27 @@ function Write-RecoveryFile([string]$why) {
  if(-not $script:dirty -or -not $script:file){return $false}
  $p=Get-RecoveryFile
  [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($p))
- $ev=@(foreach($n in $script:events){[string]$n.Bar+','+[string]$n.Channel+','+[string]$n.Numer+','+[string]$n.Denom+','+[string]$n.Id})
- $o=[ordered]@{Format='DTXEDITOR-RECOVERY-1';File=[string]$script:file;SavedUtc=[DateTime]::UtcNow.ToString('o');Why=$why
-  Lines=[string[]]@($script:lines);Events=[string[]]$ev;Edited=@($script:edited.Keys);Sounds=$script:sounds;SourcePaths=$script:sourcePaths
-  PendingCopies=$script:pendingSoundCopies;AudioLibrary=@($script:audioLibrary.Keys);PendingBgmId=[string]$script:pendingBgmId}
  $tmp=$p+'.tmp'
- [IO.File]::WriteAllText($tmp,(ConvertTo-Json $o -Depth 4 -Compress),(New-Object Text.UTF8Encoding($false)))
+ [IO.File]::WriteAllText($tmp,(Get-RecoveryJson $why),(New-Object Text.UTF8Encoding($false)))
  if([IO.File]::Exists($p)){[IO.File]::Delete($p)}
  [IO.File]::Move($tmp,$p)
- Log ('RECOVERY_WRITTEN why='+$why+' events='+$ev.Count)
+ Log ('RECOVERY_WRITTEN why='+$why+' events='+$script:events.Count)
  return $true
+}
+# The unsaved state as recovery JSON (also used by the automatic backup). SavedUtc is left out when $noTime is set,
+# so two states can be compared.
+function Get-RecoveryJson([string]$why,[switch]$noTime) {
+ $ev=@(foreach($n in $script:events){[string]$n.Bar+','+[string]$n.Channel+','+[string]$n.Numer+','+[string]$n.Denom+','+[string]$n.Id})
+ $o=[ordered]@{Format='DTXEDITOR-RECOVERY-1';File=[string]$script:file;SavedUtc=$(if($noTime){''}else{[DateTime]::UtcNow.ToString('o')});Why=$why
+  Lines=[string[]]@($script:lines);Events=[string[]]$ev;Edited=@($script:edited.Keys);Sounds=$script:sounds;SourcePaths=$script:sourcePaths
+  PendingCopies=$script:pendingSoundCopies;AudioLibrary=@($script:audioLibrary.Keys);PendingBgmId=[string]$script:pendingBgmId}
+ return (ConvertTo-Json $o -Depth 4 -Compress)
 }
 $script:recoveryFromFailedSave=$false
 # Only for these charts: a recovery file of another song is never touched.
 function Remove-RecoveryFile([string[]]$charts) {
+ # saved or given up: the automatic backup of this session is no longer something to offer after a crash
+ try{Clear-AutoBackupPending $charts}catch{Log ('AUTOBACKUP_CLEAR_FAILED '+$_.Exception.Message)}
  try{
   $p=Get-RecoveryFile;if(-not [IO.File]::Exists($p)){return}
   $f=[string]([IO.File]::ReadAllText($p,[Text.Encoding]::UTF8) | ConvertFrom-Json).File
@@ -2537,6 +2857,7 @@ function Show-RecoveryOffer {
  $rec=$null
  try{$rec=Read-RecoveryState $p}catch{Log ('RECOVERY_READ_FAILED '+$_.Exception.Message);try{[IO.File]::Move($p,$p+'.bad_'+(Get-Date).ToString('yyyyMMdd_HHmmss'))}catch{};return}
  $name=[IO.Path]::GetFileName($rec.File)
+ $script:recoveryOfferFile=[string]$rec.File   # the automatic backup of the same chart is older: it is not offered again
  $when='';try{$when=([DateTime]::Parse($rec.SavedUtc,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)).ToLocalTime().ToString('yyyy-MM-dd HH:mm')}catch{}
  if(-not [IO.File]::Exists($rec.File)){
   [System.Windows.MessageBox]::Show(((T '上次編輯器被強制關閉時，「{0}」有尚未儲存的修改，但這個 DTX 已經不在原位置，無法復原。') -f $name),(T '復原未儲存的修改'),'OK','Warning')|Out-Null
@@ -2561,6 +2882,232 @@ function Show-RecoveryOffer {
   [System.Windows.MessageBox]::Show(((T '無法還原：')+$_.Exception.Message),(T '復原未儲存的修改'),'OK','Error')|Out-Null
  }
 }
+# ---- v0.9.5 automatic backup --------------------------------------------------------------------------------
+# Every few minutes, while there are unsaved changes, the editing state (the recovery format above) is written to
+# %LOCALAPPDATA%\DTXChartEditor\AutoBackup\<song>_<file>_<hash>\<time>.json - never next to or over the DTX itself.
+# Each running editor keeps a small session file there; a clean exit removes it. A session file whose editor is no
+# longer running and that still points at a backup means the editor was killed (Task Manager, power loss, crash):
+# the next start offers that backup. Saving or giving up the changes clears it.
+# Optional AutoBackup.txt next to the editor: minutes between backups (0 = off). It is not created automatically.
+$script:autoBackupRoot=$(if($env:DTX_EDITOR_AUTOBACKUP_DIR){[string]$env:DTX_EDITOR_AUTOBACKUP_DIR}else{Join-Path $env:LOCALAPPDATA 'DTXChartEditor\AutoBackup'})   # the variable is for tests
+$script:autoBackupMinutes=3.0;$script:autoBackupKeep=10;$script:autoBackupMaxDays=30
+$script:autoBackupLastJson='';$script:autoBackupLastFile='';$script:autoBackupError='';$script:autoBackupSession=$null;$script:autoBackupTimer=$null
+$script:recoveryOfferFile=''
+function Get-AutoBackupSettings {
+ try{
+  $p=Join-Path $script:appDir 'AutoBackup.txt'
+  if([IO.File]::Exists($p)){$v=0.0;$s=([IO.File]::ReadAllText($p)).Trim()
+   if([double]::TryParse($s,[Globalization.NumberStyles]::Float,[Globalization.CultureInfo]::InvariantCulture,[ref]$v)){$script:autoBackupMinutes=[math]::Max(0.0,[math]::Min(60.0,$v))}}
+ }catch{}
+}
+function Get-AutoBackupChartDir([string]$file) {
+ $full=[IO.Path]::GetFullPath($file)
+ $sha=[Security.Cryptography.SHA256]::Create()
+ try{$h=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($full.ToUpperInvariant())))).Replace('-','').Substring(0,10)}finally{$sha.Dispose()}
+ $name=([IO.Path]::GetFileName([IO.Path]::GetDirectoryName($full))+'_'+[IO.Path]::GetFileNameWithoutExtension($full))
+ foreach($c in [IO.Path]::GetInvalidFileNameChars()){$name=$name.Replace([string]$c,'_')}
+ if($name.Length -gt 48){$name=$name.Substring(0,48)}
+ return (Join-Path $script:autoBackupRoot ($name+'_'+$h))
+}
+# Replaces the file in one step (no moment without a session file, even if the editor is killed right then).
+function Write-AutoBackupSession {
+ $s=$script:autoBackupSession;if(-not $s){return}
+ $o=[ordered]@{Format='DTXEDITOR-AUTOBACKUP-SESSION-1';Pid=$PID;StartUtcTicks=[long]$s.Start;File=[string]$s.File;Backup=[string]$s.Backup;Pending=[bool]$s.Pending}
+ $tmp=$s.Path+'.tmp'
+ [IO.File]::WriteAllText($tmp,(ConvertTo-Json $o -Compress),(New-Object Text.UTF8Encoding($false)))
+ if([IO.File]::Exists($s.Path)){[IO.File]::Replace($tmp,$s.Path,[NullString]::Value)}else{[IO.File]::Move($tmp,$s.Path)}
+}
+function Initialize-AutoBackup {
+ Get-AutoBackupSettings
+ if($script:autoBackupMinutes -le 0){Log 'AUTOBACKUP_OFF';return}
+ try{
+  $d=Join-Path $script:autoBackupRoot 'sessions';[void][IO.Directory]::CreateDirectory($d)
+  $st=[Diagnostics.Process]::GetCurrentProcess().StartTime.ToUniversalTime().Ticks
+  $script:autoBackupSession=[pscustomobject]@{Path=(Join-Path $d ('{0}_{1}.json' -f $PID,$st));Start=$st;File='';Backup='';Pending=$false}
+  Write-AutoBackupSession
+ }catch{$script:autoBackupSession=$null;Log ('AUTOBACKUP_INIT_FAILED '+$_.Exception.Message)}
+ $script:autoBackupTimer=New-Object System.Windows.Threading.DispatcherTimer
+ $script:autoBackupTimer.Interval=[TimeSpan]::FromMinutes($script:autoBackupMinutes)
+ $script:autoBackupTimer.Add_Tick({try{[void](Invoke-AutoBackup 'timer')}catch{Log ('AUTOBACKUP_TICK_FAILED '+$_.Exception.Message)}})
+ $script:autoBackupTimer.Start()
+ Log ('AUTOBACKUP_ON minutes='+$script:autoBackupMinutes)
+}
+# Writes a backup when the unsaved state differs from the last one. Waits while a dialog is open or a drag is going on.
+function Invoke-AutoBackup([string]$why) {
+ $s=$script:autoBackupSession
+ if($s -and $s.Pending -and -not $script:dirty){$s.Pending=$false;try{Write-AutoBackupSession}catch{}}
+ if(-not $script:file -or -not $script:dirty -or -not $s){return $false}
+ $busy=[bool]$script:dragActive
+ try{$h=(New-Object System.Windows.Interop.WindowInteropHelper($window)).Handle;if($h -ne [IntPtr]::Zero -and -not [DtxConsoleGuard]::IsWindowEnabled($h)){$busy=$true}}catch{}
+ if($busy -and $why -eq 'timer'){
+  # try again soon instead of in a few minutes
+  if($script:autoBackupTimer){$script:autoBackupTimer.Interval=[TimeSpan]::FromSeconds(20)};Log 'AUTOBACKUP_WAIT';return $false
+ }
+ if($script:autoBackupTimer){$script:autoBackupTimer.Interval=[TimeSpan]::FromMinutes($script:autoBackupMinutes)}
+ $sw=[Diagnostics.Stopwatch]::StartNew()
+ $json=Get-RecoveryJson 'autobackup' -noTime
+ if($json -ceq $script:autoBackupLastJson -and [string]$script:file -eq $script:autoBackupLastFile){return $false}
+ $p='';$tmp=''
+ try{
+  $dir=Get-AutoBackupChartDir ([string]$script:file);[void][IO.Directory]::CreateDirectory($dir)
+  $p=Join-Path $dir ([DateTime]::Now.ToString('yyyyMMdd_HHmmss_fff')+'.json');$tmp=$p+'.tmp'
+  $text=([regex]'"SavedUtc":""').Replace($json,('"SavedUtc":"'+[DateTime]::UtcNow.ToString('o')+'"'),1)
+  [IO.File]::WriteAllText($tmp,$text,(New-Object Text.UTF8Encoding($false)))
+  [IO.File]::Move($tmp,$p)
+  $s.File=[string]$script:file;$s.Backup=$p;$s.Pending=$true
+  Write-AutoBackupSession
+ }catch{
+  $m=$_.Exception.Message
+  try{if($tmp -and [IO.File]::Exists($tmp)){[IO.File]::Delete($tmp)}}catch{}
+  Log ('AUTOBACKUP_FAILED '+$m)
+  # one notice in the status bar per kind of problem, no message boxes
+  if($script:autoBackupError -ne $m){$script:autoBackupError=$m;$status.Text=(T '⚠ 自動備份失敗（磁碟空間不足，或備份資料夾無法寫入）；修改還在編輯器裡，請記得存檔。')}
+  return $false
+ }
+ $script:autoBackupLastJson=$json;$script:autoBackupLastFile=[string]$script:file
+ if($script:autoBackupError){$script:autoBackupError='';$status.Text=(T '自動備份恢復正常。')}
+ # keep the newest few per chart
+ try{foreach($old in @(Get-ChildItem -LiteralPath $dir -Filter '*.json' -File | Sort-Object Name -Descending | Select-Object -Skip $script:autoBackupKeep)){try{[IO.File]::Delete($old.FullName)}catch{}}}catch{}
+ Log ('AUTOBACKUP_WRITTEN why='+$why+' events='+$script:events.Count+' ms='+$sw.ElapsedMilliseconds)
+ return $true
+}
+function Clear-AutoBackupPending([string[]]$charts) {
+ $s=$script:autoBackupSession;if(-not $s -or -not $s.Pending){return}
+ if(@($charts | Where-Object {$_ -and [string]::Equals([string]$_,[string]$s.File,[StringComparison]::OrdinalIgnoreCase)}).Count -eq 0){return}
+ $s.Pending=$false;$script:autoBackupLastJson=''
+ Write-AutoBackupSession
+ Log 'AUTOBACKUP_CLEARED'
+}
+# Clean exit: nothing to offer next time.
+function Close-AutoBackupSession {
+ try{if($script:autoBackupTimer){$script:autoBackupTimer.Stop()}}catch{}
+ $s=$script:autoBackupSession;if(-not $s){return}
+ if($s.Pending -and $script:dirty){return}   # closing with unsaved changes that were neither saved nor given up: keep them
+ try{if([IO.File]::Exists($s.Path)){[IO.File]::Delete($s.Path)}}catch{Log ('AUTOBACKUP_SESSION_REMOVE_FAILED '+$_.Exception.Message)}
+}
+function Test-AutoBackupSessionAlive($j) {
+ try{$pr=[Diagnostics.Process]::GetProcessById([int]$j.Pid)}catch{return $false}
+ try{return ([math]::Abs($pr.StartTime.ToUniversalTime().Ticks-[long]$j.StartUtcTicks) -lt 20000000)}catch{return $false}
+}
+# Next start: offer the backups of editors that did not close normally. One chart can be opened; others wait.
+function Show-AutoBackupOffer {
+ $d=Join-Path $script:autoBackupRoot 'sessions'
+ if(-not [IO.Directory]::Exists($d)){return}
+ $keep=@{};$cands=New-Object System.Collections.ArrayList
+ foreach($fi in @(Get-ChildItem -LiteralPath $d -File -ErrorAction SilentlyContinue)){
+  if($script:autoBackupSession -and [string]::Equals($fi.FullName,$script:autoBackupSession.Path,[StringComparison]::OrdinalIgnoreCase)){continue}
+  if($fi.Extension -ne '.json'){if(($fi.LastWriteTimeUtc) -lt [DateTime]::UtcNow.AddHours(-1)){try{$fi.Delete()}catch{}};continue}
+  $j=$null;try{$j=[IO.File]::ReadAllText($fi.FullName,[Text.Encoding]::UTF8) | ConvertFrom-Json}catch{}
+  if(-not $j -or [string]$j.Format -ne 'DTXEDITOR-AUTOBACKUP-SESSION-1'){continue}
+  if(Test-AutoBackupSessionAlive $j){if($j.Backup){$keep[[string]$j.Backup]=$true};continue}   # another editor that is open now
+  $ok=($j.Pending -and $j.Backup -and [IO.File]::Exists([string]$j.Backup))
+  if($ok -and $script:recoveryOfferFile -and [string]::Equals([string]$j.File,$script:recoveryOfferFile,[StringComparison]::OrdinalIgnoreCase)){$ok=$false}
+  if(-not $ok){try{$fi.Delete()}catch{};continue}
+  $keep[[string]$j.Backup]=$true
+  [void]$cands.Add([pscustomobject]@{Session=$fi.FullName;J=$j})
+ }
+ Remove-OldAutoBackups $keep
+ foreach($c in $cands){
+  if($script:file){Log 'AUTOBACKUP_OFFER_LATER';break}   # a chart is open already: the others are offered next time
+  $rec=$null;try{$rec=Read-RecoveryState ([string]$c.J.Backup)}catch{Log ('AUTOBACKUP_READ_FAILED '+$_.Exception.Message);try{[IO.File]::Delete($c.Session)}catch{};continue}
+  $name=[IO.Path]::GetFileName($rec.File)
+  $whenUtc=[DateTime]::MinValue;$when=''
+  try{$whenUtc=[DateTime]::Parse($rec.SavedUtc,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind).ToUniversalTime();$when=$whenUtc.ToLocalTime().ToString('yyyy-MM-dd HH:mm')}catch{}
+  $notes=@($rec.State.Events).Count
+  if(-not [IO.File]::Exists($rec.File)){
+   [void](Show-ChoiceDialog (T '自動備份') (((T '上次編輯器沒有正常關閉，「{0}」有自動備份的修改（{1}），但這個 DTX 已經不在原位置，無法復原。') -f $name,$when)+"`n`n"+((T '備份檔保留在：{0}') -f [IO.Path]::GetDirectoryName([string]$c.J.Backup))) @((T '知道了')))
+   try{[IO.File]::Delete($c.Session)}catch{};Log ('AUTOBACKUP_CHART_MISSING '+$rec.File);continue
+  }
+  $msg=((T '上次編輯器沒有正常關閉（例如被強制結束、當機或停電）。「{0}」有自動備份的修改：') -f $name)+"`n`n"+
+       ((T '備份時間：{0}') -f $when)+"`n"+((T 'Note 數：{0}') -f $notes)+"`n"+((T '資料夾：{0}') -f [IO.Path]::GetDirectoryName($rec.File))
+  try{if([IO.File]::GetLastWriteTimeUtc($rec.File) -gt $whenUtc.AddSeconds(2)){$msg+="`n`n"+(T '注意：這個 DTX 在備份之後又被儲存過。')}}catch{}
+  $msg+="`n`n"+(T '「還原備份」＝開啟這個譜面並還原備份（還不會寫進 DTX，確認後再存檔）。')+"`n"+(T '「不用」＝不還原（備份檔仍保留一段時間）。')+"`n"+(T '「稍後再說」＝這次先不處理，下次開啟時再問。')
+  $a=Show-ChoiceDialog (T '自動備份：復原未儲存的修改') $msg @((T '還原備份'),(T '不用'),(T '稍後再說'))
+  if($a -eq 0){
+   try{
+    Read-Dtx $rec.File
+    Restore-EditorSnapshot $rec.State
+    Sync-EditedMarks
+    $script:dirty=$true
+    $status.Text=(T '已還原自動備份的修改；確認無誤後請存檔。')
+    Log ('AUTOBACKUP_RESTORED file='+$rec.File+' events='+$notes)
+    # this editor takes the backup over (a second crash before saving must not lose it)
+    if(Invoke-AutoBackup 'restored'){try{[IO.File]::Delete($c.Session)}catch{}}
+   }catch{
+    Log ('AUTOBACKUP_RESTORE_FAILED '+$_.Exception.Message)
+    [System.Windows.MessageBox]::Show(((T '無法還原：')+$_.Exception.Message),(T '自動備份'),'OK','Error')|Out-Null
+   }
+  }elseif($a -eq 1){try{[IO.File]::Delete($c.Session)}catch{};Log 'AUTOBACKUP_DECLINED'}
+  else{Log 'AUTOBACKUP_LATER'}
+ }
+}
+# Backups older than a month go, except ones a session still points at.
+function Remove-OldAutoBackups($keep) {
+ try{
+  $limit=[DateTime]::UtcNow.AddDays(-$script:autoBackupMaxDays)
+  foreach($dir in @(Get-ChildItem -LiteralPath $script:autoBackupRoot -Directory -ErrorAction SilentlyContinue)){
+   if($dir.Name -eq 'sessions' -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)){continue}
+   foreach($fi in @(Get-ChildItem -LiteralPath $dir.FullName -File -ErrorAction SilentlyContinue)){
+    if($keep.ContainsKey($fi.FullName)){continue}
+    if($fi.Extension -eq '.tmp' -and $fi.LastWriteTimeUtc -lt [DateTime]::UtcNow.AddHours(-1)){try{$fi.Delete()}catch{};continue}
+    if($fi.Extension -eq '.json' -and $fi.LastWriteTimeUtc -lt $limit){try{$fi.Delete()}catch{}}
+   }
+   if(@(Get-ChildItem -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue).Count -eq 0){try{$dir.Delete()}catch{}}
+  }
+ }catch{Log ('AUTOBACKUP_PRUNE_FAILED '+$_.Exception.Message)}
+}
+# ---- v0.9.5 preview cache clean-up ------------------------------------------------------------------------------
+# The preview cache (sounds converted by ffmpeg, re-made when needed) grows forever otherwise. At start, in the
+# background: files not used for 7 days go, then the oldest until the folder is under 500 MB. Only the editor's own
+# file names in its own folder; files in use or touched in the last 10 minutes are skipped. Old fxprev_ files
+# (sound panel previews left by an editor that was not closed normally) go after 12 hours.
+$script:cacheMaxBytes=500MB;$script:cacheMaxDays=7;$script:cacheJob=$null
+function Start-PreviewCacheCleanup {
+ try{
+  $ps=[PowerShell]::Create()
+  [void]$ps.AddScript({param($dir,$maxBytes,$maxDays)
+   $out=[ordered]@{Deleted=0;Freed=0L;Skipped=0;Left=0L;Error=''}
+   try{
+    $di=New-Object IO.DirectoryInfo($dir)
+    if(-not $di.Exists -or ($di.Attributes -band [IO.FileAttributes]::ReparsePoint)){return [pscustomobject]$out}
+    $rx=[regex]'^(?:[0-9A-F]{24}|fxprev_\d{1,20})\.wav$'
+    $now=[DateTime]::UtcNow;$recent=$now.AddMinutes(-10)
+    $files=New-Object System.Collections.ArrayList
+    foreach($f in $di.GetFiles()){if($rx.IsMatch($f.Name) -and -not ($f.Attributes -band [IO.FileAttributes]::ReparsePoint)){[void]$files.Add($f)}}
+    # "last used" = the later of write and access time. A cache hit only sets the access time: changing the write time
+    # would change the cache keys built from it (the BGM low-end analysis) and make that work run again.
+    $used={param($f) if($f.LastAccessTimeUtc -gt $f.LastWriteTimeUtc){$f.LastAccessTimeUtc}else{$f.LastWriteTimeUtc}}
+    $del={param($f) try{$f.Refresh();if(-not $f.Exists){return $true};if($f.LastWriteTimeUtc -gt $recent){$out.Skipped++;return $false}
+     $len=$f.Length;$f.Delete();$out.Deleted++;$out.Freed+=$len;return $true}catch{$out.Skipped++;return $false}}
+    $left=New-Object System.Collections.ArrayList
+    foreach($f in $files){
+     $old=$(if($f.Name.StartsWith('fxprev_')){(& $used $f) -lt $now.AddHours(-12)}else{(& $used $f) -lt $now.AddDays(-$maxDays)})
+     if($old -and (& $del $f)){continue}
+     if(-not $f.Name.StartsWith('fxprev_')){[void]$left.Add($f)}
+    }
+    $total=0L;foreach($f in $left){$total+=$f.Length}
+    foreach($f in @($left | Sort-Object {& $used $_})){
+     if($total -le $maxBytes){break}
+     $len=$f.Length;if(& $del $f){$total-=$len}
+    }
+    $out.Left=$total
+   }catch{$out.Error=$_.Exception.Message}
+   return [pscustomobject]$out
+  })
+  [void]$ps.AddArgument([string]$script:cacheDir).AddArgument([long]$script:cacheMaxBytes).AddArgument([double]$script:cacheMaxDays)
+  $script:cacheJob=[pscustomobject]@{PS=$ps;Handle=$ps.BeginInvoke()}
+  $t=New-Object System.Windows.Threading.DispatcherTimer;$t.Interval=[TimeSpan]::FromSeconds(2)
+  $t.Add_Tick({param($s,$e)
+   $j=$script:cacheJob;if(-not $j){$s.Stop();return}
+   if(-not $j.Handle.IsCompleted){return}
+   $s.Stop()
+   try{$r=@($j.PS.EndInvoke($j.Handle))[0];Log ('PREVIEW_CACHE_CLEANUP deleted='+$r.Deleted+' freedMB='+[math]::Round($r.Freed/1MB)+' skipped='+$r.Skipped+' leftMB='+[math]::Round($r.Left/1MB)+$(if($r.Error){' error='+$r.Error}else{''}))}
+   catch{Log ('PREVIEW_CACHE_CLEANUP_FAILED '+$_.Exception.Message)}
+   finally{try{$j.PS.Dispose()}catch{};$script:cacheJob=$null}
+  })
+  $t.Start()
+ }catch{Log ('PREVIEW_CACHE_CLEANUP_FAILED '+$_.Exception.Message)}
+}
 function Initialize-ConsoleGuard {
  try{
   [DtxConsoleGuard]::Install($window.Dispatcher,[Action]{try{[void](Write-RecoveryFile ('console-event-'+[DtxConsoleGuard]::LastEvent))}catch{Log ('RECOVERY_WRITE_FAILED '+$_.Exception.Message)}})
@@ -2572,6 +3119,7 @@ function Invoke-StartupReopen {
  $re=[string]$env:DTX_EDITOR_REOPEN
  $env:DTX_EDITOR_REOPEN=$null
  Show-RecoveryOffer
+ try{Show-AutoBackupOffer}catch{Log ('AUTOBACKUP_OFFER_FAILED '+$_.Exception.Message)}
  if($script:file){return}
  if($re -and [IO.File]::Exists($re)){
   try{Read-Dtx $re;Log ('STARTUP_REOPEN '+[IO.Path]::GetFileName($re))}catch{Log ('STARTUP_REOPEN_FAILED '+$_.Exception.Message)}
@@ -2640,7 +3188,7 @@ function Show-ProjectMenu {
   $d=New-Object System.Windows.Forms.FolderBrowserDialog
   $d.Description=(T '選擇專案資料夾（開新檔、開啟 DTX、匯入時預設開在這裡）')
   [void](Set-DialogProjectDir $d)
-  if($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK){Set-ProjectDir $d.SelectedPath}
+  if($d.ShowDialog((Get-FormsOwner)) -eq [System.Windows.Forms.DialogResult]::OK){Set-ProjectDir $d.SelectedPath}
  }})
  [void]$m.Items.Add($b)
  $c=New-Object System.Windows.Controls.MenuItem;$c.Header=(T '清除專案資料夾')
@@ -2711,12 +3259,12 @@ function New-BlankDtx {
     # an empty name, and the project folder (or the Desktop) - never the last song's folder (U1)
     $dlg.FileName=''
     if(-not (Set-DialogProjectDir $dlg)){$dlg.InitialDirectory=[Environment]::GetFolderPath('Desktop');$dlg.RestoreDirectory=$true}
-    if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+    if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
     $path=[IO.Path]::GetFullPath($dlg.FileName)
     # Never overwrite another project, even if the native dialog was confirmed.
     if([IO.File]::Exists($path)){Prompt (T '選擇的檔案已存在。為避免覆蓋原譜面，請使用不同檔名。');return}
     $title=[IO.Path]::GetFileNameWithoutExtension($path)
-    $body=('#TITLE: '+$title+"`r`n"+'#ARTIST: '+"`r`n"+'#BPM: 120'+"`r`n"+'#DLEVEL: 1'+"`r`n")
+    $body=($script:editorCreatorLine+"`r`n`r`n"+'#TITLE: '+$title+"`r`n"+'#ARTIST: '+"`r`n"+'#BPM: 120'+"`r`n"+'#DLEVEL: 1'+"`r`n`r`n")   # v0.9.5: the same layout as DTXCreator charts
     $utf8=New-Object System.Text.UTF8Encoding($false)
     [IO.File]::WriteAllText($path,$body,$utf8)
     try {Read-Dtx $path; $script:createdBlankProject=$true; $InfoName.Text=[IO.Path]::GetFileName($path); Log ('NEW_BLANK_DTX '+$path)}
@@ -2786,7 +3334,7 @@ function Read-Dtx([string]$path) {
     $loadedBgmIds=[string[]]@(Get-BgmNoteIds $script:events)
     $script:pendingBgmId=if($loadedBgmIds.Length -eq 1){$loadedBgmIds[0]}else{$null}
     if($ReplaceBtn){$ReplaceBtn.IsEnabled=$true}
-    $script:trimPending=$null;$script:bgmCut=$null;$script:songMeta=$null;$script:adjBakeDeclined=$false;$script:selectedRefId=$null;$script:file=$path;$script:topBar=0;$script:edited=@{};$script:dirty=$false;$script:undoStack.Clear();$script:redoStack.Clear();$script:pendingEdit=$null;$script:sourcePaths=@{};$script:pendingSoundCopies=@{};$script:clipboard=@();$script:barClipboard=$null;Clear-Selection
+    $script:trimPending=$null;$script:bgmCut=$null;$script:songMeta=$null;$script:adjBakeDeclined=$false;$script:selectedRefId=$null;$script:fxParamsById=@{};$script:fxVolPending=@{};$script:fxCurId=$null;$script:file=$path;$script:topBar=0;$script:edited=@{};$script:dirty=$false;$script:undoStack.Clear();$script:redoStack.Clear();$script:pendingEdit=$null;$script:sourcePaths=@{};$script:pendingSoundCopies=@{};$script:clipboard=@();$script:barClipboard=$null;Clear-Selection
     Move-EditorSidecars
     Load-Marks
     Load-Anchors
@@ -2857,6 +3405,8 @@ function Refresh-Sounds {
             [void]$groups[$key].Ids.Add([string]$id)
         }
         $desired=-1; $selectedRef=-1; $bgmNow=[string](Get-ActiveBgmId)
+        # v0.9.5: worked out once per refresh, not once per row (with many sounds and notes this took seconds)
+        $protectedIds=@{};if($script:bgmRefLocked){foreach($pid0 in @(Get-BgmProtectedWavIds $script:events)){$protectedIds[[string]$pid0]=$true}}
         foreach($key in @($groups.Keys | Sort-Object)){
             $group=$groups[$key]
             $ids=[string[]]@($group.Ids | Sort-Object)
@@ -2864,7 +3414,7 @@ function Refresh-Sounds {
             $name=if($src){[IO.Path]::GetFileName($src)}else{[string]$group.Label}
             $idLabel=if($ids.Length -gt 0){'['+($ids -join ',')+']'}else{'?'}
             $display=('{0}  {1}' -f $idLabel,$name)
-            if($script:bgmRefLocked -and @($ids | Where-Object {@(Get-BgmProtectedWavIds $script:events) -contains $_}).Count -gt 0){$display='🔒 '+$display}
+            if($script:bgmRefLocked -and @($ids | Where-Object {$protectedIds.ContainsKey([string]$_)}).Count -gt 0){$display='🔒 '+$display}
             if(-not $src){$display+=(T '  （來源缺失）')}
             $item=New-Object System.Windows.Controls.ListBoxItem
             $bgmMark=[bool]($bgmNow -and ($ids -contains $bgmNow))
@@ -2881,70 +3431,10 @@ function Refresh-Sounds {
             }else{$item.Content=$display}
             $item.Tag=[pscustomobject]@{Source=$src;Ids=$ids}
             $item.ToolTip=((T '來源：')+$(if($src){$src}else{(T '未找到')})+(T '；引用：')+$(if($ids.Length){$ids -join ', '}else{(T '? 未引用')}))
+            # v0.9.5: the right-click menu is built when it opens. Building it for every row on every refresh took most
+            # of the time of an undo / redo on charts with many sounds.
             $menu=New-Object System.Windows.Controls.ContextMenu
-            foreach($oneId in $ids){
-                $entry=New-Object System.Windows.Controls.MenuItem
-                $entry.Header=((T '使用 WAV')+$oneId+(T ' 配置 Note'))
-                $entry.Tag=$oneId
-                $entry.Add_Click({param($sender,$evt)
-                    UiSafe {
-                        $script:selectedWav=[string]$sender.Tag
-                        $SelectedSound.Text=((T '目前配置 WAV')+$script:selectedWav+(T '：')+$script:sounds[$script:selectedWav])
-                        Preview-Sound $script:selectedWav
-                        Update-QuickPanel
-                        if($script:laneReplace){Confirm-LaneReplace $script:selectedWav}
-                    }
-                })
-                [void]$menu.Items.Add($entry)
-            }
-            foreach($oneId in $ids){[void]$menu.Items.Add((New-QuickAssignMenu $oneId ($oneId -eq $bgmNow -or $oneId -eq [string]$script:pendingBgmId)))}
-            # v0.9.2: open 音效調整 with this sound already chosen (same rules as the window: no BGM, needs the file)
-            $fxBgm=@{};try{$fxBgm=Get-FxBgmIds}catch{}
-            foreach($oneId in $ids){
-                if($fxBgm.ContainsKey(([string]$oneId).ToUpperInvariant()) -or $oneId -eq [string]$script:pendingBgmId){continue}
-                $fxi=New-Object System.Windows.Controls.MenuItem
-                $fxi.Header=((T '🎚 音效調整…（WAV{0}）') -f $oneId);$fxi.Tag=[string]$oneId
-                $fxi.IsEnabled=[bool]$src
-                if(-not $src){$fxi.ToolTip=(T '找不到音效檔，無法調整')}
-                $fxi.Add_Click({param($sender,$evt) UiSafe {$script:fxWantId=[string]$sender.Tag;Show-SoundFxWindow}})
-                [void]$menu.Items.Add($fxi)
-            }
-            if($ids.Length -gt 0){[void]$menu.Items.Add((New-Object System.Windows.Controls.Separator))}
-            $activeBgm=Get-ActiveBgmId
-            $isBgmItem=[bool]($activeBgm -and ($ids -contains $activeBgm))
-            $setBgm=New-Object System.Windows.Controls.MenuItem
-            $setBgm.Header=$(if($isBgmItem){(T '♫ 這個音效目前就是 BGM')}elseif($activeBgm){(T '♫ 設為 BGM（更換目前 BGM）')}else{(T '♫ 設為 BGM')})
-            $setBgm.IsEnabled=[bool]($src -and -not $isBgmItem -and [IO.Path]::GetExtension($src).ToLowerInvariant() -in @('.wav','.ogg'))
-            $setBgm.Tag=$src
-            $setBgm.Add_Click({param($sender,$evt)
-                UiSafe {
-                    $path=[string]$sender.Tag
-                    $cur=Get-ActiveBgmId
-                    $m=if($cur){(T '更換 BGM：WAV')+$cur+(T ' 改指向 ')+[IO.Path]::GetFileName($path)+"`n`n"+(T 'BGM Note 維持在原本的小節、#BGMADJUST 保留目前值（若新檔開頭長度不同，請再跑 BPM 診斷）；舊音效保留在清單並顯示 ?。可用 Ctrl+Z 復原。確定？')}
-                       else{(T '將 ')+[IO.Path]::GetFileName($path)+(T ' 設為 BGM（建立 BGM 引用；Note 請自行放置）。確定？')}
-                    if([System.Windows.MessageBox]::Show($m,(T '設為 BGM'),'YesNo','Question') -ne 'Yes'){return}
-                    if(Set-BgmSource $path -1 $null (T '設為 BGM')){Request-BgmAutoAlign}
-                }
-            })
-            [void]$menu.Items.Add($setBgm)
-            if($src){
-                $cutOnly=New-Object System.Windows.Controls.MenuItem
-                $cutOnly.Header=(T '✂ 剪裁這個音檔（另存新檔，不動譜面）');$cutOnly.Tag=$src
-                $cutOnly.Add_Click({param($sender,$evt) UiSafe {Show-ArrangeDialog ([string]$sender.Tag)}})
-                [void]$menu.Items.Add($cutOnly)
-            }
-            $remove=New-Object System.Windows.Controls.MenuItem
-            $remove.Header=(T '🗑 從音效管理刪除（含對應引用與 Note；複選時刪除全部所選）')
-            $remove.Tag=$item.Tag
-            $remove.Add_Click({param($sender,$evt)
-                UiSafe {
-                    $chosen=@($soundList.SelectedItems | Where-Object {$_ -and $_.Tag})
-                    $inSel=@($chosen | Where-Object {[object]::ReferenceEquals($_.Tag,$sender.Tag)}).Count -gt 0
-                    if($chosen.Count -gt 1 -and $inSel){Remove-LibrarySoundBatch @($chosen | ForEach-Object {$_.Tag})}
-                    else{Remove-LibrarySound ([string]$sender.Tag.Source) ([string[]]@($sender.Tag.Ids))}
-                }
-            })
-            [void]$menu.Items.Add($remove)
+            $item.Add_ContextMenuOpening({param($sender,$evt) UiSafe {Build-SoundRowMenu $sender}})
             $item.ContextMenu=$menu
             [void]$soundList.Items.Add($item)
             if($src -and $previous -and [string]::Equals($src,$previous,[StringComparison]::OrdinalIgnoreCase)){$desired=$soundList.Items.Count-1}
@@ -2957,6 +3447,88 @@ function Refresh-Sounds {
     } finally {$script:refreshingSounds=$false}
     Update-BgmLockUI
     Update-QuickPanel
+}
+# The right-click menu of one row of the sound manager (see Refresh-Sounds).
+function Build-SoundRowMenu($item) {
+    $menu=$item.ContextMenu;if(-not $menu -or -not $item.Tag){return}
+    $menu.Items.Clear()
+    $ids=[string[]]@($item.Tag.Ids);$src=[string]$item.Tag.Source;$bgmNow=[string](Get-ActiveBgmId)
+    $fxBgm=@{};try{$fxBgm=Get-FxBgmIds}catch{}
+    $cyRdCount=@{}
+    foreach($n in $script:events){$c0=[string]$n.Channel;if($c0 -eq '16' -or $c0 -eq '19'){$k0=([string]$n.Id).ToUpperInvariant()+'|'+$c0;$cyRdCount[$k0]=1+[int]$cyRdCount[$k0]}}
+    foreach($oneId in $ids){
+        $entry=New-Object System.Windows.Controls.MenuItem
+        $entry.Header=((T '使用 WAV')+$oneId+(T ' 配置 Note'))
+        $entry.Tag=$oneId
+        $entry.Add_Click({param($sender,$evt)
+            UiSafe {
+                $script:selectedWav=[string]$sender.Tag
+                $SelectedSound.Text=((T '目前配置 WAV')+$script:selectedWav+(T '：')+$script:sounds[$script:selectedWav])
+                Preview-Sound $script:selectedWav
+                Update-QuickPanel
+                if($script:laneReplace){Confirm-LaneReplace $script:selectedWav}
+            }
+        })
+        [void]$menu.Items.Add($entry)
+    }
+    foreach($oneId in $ids){[void]$menu.Items.Add((New-QuickAssignMenu $oneId ($oneId -eq $bgmNow -or $oneId -eq [string]$script:pendingBgmId)))}
+    # v0.9.2: open 音效調整 with this sound already chosen (same rules as the window: no BGM, needs the file)
+    foreach($oneId in $ids){
+        if($fxBgm.ContainsKey(([string]$oneId).ToUpperInvariant()) -or $oneId -eq [string]$script:pendingBgmId){continue}
+        $fxi=New-Object System.Windows.Controls.MenuItem
+        $fxi.Header=((T '🎚 音效調整…（WAV{0}）') -f $oneId);$fxi.Tag=[string]$oneId
+        $fxi.IsEnabled=[bool]$src
+        if(-not $src){$fxi.ToolTip=(T '找不到音效檔，無法調整')}
+        $fxi.Add_Click({param($sender,$evt) UiSafe {$script:fxWantId=[string]$sender.Tag;Show-SoundFxWindow}})
+        [void]$menu.Items.Add($fxi)
+    }
+    # v0.9.5: ride sounds that older charts (or imports) put on the CY lane (16) can be moved to the RD lane (19), and back.
+    foreach($oneId in $ids){
+        foreach($mv in @(@{From='16';To='19';Text='↪ 把 WAV{0} 在 CY 軌的 Note 移到 RD（Ride）軌（{1} 個）'},@{From='19';To='16';Text='↩ 把 WAV{0} 在 RD 軌的 Note 移回 CY 軌（{1} 個）'})){
+            $mc=[int]$cyRdCount[([string]$oneId).ToUpperInvariant()+'|'+$mv.From]
+            if($mc -lt 1){continue}
+            $mi=New-Object System.Windows.Controls.MenuItem
+            $mi.Header=((T $mv.Text) -f $oneId,$mc);$mi.Tag=([string]$oneId+'|'+$mv.From+'|'+$mv.To)
+            $mi.Add_Click({param($sender,$evt) UiSafe {$p=([string]$sender.Tag).Split('|');Move-SoundNotesToChannel $p[0] $p[1] $p[2]}})
+            [void]$menu.Items.Add($mi)
+        }
+    }
+    if($ids.Length -gt 0){[void]$menu.Items.Add((New-Object System.Windows.Controls.Separator))}
+    $activeBgm=Get-ActiveBgmId
+    $isBgmItem=[bool]($activeBgm -and ($ids -contains $activeBgm))
+    $setBgm=New-Object System.Windows.Controls.MenuItem
+    $setBgm.Header=$(if($isBgmItem){(T '♫ 這個音效目前就是 BGM')}elseif($activeBgm){(T '♫ 設為 BGM（更換目前 BGM）')}else{(T '♫ 設為 BGM')})
+    $setBgm.IsEnabled=[bool]($src -and -not $isBgmItem -and [IO.Path]::GetExtension($src).ToLowerInvariant() -in @('.wav','.ogg'))
+    $setBgm.Tag=$src
+    $setBgm.Add_Click({param($sender,$evt)
+        UiSafe {
+            $path=[string]$sender.Tag
+            $cur=Get-ActiveBgmId
+            $m=if($cur){(T '更換 BGM：WAV')+$cur+(T ' 改指向 ')+[IO.Path]::GetFileName($path)+"`n`n"+(T 'BGM Note 維持在原本的小節、#BGMADJUST 保留目前值（若新檔開頭長度不同，請再跑 BPM 診斷）；舊音效保留在清單並顯示 ?。可用 Ctrl+Z 復原。確定？')}
+               else{(T '將 ')+[IO.Path]::GetFileName($path)+(T ' 設為 BGM（建立 BGM 引用；Note 請自行放置）。確定？')}
+            if([System.Windows.MessageBox]::Show($m,(T '設為 BGM'),'YesNo','Question') -ne 'Yes'){return}
+            if(Set-BgmSource $path -1 $null (T '設為 BGM')){Request-BgmAutoAlign}
+        }
+    })
+    [void]$menu.Items.Add($setBgm)
+    if($src){
+        $cutOnly=New-Object System.Windows.Controls.MenuItem
+        $cutOnly.Header=(T '✂ 剪裁這個音檔（另存新檔，不動譜面）');$cutOnly.Tag=$src
+        $cutOnly.Add_Click({param($sender,$evt) UiSafe {Show-ArrangeDialog ([string]$sender.Tag)}})
+        [void]$menu.Items.Add($cutOnly)
+    }
+    $remove=New-Object System.Windows.Controls.MenuItem
+    $remove.Header=(T '🗑 從音效管理刪除（含對應引用與 Note；複選時刪除全部所選）')
+    $remove.Tag=$item.Tag
+    $remove.Add_Click({param($sender,$evt)
+        UiSafe {
+            $chosen=@($soundList.SelectedItems | Where-Object {$_ -and $_.Tag})
+            $inSel=@($chosen | Where-Object {[object]::ReferenceEquals($_.Tag,$sender.Tag)}).Count -gt 0
+            if($chosen.Count -gt 1 -and $inSel){Remove-LibrarySoundBatch @($chosen | ForEach-Object {$_.Tag})}
+            else{Remove-LibrarySound ([string]$sender.Tag.Source) ([string[]]@($sender.Tag.Ids))}
+        }
+    })
+    [void]$menu.Items.Add($remove)
 }
 # WAV IDs are shared two-character tokens, but not every DTX channel uses them as audio.
 # Never delete an ID if an unsupported channel might use it: that would silently break a legacy chart.
@@ -3263,6 +3835,7 @@ function Refresh-References {
         }
         $RefHint.Text=((T '引用：{0} 筆。選擇引用修改；新增 ID 會自動避開已使用的 Note ID。') -f $script:sounds.Count)
     } finally {$script:refreshingRefs=$false}
+    try{Request-FxSync}catch{Log ('SOUNDPANEL_SYNC_FAILED '+$_.Exception.Message)}
 }
 function Sync-WavReferenceLines([string]$id,[string]$newPath,[string]$oldId) {
     $tmp=New-Object System.Collections.ArrayList
@@ -3278,8 +3851,14 @@ function Sync-WavReferenceLines([string]$id,[string]$newPath,[string]$oldId) {
     }
     if($newPath){
         if($index -lt 0){
-            $index=0
+            $index=-1
             for($i=0;$i -lt $tmp.Count;$i++){if($script:regexWav.IsMatch([string]$tmp[$i])){$index=$i+1}}
+            if($index -lt 0){
+                # v0.9.5: the first #WAV of a chart goes BELOW the song header block (#TITLE … #DLEVEL), never above #TITLE at line 1
+                $index=Get-SongHeaderEndIndex $tmp
+                if($index -lt $tmp.Count -and [string]::IsNullOrWhiteSpace([string]$tmp[$index])){$index++}
+                elseif($index -gt 0 -and -not [string]::IsNullOrWhiteSpace([string]$tmp[$index-1])){$tmp.Insert($index,'');$index++}
+            }
         }
         $tmp.Insert($index,('#WAV'+$id+': '+$newPath+$note))
     }
@@ -3420,7 +3999,7 @@ function Import-Sound {
     $pick.Multiselect=$true
     if($script:browseSoundDir -and [IO.Directory]::Exists($script:browseSoundDir)){$pick.InitialDirectory=$script:browseSoundDir}
     $script:lastImportCount=0
-    if($pick.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+    if($pick.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
     $files=@($pick.FileNames | ForEach-Object {[IO.Path]::GetFullPath([string]$_)})
     if($files.Count -eq 0){return}
     $script:browseSoundDir=[IO.Path]::GetDirectoryName($files[0])
@@ -3494,11 +4073,53 @@ function Set-WavVolumeLine([string]$id,[int]$vol) {
  }
  $script:lines=[string[]]@($tmp.ToArray())
 }
-function Get-WavLaneLabel([string]$ch) {
- $c=$ch.ToUpperInvariant()
- if($script:channelAlias.ContainsKey($c)){$c=[string]$script:channelAlias[$c]}
- $i=[array]::IndexOf([object[]]$script:channels,$c)
- if($i -ge 0){return [string]$script:lanes[$i]}
+# v0.9.5: move every Note of one sound from one channel to another (CY 16 <-> RD 19). One undo step.
+# A Note whose target position is already taken stays where it is: nothing is deleted or overwritten.
+function Get-SoundChannelMovePlan([string]$id,[string]$from,[string]$to) {
+ $taken=New-Object 'System.Collections.Generic.HashSet[string]'
+ foreach($n in $script:events){if([string]$n.Channel -eq $to){$g=Gcd ([int]$n.Numer) ([int]$n.Denom);[void]$taken.Add(('{0}|{1}/{2}' -f [int]$n.Bar,([int]$n.Numer/$g),([int]$n.Denom/$g)))}}
+ $move=New-Object System.Collections.ArrayList;$stay=New-Object System.Collections.ArrayList
+ foreach($n in $script:events){
+  if([string]$n.Channel -ne $from -or [string]$n.Id -ne $id){continue}
+  $g=Gcd ([int]$n.Numer) ([int]$n.Denom);$k=('{0}|{1}/{2}' -f [int]$n.Bar,([int]$n.Numer/$g),([int]$n.Denom/$g))
+  if($taken.Contains($k)){[void]$stay.Add($n)}else{[void]$move.Add($n);[void]$taken.Add($k)}
+ }
+ return [pscustomobject]@{Move=@($move.ToArray());Stay=@($stay.ToArray())}
+}
+function Confirm-SoundChannelMove([string]$m){return ([System.Windows.MessageBox]::Show($m,(T '移動 Note 到其他軌'),'YesNo','Question') -eq 'Yes')}
+function Move-SoundNotesToChannel([string]$id,[string]$from,[string]$to) {
+ if(-not $script:file){return}
+ if(Test-PlaybackEditLocked){Prompt (T '播放中無法修改，請先按「⏸ 暫停」（F3）。');return}
+ $fromName=Get-WavLaneLabel $from;$toName=Get-WavLaneLabel $to
+ $plan=Get-SoundChannelMovePlan $id $from $to
+ $total=$plan.Move.Count+$plan.Stay.Count
+ if($total -eq 0){return}
+ if($plan.Move.Count -eq 0){Prompt ((T '沒有可以移動的 Note：{0} 個位置在目標軌都已經有 Note。') -f $total);return}
+ $msg=((T '把 WAV{0} 的 {1} 個 Note 從 {2} 軌移到 {3} 軌？') -f $id,$plan.Move.Count,$fromName,$toName)
+ if($plan.Stay.Count -gt 0){$msg+="`n`n"+((T '其中 {0} 個的位置在 {1} 軌已經有 Note，這些會留在原軌，不會被刪掉或覆蓋。') -f $plan.Stay.Count,$toName)}
+ $msg+="`n`n"+(T '可以用 Ctrl+Z 一次復原。')
+ if(-not (Confirm-SoundChannelMove $msg)){return}
+ Save-UndoState ((T '移動 WAV{0} 的 Note：{1} → {2}') -f $id,$fromName,$toName)
+ foreach($n in $plan.Move){
+  $script:edited[('{0:D3}_{1}' -f [int]$n.Bar,$from)]=$true
+  $n.Channel=$to
+  $script:edited[('{0:D3}_{1}' -f [int]$n.Bar,$to)]=$true
+ }
+ $script:dirty=$true
+ Clear-Selection
+ Complete-UndoState
+ Refresh-Sounds;Draw-Chart
+ $done=((T '已把 WAV{0} 的 {1} 個 Note 從 {2} 軌移到 {3} 軌（可 Ctrl+Z）。') -f $id,$plan.Move.Count,$fromName,$toName)
+ if($plan.Stay.Count -gt 0){$done+=' '+((T '{0} 個因為目標位置已有 Note，留在原軌。') -f $plan.Stay.Count)}
+ $status.Text=$done
+ Log ('SOUND_CHANNEL_MOVE id='+$id+' '+$from+'->'+$to+' moved='+$plan.Move.Count+' kept='+$plan.Stay.Count)
+}function Get-WavLaneLabel([string]$ch) {
+ # the channel's own lane name, whatever the CY / RD view is (a ride note is RD also when it is drawn in the CY column)
+ $c=$ch.ToUpperInvariant();$m=$script:laneModelFull
+ if($null -eq $m){$m=@{Lanes=$script:lanes;Channels=$script:channels;Alias=$script:channelAlias}}
+ if($m.Alias.ContainsKey($c)){$c=[string]$m.Alias[$c]}
+ $i=[array]::IndexOf([object[]]$m.Channels,$c)
+ if($i -ge 0){return [string]$m.Lanes[$i]}
  return ('CH'+$ch.ToUpperInvariant())
 }
 # One row per WAV ID that a Note uses. State: OK / Missing (#WAV line, file not found) / NoDef (no #WAV line at all).
@@ -3806,7 +4427,7 @@ function Select-VolRelinkFile([string]$id) {
  $dlg.Title=((T '選擇 WAV')+$id+(T ' 要使用的音效檔'))
  $dlg.Filter=(T '音效檔 (*.wav;*.ogg;*.mp3;*.xa)|*.wav;*.ogg;*.mp3;*.xa')
  try{$dlg.InitialDirectory=[IO.Path]::GetDirectoryName($script:file)}catch{}
- if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
  Invoke-VolRelink $id $dlg.FileName
 }
 function Invoke-VolRelinkAllFound {
@@ -4374,8 +4995,11 @@ function Invoke-FxOverwrite([string]$id,$p) {
  Stop-SoundPreview
  $tmp=Join-Path ([IO.Path]::GetDirectoryName($source)) ('~fx_tmp_'+[guid]::NewGuid().ToString('N').Substring(0,8)+$ext)
  try{
+  # v0.9.5: a read-only or locked file gets a plain message instead of the long system text with the full path
+  if(([IO.File]::GetAttributes($source) -band [IO.FileAttributes]::ReadOnly) -ne 0){throw ((T '「{0}」是唯讀檔，不能覆蓋。請在檔案內容取消「唯讀」，或用 a／b／c 另存新音效。') -f $name)}
   Invoke-FxRender $source $p $tmp
-  [IO.File]::Copy($tmp,$source,$true)
+  try{[IO.File]::Copy($tmp,$source,$true)}
+  catch{$ie=$_.Exception;while($ie.InnerException){$ie=$ie.InnerException};if(-not ($ie -is [System.UnauthorizedAccessException] -or $ie -is [System.IO.IOException])){throw};Log ('SOUNDFX_OVERWRITE_FAILED '+$ie.Message);throw ((T '「{0}」目前不能寫入（可能是唯讀、沒有權限，或正被其他程式使用），原檔沒有改變。') -f $name)}
  } finally {try{if([IO.File]::Exists($tmp)){[IO.File]::Delete($tmp)}}catch{}}
  $detail=@{};foreach($k in $p.Keys){$detail[$k]=$p[$k]}
  Write-OperationHistory 'SOUNDFX_OVERWRITE' 0 '音效調整：覆蓋原檔' 'SUCCESS' @{id=$id;file=$name;otherCharts=$others;params=$detail}
@@ -4384,23 +5008,39 @@ function Invoke-FxOverwrite([string]$id,$p) {
 }
 # ---- At save: sounds nobody uses, found by real usage (never by file name or by who made them)
 # 1. #WAV references of this chart that no Note uses (the BGM never counts).
-# 2. Audio files in the chart folder (and subfolders, not _editor / _backup*) that no chart in the folder refers to:
-#    any #KEY: value line (#WAV, #PREVIEW, #BGM...) of every .dtx (other difficulties included) and .def file, plus this chart in memory.
+# 2. Sound files of THIS chart that no chart in the folder refers to any more. v0.9.5: only the chart's own files are
+#    candidates - what this chart refers to now (in memory), what it referred to when last saved (the file on disk),
+#    and the files the sound adjust made for it. Folders are never walked: a chart on the Desktop listed ~28,000
+#    files of other songs and froze the save for 90 s. "Used" = any #KEY: value line (#WAV, #PREVIEW, #BGM...)
+#    of every other .dtx / .def in the folder, plus this chart in memory.
 # Nothing is ticked at first; only ticked items are removed. References are removed before writing the chart,
-# files go to the Recycle Bin only after the save succeeded and only if they are still unused then.
+# files go to the Recycle Bin only after the save succeeded, only if they were offered and are still unused then.
 $script:fxAudioExt=@('.wav','.ogg','.mp3','.xa')
 function Test-FxSkipDir([string]$name){return ($name -ieq '_editor' -or $name -like '_backup*' -or $name.StartsWith('.'))}
-function Get-FxFolderAudio([string]$dir) {
+# $true when $full is inside $dir (subfolders too, but not _editor / _backup* / .hidden ones).
+function Test-FxInChartDir([string]$full,[string]$dir) {
+ $root=$dir.TrimEnd('\')+'\'
+ if(-not $full.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)){return $false}
+ $parts=$full.Substring($root.Length).Split('\')
+ for($i=0;$i -lt $parts.Length-1;$i++){if(Test-FxSkipDir $parts[$i]){return $false}}
+ return $true
+}
+function Get-FxCandidateAudio([string]$dir) {
+ $seen=@{}
+ $paths=@{}
+ Add-FxLineRefs ([string[]]@($script:lines)) $dir $paths ''
+ $mine=[IO.Path]::GetFullPath([string]$script:file)
+ if([IO.File]::Exists($mine)){try{Add-FxLineRefs (Read-FxDtxLines $mine) $dir $paths 'D:'}catch{Log ('SOUNDFX_SCAN_FAILED '+[IO.Path]::GetFileName($mine)+' '+$_.Exception.Message)}}
+ foreach($k in @($paths.Keys)){$seen[$k]=$true}
+ if($script:fxCreated){foreach($f in @($script:fxCreated)){try{$seen[[IO.Path]::GetFullPath([string]$f).ToLowerInvariant()]=$true}catch{}}}
  $out=New-Object System.Collections.ArrayList
- $stack=New-Object System.Collections.Stack;$stack.Push($dir)
- while($stack.Count -gt 0){
-  $d=[string]$stack.Pop()
-  foreach($f in [IO.Directory]::GetFiles($d)){if([IO.Path]::GetExtension($f).ToLowerInvariant() -in $script:fxAudioExt){[void]$out.Add([IO.Path]::GetFullPath($f))}}
-  foreach($s in [IO.Directory]::GetDirectories($d)){
-   if(Test-FxSkipDir ([IO.Path]::GetFileName($s))){continue}
-   try{if(([IO.File]::GetAttributes($s) -band [IO.FileAttributes]::ReparsePoint) -ne 0){continue}}catch{continue}
-   $stack.Push($s)
-  }
+ foreach($k in @($seen.Keys | Sort-Object)){
+  if([IO.Path]::GetExtension($k) -notin $script:fxAudioExt){continue}
+  if(-not (Test-FxInChartDir $k $dir)){continue}
+  if(-not [IO.File]::Exists($k)){continue}
+  # the real spelling of the name (keys are lower case); one file looked up, no folder listed
+  $real=$k;try{$hit=@([IO.Directory]::GetFiles([IO.Path]::GetDirectoryName($k),[IO.Path]::GetFileName($k)));if($hit.Count -eq 1){$real=[IO.Path]::GetFullPath($hit[0])}}catch{}
+  [void]$out.Add($real)
  }
  return @($out.ToArray())
 }
@@ -4426,22 +5066,36 @@ function Get-FxNoteLessRefs {
  foreach($n in $script:events){if(([string]$n.Channel) -in @('02','03','08','09')){continue};$used[([string]$n.Id).ToUpperInvariant()]=$true}
  return @($script:sounds.Keys | ForEach-Object {[string]$_} | Where-Object {-not $used.ContainsKey($_.ToUpperInvariant()) -and -not $bgm.ContainsKey($_.ToUpperInvariant())} | Sort-Object)
 }
-function Get-FxUnusedScan {
- $dir=Get-FxChartDir
+# Every sound file that the other charts / .def files of the folder ('X:' tags) or this chart in memory ('' tags) refer to.
+function Get-FxUsedNow([string]$dir) {
  $mine=[IO.Path]::GetFullPath([string]$script:file)
- $refIds=@(Get-FxNoteLessRefs)
  $used=@{}
- $others=@([IO.Directory]::GetFiles($dir,'*.dtx'))+@([IO.Directory]::GetFiles($dir,'*.def'))
+ $others=New-Object System.Collections.ArrayList
+ foreach($pat in '*.dtx','*.def','*.gda','*.g2d','*.bms','*.bme','*.bml'){foreach($f in [IO.Directory]::GetFiles($dir,$pat)){[void]$others.Add($f)}}
  foreach($f in $others){
   if([string]::Equals([IO.Path]::GetFullPath($f),$mine,[StringComparison]::OrdinalIgnoreCase)){continue}
   try{Add-FxLineRefs (Read-FxDtxLines $f) $dir $used 'X:'}
   catch{Log ('SOUNDFX_SCAN_FAILED '+[IO.Path]::GetFileName($f)+' '+$_.Exception.Message);throw ((T '無法讀取 {0}，為了安全不刪除任何音效。') -f [IO.Path]::GetFileName($f))}
  }
  Add-FxLineRefs ([string[]]@($script:lines)) $dir $used ''
+ return $used
+}
+# files picked as a reference track / waveform source for this chart are the user's, not unused sounds of the chart
+function Get-FxWaveRefFiles {
+ $refFiles=@{};try{Sync-WaveRefChart;if($script:waveRefChart){foreach($x in @($script:waveRefChart.Items)){$refFiles[([IO.Path]::GetFullPath([string]$x.Path)).ToLowerInvariant()]=$true}}}catch{}
+ return $refFiles
+}
+function Get-FxUnusedScan {
+ $dir=Get-FxChartDir
+ $mine=[IO.Path]::GetFullPath([string]$script:file)
+ $refIds=@(Get-FxNoteLessRefs)
+ $used=Get-FxUsedNow $dir
  $refRows=@($refIds | ForEach-Object {[pscustomobject]@{Id=$_;Path=[string]$script:sounds[$_]}})
  $wavTags=@{};foreach($id in $refIds){$wavTags['WAV'+$id.ToUpperInvariant()]=$id}
  $fileRows=New-Object System.Collections.ArrayList
- foreach($f in (Get-FxFolderAudio $dir)){
+ $refFiles=Get-FxWaveRefFiles
+ foreach($f in (Get-FxCandidateAudio $dir)){
+  if($refFiles.ContainsKey($f.ToLowerInvariant())){continue}
   $tags=$used[$f.ToLowerInvariant()]
   $only=@()
   if($tags -and $tags.Count -gt 0){
@@ -4472,7 +5126,11 @@ function Remove-FxReferences([string[]]$ids) {
 function Invoke-FxUnusedBeforeSave([string]$dest) {
  if(-not $script:file){return $null}
  if(-not [string]::Equals([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($dest)),(Get-FxChartDir),[StringComparison]::OrdinalIgnoreCase)){return $null}
+ $script:fxUnusedOffered=@{}
+ $sw=[Diagnostics.Stopwatch]::StartNew()
  $scan=Get-FxUnusedScan
+ Log ('SOUNDFX_UNUSED_SCAN_MS '+$sw.ElapsedMilliseconds)
+ foreach($r in $scan.Files){$script:fxUnusedOffered[([string]$r.Path).ToLowerInvariant()]=$true}
  if($scan.Refs.Count -eq 0 -and $scan.Files.Count -eq 0){return $null}
  Log ('SOUNDFX_UNUSED_FOUND refs='+$scan.Refs.Count+' files='+$scan.Files.Count)
  $pick=Show-FxUnusedDialog $scan
@@ -4483,11 +5141,17 @@ function Invoke-FxUnusedBeforeSave([string]$dest) {
 function Remove-FxUnusedFiles($files) {
  $files=@($files | Where-Object {$_})
  if($files.Count -eq 0){return 0}
- $ok=@{};foreach($r in (Get-FxUnusedScan).Files){if(@($r.OnlyIds).Count -eq 0){$ok[([string]$r.Path).ToLowerInvariant()]=$true}}
+ # Hard re-check after the save: only a file that was offered in the dialog, sits in the chart's own folder,
+ # and that no chart (this one included, as saved) and no reference track uses now.
+ $dir=Get-FxChartDir
+ $used=Get-FxUsedNow $dir
+ $refFiles=Get-FxWaveRefFiles
+ $offered=if($script:fxUnusedOffered){$script:fxUnusedOffered}else{@{}}
  $n=0
  foreach($f in $files){
-  $f=[string]$f
-  if(-not $ok.ContainsKey($f.ToLowerInvariant())){Log ('SOUNDFX_UNUSED_FILE_KEPT_STILL_USED '+[IO.Path]::GetFileName($f));continue}
+  $f=[IO.Path]::GetFullPath([string]$f);$k=$f.ToLowerInvariant()
+  if(-not $offered.ContainsKey($k) -or -not (Test-FxInChartDir $f $dir) -or [IO.Path]::GetExtension($k) -notin $script:fxAudioExt){Log ('SOUNDFX_UNUSED_FILE_REFUSED_NOT_OFFERED '+[IO.Path]::GetFileName($f));continue}
+  if(($used.ContainsKey($k) -and $used[$k].Count -gt 0) -or $refFiles.ContainsKey($k)){Log ('SOUNDFX_UNUSED_FILE_KEPT_STILL_USED '+[IO.Path]::GetFileName($f));continue}
   try{Remove-ToRecycleBin $f;$n++;if($script:audioLibrary.ContainsKey($f)){[void]$script:audioLibrary.Remove($f)}}
   catch{Log ('SOUNDFX_UNUSED_DELETE_FAILED '+[IO.Path]::GetFileName($f)+' '+$_.Exception.Message)}
  }
@@ -4513,7 +5177,7 @@ function Add-FxUnusedRow([string]$label,$tag,[string]$play) {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="存檔前：沒被使用的音效" Width="780" Height="620" MinWidth="560" MinHeight="360" WindowStartupLocation="CenterOwner" Background="#161C33" Foreground="#E8EAFB">
  <Grid Margin="14">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <TextBlock Grid.Row="0" TextWrapping="Wrap" Foreground="#8DF0A8" FontSize="13" Margin="0,0,0,8" Text="存檔前檢查了整個譜面資料夾（包含其他難度的譜面）。下面這些音效目前沒有被使用。預設全部不勾，只會刪除你勾選的；不勾就保留。"/>
+  <TextBlock Grid.Row="0" TextWrapping="Wrap" Foreground="#8DF0A8" FontSize="13" Margin="0,0,0,8" Text="存檔前檢查了這份譜面用過的音效（也和同資料夾其他難度的譜面比對）。下面這些目前沒有被使用。預設全部不勾，只會刪除你勾選的；不勾就保留。"/>
   <WrapPanel Grid.Row="1" Margin="0,0,0,8">
    <Button x:Name="TickAllBtn" Content="☑ 全部勾選" Padding="10,3" Margin="0,0,8,0"/>
    <Button x:Name="TickNoneBtn" Content="☐ 全部不勾" Padding="10,3"/>
@@ -4538,7 +5202,7 @@ function Add-FxUnusedRow([string]$label,$tag,[string]$play) {
   foreach($r in $scan.Refs){$src=$null;try{$src=Resolve-ReferenceSource $r.Id}catch{};Add-FxUnusedRow (('WAV{0}  {1}' -f $r.Id,$r.Path)+$(if(-not $src){'  '+(T '⚠ 缺檔')}else{''})) ([pscustomobject]@{Kind='Ref';Id=$r.Id}) $src}
  }
  if($scan.Files.Count -gt 0){
-  Add-FxUnusedHeader ((T '② 資料夾裡沒有任何譜面引用的音效檔（{0} 個）：勾選＝移到資源回收筒') -f $scan.Files.Count)
+  Add-FxUnusedHeader ((T '② 這份譜面的音效檔，已經沒有任何譜面引用（{0} 個）：勾選＝移到資源回收筒') -f $scan.Files.Count)
   foreach($f in $scan.Files){
    $label=$f.Rel+'   ('+(Format-FxSize $f.Size)+')'
    if(@($f.OnlyIds).Count -gt 0){$label+='  '+((T '（只被沒有 Note 的 WAV{0} 引用；上面也勾選它才會刪）') -f (@($f.OnlyIds) -join (T '、')))}
@@ -4594,38 +5258,53 @@ function Set-FxParams($p) {
 function Build-FxSoundList([string]$want) {
  $script:fxRows=@(Get-FxSoundRows)
  $combo=$script:fxUi.SoundCombo
- $combo.Items.Clear()
- $pick=$null
- foreach($r in $script:fxRows){
-  $item=New-Object System.Windows.Controls.ComboBoxItem
-  $label=('WAV{0}  {1}' -f $r.Id,$r.Path)+'   '+((T '（{0} 個 Note）') -f $r.Notes)
-  if(-not $r.Source){$label+='  '+(T '⚠ 缺檔')}
-  $item.Content=$label;$item.Tag=$r
-  [void]$combo.Items.Add($item)
-  if($r.Id -eq $want){$pick=$item}
- }
- if($pick){$combo.SelectedItem=$pick}elseif($combo.Items.Count -gt 0){$combo.SelectedIndex=0}
+ $script:fxRebuilding=$true
+ try{
+  $combo.Items.Clear()
+  $pick=$null
+  foreach($r in $script:fxRows){
+   $item=New-Object System.Windows.Controls.ComboBoxItem
+   $label=('WAV{0}  {1}' -f $r.Id,$r.Path)+'   '+((T '（{0} 個 Note）') -f $r.Notes)
+   if(-not $r.Source){$label+='  '+(T '⚠ 缺檔')}
+   $item.Content=$label;$item.Tag=$r
+   [void]$combo.Items.Add($item)
+   if($r.Id -eq $want){$pick=$item}
+  }
+  if($pick){$combo.SelectedItem=$pick}elseif($combo.Items.Count -gt 0){$combo.SelectedIndex=0}
+ }finally{$script:fxRebuilding=$false}
  Update-FxRow
+}
+# v0.9.5: slider values are remembered per sound, so switching sounds (in the panel or by clicking the
+# library) never throws unsaved values away. They are kept until the chart is closed / another one is opened.
+function Switch-FxParamsTo($r) {
+ if($script:fxRebuilding){return}
+ $newId=$(if($r){[string]$r.Id}else{$null})
+ if($newId -eq $script:fxCurId){return}
+ if($script:fxCurId){$script:fxParamsById[[string]$script:fxCurId]=Get-FxParams}
+ if($newId){if($script:fxParamsById.ContainsKey($newId)){Set-FxParams $script:fxParamsById[$newId]}else{Set-FxParams (Get-FxDefaultParams)}}
+ $script:fxCurId=$newId
 }
 function Update-FxRow {
  $r=Get-FxCurrentRow
  $ui=$script:fxUi
+ Switch-FxParamsTo $r
  $has=[bool]($r -and $r.Source)
  foreach($b in @($ui.OrigBtn,$ui.VolApplyBtn,$ui.PreviewBtn,$ui.OutA,$ui.OutB,$ui.OutC,$ui.OverwriteBtn)){$b.IsEnabled=$has}
  if(-not $r){Set-FxStatus (T '這個譜面沒有可以調整的音效（BGM 不列入）。');return}
  $script:fxSync=$true
- try{$ui.VolSlider.Value=[double]$r.Volume;$ui.VolBox.Text=[string]$r.Volume}finally{$script:fxSync=$false}
+ $vol=[int]$r.Volume;if($script:fxVolPending.ContainsKey([string]$r.Id)){$vol=[int]$script:fxVolPending[[string]$r.Id]}   # a volume moved but not applied yet survives list refreshes
+ try{$ui.VolSlider.Value=[double]$vol;$ui.VolBox.Text=[string]$vol}finally{$script:fxSync=$false}
  $sel=@(Get-FxSelectedNotes $r.Id).Count
- $ui.OutC.Content=((T 'c. 另存新音效，只把選取的 Note 換成新音效（目前選取 {0} 個）') -f $sel)
- $ui.OutB.Content=((T 'b. 另存新音效，所有用到它的 Note 都換成新音效（{0} 個）') -f $r.Notes)
+ $ui.OutCText.Text=((T 'c. 另存新音效，只把選取的 Note 換成新音效（目前選取 {0} 個）') -f $sel)
+ $ui.OutBText.Text=((T 'b. 另存新音效，所有用到它的 Note 都換成新音效（{0} 個）') -f $r.Notes)
  if(-not $r.Source){Set-FxStatus ((T 'WAV{0} 找不到音效檔，無法調整。') -f $r.Id)}else{Set-FxStatus ''}
 }
 function New-FxParamRow($d) {
  $g=New-Object System.Windows.Controls.Grid
  $g.Margin='0,3,0,3'
- foreach($w in @(190,0,76)){$c=New-Object System.Windows.Controls.ColumnDefinition;if($w -gt 0){$c.Width=[System.Windows.GridLength]::new($w)}else{$c.Width=[System.Windows.GridLength]::new(1,[System.Windows.GridUnitType]::Star)};$g.ColumnDefinitions.Add($c)}
+ foreach($w in @(104,0,58)){$c=New-Object System.Windows.Controls.ColumnDefinition;if($w -gt 0){$c.Width=[System.Windows.GridLength]::new($w)}else{$c.Width=[System.Windows.GridLength]::new(1,[System.Windows.GridUnitType]::Star)};$g.ColumnDefinitions.Add($c)}
  $lb=New-Object System.Windows.Controls.TextBlock
- $lb.Text=(T $d.Label);$lb.ToolTip=(T $d.Tip);$lb.Foreground='#E8EAFB';$lb.VerticalAlignment='Center'
+ $lb.Text=(T $d.Label);$lb.ToolTip=(T $d.Tip);$lb.Foreground='#E8EAFB';$lb.VerticalAlignment='Center';$lb.TextWrapping='Wrap'
  $sl=New-Object System.Windows.Controls.Slider
  $sl.Minimum=[double]$d.Min;$sl.Maximum=[double]$d.Max;$sl.Value=[double]$d.Def;$sl.SmallChange=[double]$d.Step;$sl.LargeChange=[double]$d.Step*10
  $sl.IsSnapToTickEnabled=$true;$sl.TickFrequency=[double]$d.Step;$sl.Tag=$d.Key;$sl.Margin='6,0,8,0';$sl.VerticalAlignment='Center';$sl.ToolTip=(T $d.Tip)
@@ -4654,6 +5333,7 @@ function Invoke-FxVolumeApply {
  $script:dirty=$true
  Refresh-References;Draw-Chart
  Complete-UndoState
+ [void]$script:fxVolPending.Remove([string]$r.Id)
  Log ('SOUNDFX_VOLUME id='+$r.Id+' vol='+$v)
  Build-FxSoundList $r.Id
  Set-FxStatus ((T '已把 WAV{0} 的音量設為 {1}（可 Ctrl+Z）。') -f $r.Id,$v)
@@ -4667,7 +5347,7 @@ function Start-FxPlay([string]$path,[int]$vol) {
 }
 function Invoke-FxPreviewOriginal {
  $r=Get-FxCurrentRow;if(-not $r -or -not $r.Source){return}
- if($script:playbackEngine -and $script:playbackEngine.IsPlaying){return}
+ if(($script:playbackEngine -and $script:playbackEngine.IsPlaying) -or (Test-PlaybackEditLocked)){Set-FxStatus (T '播放中不能試聽，請先按「⏸ 暫停」（F3）。');return}
  $pcm=Convert-ToPreviewWav $r.Source
  if(-not $pcm){Set-FxStatus (T '音效調整需要 FFmpeg（ffmpeg.exe），目前找不到。');return}
  Start-FxPlay $pcm (Get-FxVolumeValue)
@@ -4675,7 +5355,7 @@ function Invoke-FxPreviewOriginal {
 }
 function Invoke-FxPreview {
  $r=Get-FxCurrentRow;if(-not $r -or -not $r.Source){return}
- if($script:playbackEngine -and $script:playbackEngine.IsPlaying){return}
+ if(($script:playbackEngine -and $script:playbackEngine.IsPlaying) -or (Test-PlaybackEditLocked)){Set-FxStatus (T '播放中不能試聽，請先按「⏸ 暫停」（F3）。');return}
  Stop-SoundPreview
  [void][IO.Directory]::CreateDirectory($script:cacheDir)
  $out=Join-Path $script:cacheDir ('fxprev_'+[DateTime]::Now.Ticks+'.wav')
@@ -4691,7 +5371,7 @@ function Invoke-FxOutput([string]$mode) {
  $r=Get-FxCurrentRow;if(-not $r){return}
  $p=Get-FxParams
  if($mode -eq 'overwrite'){
-  if(Invoke-FxOverwrite $r.Id $p){Set-FxParams (Get-FxDefaultParams);Set-FxStatus ((T '已覆蓋原檔 {0}；滑桿已歸零（避免重複套用）。') -f [IO.Path]::GetFileName($r.Source))}
+  if(Invoke-FxOverwrite $r.Id $p){Set-FxParams (Get-FxDefaultParams);[void]$script:fxParamsById.Remove([string]$r.Id);Set-FxStatus ((T '已覆蓋原檔 {0}；滑桿已歸零（避免重複套用）。') -f [IO.Path]::GetFileName($r.Source))}
   return
  }
  Set-FxStatus (T '正在產生新音效…')
@@ -4726,7 +5406,7 @@ function Get-FxStartId {
 }
 function Fit-FxWindow([double]$want){
  $wa=[System.Windows.SystemParameters]::WorkArea
- $w=$script:fxWin;if(-not $w){return}
+ $w=$script:fxFloat;if(-not $w){return}   # only the popped-out window grows; the docked panel scrolls
  $h=[math]::Min($want,$wa.Height-10);if($w.Height -lt $h){$w.Height=$h}
  if($w.Top+$w.Height -gt $wa.Bottom){$w.Top=[math]::Max($wa.Top,$wa.Bottom-$w.Height)}
 }
@@ -4741,64 +5421,94 @@ function FxSafe([scriptblock]$action){
   [void][System.Windows.MessageBox]::Show($m,(T '🎚 音效調整'),'OK','Warning')
  }
 }
-function Show-SoundFxWindow { if(-not $script:file){Prompt (T '請先開啟 DTX 譜面。');return}
- if(Test-PlaybackEditLocked){Prompt (T '播放中無法修改，請先按「⏸ 暫停」（F3）。');return}
- Stop-SoundPreview
+# ---------------- v0.9.5: 音效調整 is a side panel: docked right of the chart, or popped out to its own small window.
+# It never blocks the chart: editing and playback go on while it is open (changing the chart is still refused while it
+# plays, as everywhere). Open / closed, docked / popped out and the sizes are remembered in SoundPanel.txt.
+$script:fxPanelFile=Join-Path $script:appDir 'SoundPanel.txt'
+$script:fxOpen=$false;$script:fxWantOpen=$false;$script:fxMode='dock'
+$script:fxDockWidth=330.0;$script:fxDockMin=280.0;$script:fxDockMax=560.0;$script:fxFloatWidth=430.0;$script:fxFloatHeight=720.0
+$script:fxContent=$null;$script:fxFloat=$null;$script:fxMoving=$false;$script:fxSyncTimer=$null
+$script:fxParamsById=@{};$script:fxVolPending=@{};$script:fxCurId=$null;$script:fxRebuilding=$false
+function Read-FxPanelState {
+ try{
+  if(-not (Test-Path -LiteralPath $script:fxPanelFile)){return}
+  $inv=[Globalization.CultureInfo]::InvariantCulture
+  foreach($kv in (([IO.File]::ReadAllText($script:fxPanelFile)) -split '[;\r\n]+')){
+   $p=$kv.Split('=',2);if($p.Count -ne 2){continue}
+   $k=$p[0].Trim();$s=$p[1].Trim();$v=0.0;$num=[double]::TryParse($s,[Globalization.NumberStyles]::Float,$inv,[ref]$v)
+   switch($k){
+    'open'{$script:fxWantOpen=($s -eq '1')}
+    'mode'{if($s -in @('dock','float')){$script:fxMode=$s}}
+    'width'{if($num){$script:fxDockWidth=[math]::Max($script:fxDockMin,[math]::Min($script:fxDockMax,$v))}}
+    'floatWidth'{if($num -and $v -ge 300 -and $v -le 4000){$script:fxFloatWidth=$v}}
+    'floatHeight'{if($num -and $v -ge 300 -and $v -le 4000){$script:fxFloatHeight=$v}}
+   }
+  }
+ }catch{Log ('SOUNDPANEL_STATE_READ_FAILED '+$_.Exception.Message)}
+}
+function Save-FxPanelState {
+ try{
+  $inv=[Globalization.CultureInfo]::InvariantCulture
+  if($script:fxFloat -and $script:fxFloat.ActualWidth -gt 0){$script:fxFloatWidth=[double]$script:fxFloat.ActualWidth;$script:fxFloatHeight=[double]$script:fxFloat.ActualHeight}
+  $s=('open={0};mode={1};width={2};floatWidth={3};floatHeight={4}' -f [int][bool]$script:fxOpen,$(if($script:fxAutoFloated){'dock'}else{$script:fxMode}),([math]::Round($script:fxDockWidth)).ToString($inv),([math]::Round($script:fxFloatWidth)).ToString($inv),([math]::Round($script:fxFloatHeight)).ToString($inv))
+  [IO.File]::WriteAllText($script:fxPanelFile,$s,(New-Object System.Text.UTF8Encoding($false)))
+ }catch{Log ('SOUNDPANEL_STATE_SAVE_FAILED '+$_.Exception.Message)}
+}
+function New-FxContent {
  $xaml=@'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="🎚 音效調整" Width="820" Height="340" MinWidth="640" MinHeight="300" WindowStartupLocation="CenterOwner" Background="#161C33" Foreground="#E8EAFB">
- <Grid Margin="14">
-  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <TextBlock Grid.Row="0" TextWrapping="Wrap" Foreground="#8DF0A8" FontSize="13" Margin="0,0,0,10" Text="選一個音效來調整（BGM 不列入）。上面的「音量」就是原本的 DTX 音量設定；按「進階」可以調音高、音色和殘響，調好後另存成新音效，不會動到原本的檔案（除非選最下面的覆蓋原檔）。"/>
-  <DockPanel Grid.Row="1" Margin="0,0,0,8" LastChildFill="True">
-   <TextBlock Text="音效" VerticalAlignment="Center" Margin="0,0,8,0"/>
-   <Button x:Name="OrigBtn" DockPanel.Dock="Right" Content="▶ 原音" Padding="12,3" Margin="8,0,0,0" ToolTip="播放原本的音效（用下面的音量）"/>
-   <ComboBox x:Name="SoundCombo" Padding="4"/>
-  </DockPanel>
-  <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-   <StackPanel>
-    <Border BorderBrush="#35416B" BorderThickness="1" Background="#10172B" Padding="10" Margin="0,0,0,8">
-     <Grid>
-      <Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
-      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-      <TextBlock Text="音量（0～100，DTX 設定）" VerticalAlignment="Center" ToolTip="100 = 原音量，0 = 無聲。只改 DTX 的 #VOLUME，不改音效檔。"/>
-      <Slider x:Name="VolSlider" Grid.Column="1" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" Margin="6,0,8,0" VerticalAlignment="Center"/>
-      <TextBox x:Name="VolBox" Grid.Column="2" Padding="3" Background="#27334F" Foreground="White" BorderBrush="#54658B"/>
-      <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,8,0,0">
-       <Button x:Name="VolApplyBtn" Content="✓ 套用音量（可 Ctrl+Z）" Padding="12,4" Background="#5542A3" Foreground="White"/>
-       <Button x:Name="AdvBtn" Content="進階 ▾" Padding="14,4" Margin="10,0,0,0" ToolTip="顯示音高、音色、殘響等調整"/>
-      </StackPanel>
-     </Grid>
-    </Border>
-    <Border x:Name="AdvPanel" Visibility="Collapsed" BorderBrush="#35416B" BorderThickness="1" Background="#10172B" Padding="10">
-     <StackPanel>
-      <StackPanel x:Name="FxRows"/>
-      <WrapPanel Margin="0,10,0,0">
-       <Button x:Name="PreviewBtn" Content="▶ 試聽調整後" Padding="12,4" Margin="0,0,8,4" Background="#276D6B" Foreground="White"/>
-       <Button x:Name="ResetBtn" Content="↺ 全部歸零" Padding="12,4" Margin="0,0,8,4"/>
-       <Button x:Name="SavePresetBtn" Content="💾 存參數檔…" Padding="12,4" Margin="0,0,8,4" ToolTip="把目前的滑桿數值存成小參數檔，之後可以讀回來套用到別的音效"/>
-       <Button x:Name="LoadPresetBtn" Content="📂 讀參數檔…" Padding="12,4" Margin="0,0,8,4"/>
-      </WrapPanel>
-      <TextBlock Text="調整好後：" Foreground="#8AD8EB" Margin="0,12,0,4"/>
-      <Button x:Name="OutA" Content="a. 另存新音效並建立引用" HorizontalContentAlignment="Left" Padding="10,5" Margin="0,0,0,4" Background="#2F6B52" Foreground="White" ToolTip="新檔案放在譜面資料夾，加入音效管理並建立新的 WAV 引用；Note 不變，之後放 Note 會用新音效"/>
-      <Button x:Name="OutB" Content="b." HorizontalContentAlignment="Left" Padding="10,5" Margin="0,0,0,4" Background="#2F6B52" Foreground="White" ToolTip="同 a，並把所有用到原音效的 Note 都換成新音效"/>
-      <Button x:Name="OutC" Content="c." HorizontalContentAlignment="Left" Padding="10,5" Margin="0,0,0,4" Background="#2F6B52" Foreground="White" ToolTip="同 a，但只把開啟視窗前在譜面上選取的 Note 換成新音效"/>
-      <Button x:Name="OverwriteBtn" Content="⚠ 覆蓋原檔（無法復原）" HorizontalContentAlignment="Left" Padding="10,5" Margin="0,14,0,0" Background="#7A2630" Foreground="White" ToolTip="直接改掉原本的音效檔，所有用到它的譜面都會改變；無法復原，也不會留備份"/>
-     </StackPanel>
-    </Border>
-   </StackPanel>
-  </ScrollViewer>
-  <TextBlock x:Name="StatusText" Grid.Row="3" TextWrapping="Wrap" Foreground="#71E2EE" FontSize="12" Margin="0,8,0,0"/>
-  <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-   <Button x:Name="CloseBtn" Content="關閉" Padding="16,5"/>
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Margin="8" Background="#161C33">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <DockPanel Grid.Row="0" Margin="0,0,0,6" LastChildFill="True">
+  <Button x:Name="FxCloseBtn" DockPanel.Dock="Right" Content="✕" Padding="8,2" Margin="4,0,0,0" ToolTip="收起音效調整"/>
+  <Button x:Name="FxPopBtn" DockPanel.Dock="Right" Content="⇱ 彈出" Padding="8,2" Margin="4,0,0,0" ToolTip="改成獨立的小視窗，可以放在任何地方"/>
+  <TextBlock Text="🎚 音效調整" FontWeight="Bold" FontSize="15" Foreground="#D5E1FF" VerticalAlignment="Center"/>
+ </DockPanel>
+ <TextBlock Grid.Row="1" TextWrapping="Wrap" Foreground="#8DF0A8" FontSize="11" Margin="0,0,0,8" Text="選一個音效來調整（BGM 不列入）。點左側音效清單也會換到那個音效。「音量」就是 DTX 的音量設定；「進階」可以調音高、音色和殘響，調好後另存成新音效，不會動到原本的檔案。"/>
+ <DockPanel Grid.Row="2" Margin="0,0,0,8" LastChildFill="True">
+  <TextBlock Text="音效" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#E8EAFB"/>
+  <Button x:Name="OrigBtn" DockPanel.Dock="Right" Content="▶ 原音" Padding="8,3" Margin="6,0,0,0" ToolTip="播放原本的音效（用下面的音量）"/>
+  <ComboBox x:Name="SoundCombo" Padding="4"/>
+ </DockPanel>
+ <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel>
+   <Border BorderBrush="#35416B" BorderThickness="1" Background="#10172B" Padding="8" Margin="0,0,0,8">
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="104"/><ColumnDefinition Width="*"/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock Text="音量（0～100，DTX 設定）" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#E8EAFB" ToolTip="100 = 原音量，0 = 無聲。只改 DTX 的 #VOLUME，不改音效檔。"/>
+     <Slider x:Name="VolSlider" Grid.Column="1" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" Margin="6,0,8,0" VerticalAlignment="Center"/>
+     <TextBox x:Name="VolBox" Grid.Column="2" Padding="3" Background="#27334F" Foreground="White" BorderBrush="#54658B"/>
+     <WrapPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,8,0,0">
+      <Button x:Name="VolApplyBtn" Content="✓ 套用音量（可 Ctrl+Z）" Padding="10,4" Margin="0,0,8,4" Background="#5542A3" Foreground="White"/>
+      <Button x:Name="AdvBtn" Content="進階 ▾" Padding="12,4" Margin="0,0,0,4" ToolTip="顯示音高、音色、殘響等調整"/>
+     </WrapPanel>
+    </Grid>
+   </Border>
+   <Border x:Name="AdvPanel" Visibility="Collapsed" BorderBrush="#35416B" BorderThickness="1" Background="#10172B" Padding="8">
+    <StackPanel>
+     <StackPanel x:Name="FxRows"/>
+     <WrapPanel Margin="0,10,0,0">
+      <Button x:Name="PreviewBtn" Content="▶ 試聽調整後" Padding="10,4" Margin="0,0,6,4" Background="#276D6B" Foreground="White"/>
+      <Button x:Name="ResetBtn" Content="↺ 全部歸零" Padding="10,4" Margin="0,0,6,4"/>
+      <Button x:Name="SavePresetBtn" Content="💾 存參數檔…" Padding="10,4" Margin="0,0,6,4" ToolTip="把目前的滑桿數值存成小參數檔，之後可以讀回來套用到別的音效"/>
+      <Button x:Name="LoadPresetBtn" Content="📂 讀參數檔…" Padding="10,4" Margin="0,0,6,4"/>
+     </WrapPanel>
+     <TextBlock Text="調整好後：" Foreground="#8AD8EB" Margin="0,12,0,4"/>
+     <Button x:Name="OutA" HorizontalContentAlignment="Left" Padding="8,5" Margin="0,0,0,4" Background="#2F6B52" Foreground="White" ToolTip="新檔案放在譜面資料夾，加入音效管理並建立新的 WAV 引用；Note 不變，之後放 Note 會用新音效"><TextBlock TextWrapping="Wrap" Text="a. 另存新音效並建立引用"/></Button>
+     <Button x:Name="OutB" HorizontalContentAlignment="Left" Padding="8,5" Margin="0,0,0,4" Background="#2F6B52" Foreground="White" ToolTip="同 a，並把所有用到原音效的 Note 都換成新音效"><TextBlock x:Name="OutBText" TextWrapping="Wrap" Text="b."/></Button>
+     <Button x:Name="OutC" HorizontalContentAlignment="Left" Padding="8,5" Margin="0,0,0,4" Background="#2F6B52" Foreground="White" ToolTip="同 a，但只把開啟視窗前在譜面上選取的 Note 換成新音效"><TextBlock x:Name="OutCText" TextWrapping="Wrap" Text="c."/></Button>
+     <Button x:Name="OverwriteBtn" HorizontalContentAlignment="Left" Padding="8,5" Margin="0,14,0,0" Background="#7A2630" Foreground="White" ToolTip="直接改掉原本的音效檔，所有用到它的譜面都會改變；無法復原，也不會留備份"><TextBlock TextWrapping="Wrap" Text="⚠ 覆蓋原檔（無法復原）"/></Button>
+    </StackPanel>
+   </Border>
   </StackPanel>
- </Grid>
-</Window>
+ </ScrollViewer>
+ <TextBlock x:Name="StatusText" Grid.Row="4" TextWrapping="Wrap" Foreground="#71E2EE" FontSize="12" Margin="0,8,0,0"/>
+</Grid>
 '@
- $win=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
- try{$win.Owner=$window}catch{}
- $script:fxWin=$win
+ $root=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
+ $script:fxContent=$root
  $script:fxUi=[pscustomobject]@{Sliders=@{};Boxes=@{}}
- foreach($n in 'SoundCombo','OrigBtn','VolSlider','VolBox','VolApplyBtn','AdvBtn','AdvPanel','FxRows','PreviewBtn','ResetBtn','SavePresetBtn','LoadPresetBtn','OutA','OutB','OutC','OverwriteBtn','StatusText','CloseBtn'){$script:fxUi | Add-Member -NotePropertyName $n -NotePropertyValue $win.FindName($n)}
+ foreach($n in 'FxCloseBtn','FxPopBtn','SoundCombo','OrigBtn','VolSlider','VolBox','VolApplyBtn','AdvBtn','AdvPanel','FxRows','PreviewBtn','ResetBtn','SavePresetBtn','LoadPresetBtn','OutA','OutB','OutBText','OutC','OutCText','OverwriteBtn','StatusText'){$script:fxUi | Add-Member -NotePropertyName $n -NotePropertyValue $root.FindName($n)}
  $grp=''
  foreach($d in $script:fxDefs){
   if([string]$d.Group -ne $grp){
@@ -4809,9 +5519,9 @@ function Show-SoundFxWindow { if(-not $script:file){Prompt (T '請先開啟 DTX 
   }
   [void]$script:fxUi.FxRows.Children.Add((New-FxParamRow $d))
  }
- $script:fxUi.SoundCombo.Add_SelectionChanged({UiSafe {Update-FxRow}})
- $script:fxUi.VolSlider.Add_ValueChanged({if(-not $script:fxSync){$script:fxUi.VolBox.Text=[string][int]$script:fxUi.VolSlider.Value}})
- $script:fxUi.VolBox.Add_LostFocus({$script:fxSync=$true;try{$script:fxUi.VolSlider.Value=(Get-FxVolumeValue)}finally{$script:fxSync=$false};$script:fxUi.VolBox.Text=[string](Get-FxVolumeValue)})
+ $script:fxUi.SoundCombo.Add_SelectionChanged({UiSafe {if(-not $script:fxRebuilding){Update-FxRow}}})
+ $script:fxUi.VolSlider.Add_ValueChanged({if(-not $script:fxSync){$v=[int]$script:fxUi.VolSlider.Value;$script:fxUi.VolBox.Text=[string]$v;$r=Get-FxCurrentRow;if($r){$script:fxVolPending[[string]$r.Id]=$v}}})
+ $script:fxUi.VolBox.Add_LostFocus({$v=Get-FxVolumeValue;$script:fxSync=$true;try{$script:fxUi.VolSlider.Value=$v}finally{$script:fxSync=$false};$script:fxUi.VolBox.Text=[string]$v;$r=Get-FxCurrentRow;if($r -and $v -ne [int]$r.Volume){$script:fxVolPending[[string]$r.Id]=$v}})
  $script:fxUi.OrigBtn.Add_Click({FxSafe {Invoke-FxPreviewOriginal}})
  $script:fxUi.VolApplyBtn.Add_Click({FxSafe {Invoke-FxVolumeApply}})
  $script:fxUi.AdvBtn.Add_Click({$p=$script:fxUi.AdvPanel;if($p.Visibility -eq 'Visible'){$p.Visibility='Collapsed';$script:fxUi.AdvBtn.Content=(T '進階 ▾')}else{$p.Visibility='Visible';$script:fxUi.AdvBtn.Content=(T '進階 ▴');Fit-FxWindow 920}})
@@ -4823,11 +5533,102 @@ function Show-SoundFxWindow { if(-not $script:file){Prompt (T '請先開啟 DTX 
  $script:fxUi.OutB.Add_Click({FxSafe {Invoke-FxOutput 'b'}})
  $script:fxUi.OutC.Add_Click({FxSafe {Invoke-FxOutput 'c'}})
  $script:fxUi.OverwriteBtn.Add_Click({FxSafe {Invoke-FxOutput 'overwrite'}})
- $script:fxUi.CloseBtn.Add_Click({$script:fxWin.Close()})
- $win.Add_Closed({Stop-SoundPreview;Remove-FxPreviewFiles;$script:fxWin=$null;$script:fxUi=$null;try{Draw-Chart}catch{}})
- Build-FxSoundList (Get-FxStartId)
- Log ('SOUNDFX_WINDOW_OPEN sounds='+@($script:fxRows).Count)
- [void]$win.ShowDialog()
+ $script:fxUi.FxCloseBtn.Add_Click({UiSafe {Close-FxPanel}})
+ $script:fxUi.FxPopBtn.Add_Click({UiSafe {Set-FxPanelMode $(if($script:fxMode -eq 'dock'){'float'}else{'dock'})}})
+}
+function New-FxFloatWindow {
+ $w=New-Object System.Windows.Window
+ $w.Title=(T '🎚 音效調整');$w.Width=$script:fxFloatWidth;$w.Height=$script:fxFloatHeight;$w.MinWidth=300;$w.MinHeight=300
+ $w.Background=(Brush '#161C33');$w.Foreground=(Brush '#E8EAFB');$w.ShowInTaskbar=$false;$w.WindowStartupLocation='Manual'
+ $wa=[System.Windows.SystemParameters]::WorkArea
+ $left=[double]$window.Left+[double]$window.ActualWidth-$w.Width-40;$top=[double]$window.Top+150
+ if($window.WindowState -eq 'Maximized'){$left=$wa.Right-$w.Width-40;$top=$wa.Top+150}
+ $w.Left=[math]::Max($wa.Left,[math]::Min($left,$wa.Right-$w.Width));$w.Top=[math]::Max($wa.Top,[math]::Min($top,$wa.Bottom-$w.Height))
+ try{$w.Owner=$window}catch{}
+ $w.Add_Closing({if($script:fxFloat -and $script:fxFloat.ActualWidth -gt 0){$script:fxFloatWidth=[double]$script:fxFloat.ActualWidth;$script:fxFloatHeight=[double]$script:fxFloat.ActualHeight}})
+ $w.Add_Closed({if($script:fxMoving){return};$script:fxFloat=$null;if($script:fxOpen){UiSafe {Close-FxPanel}}})
+ # F3 still plays / pauses the chart while this small window has the focus.
+ $w.Add_PreviewKeyDown({param($s,$e) if($e.Key -eq [System.Windows.Input.Key]::F3){if(-not $e.IsRepeat -and $script:file){UiSafe {Toggle-DtxPlayback 'F3'}};$e.Handled=$true}})
+ $script:fxFloat=$w
+}
+# Puts the one content element where the current mode wants it (a WPF element can only have one parent).
+function Place-FxContent {
+ $c=$script:fxContent;if(-not $c){return}
+ $script:fxMoving=$true
+ try{
+  if($script:fxMode -eq 'float'){
+   if($FxDockHost.Child -eq $c){$FxDockHost.Child=$null}
+   $FxDock.Visibility='Collapsed'
+   if(-not $script:fxFloat){New-FxFloatWindow}
+   if($script:fxFloat.Content -ne $c){$script:fxFloat.Content=$c}
+   $script:fxUi.FxPopBtn.Content=(T '⇲ 放回旁邊');$script:fxUi.FxPopBtn.ToolTip=(T '放回譜面右邊的面板')
+   if(-not $script:fxFloat.IsVisible){$script:fxFloat.Show()}
+   $script:fxWin=$script:fxFloat
+  }else{
+   if($script:fxFloat){$fw=$script:fxFloat;$script:fxFloatWidth=[double]$fw.ActualWidth;$script:fxFloatHeight=[double]$fw.ActualHeight;$script:fxFloat=$null;$fw.Content=$null;$fw.Close()}
+   if($FxDockHost.Child -ne $c){$FxDockHost.Child=$c}
+   $FxDock.Width=$script:fxDockWidth
+   $FxDock.Visibility='Visible'
+   $script:fxUi.FxPopBtn.Content=(T '⇱ 彈出');$script:fxUi.FxPopBtn.ToolTip=(T '改成獨立的小視窗，可以放在任何地方')
+   $script:fxWin=$window
+  }
+ }finally{$script:fxMoving=$false}
+}
+# Entry point of the toolbar button and the library right-click (which sets $script:fxWantId first).
+function Show-SoundFxWindow { Open-FxPanel }
+function Open-FxPanel([switch]$Restore) {
+ if(-not $script:fxContent){New-FxContent}
+ $script:fxOpen=$true
+ Place-FxContent
+ $want=Get-FxStartId
+ if(-not $want -and $script:fxCurId){$want=[string]$script:fxCurId}
+ Build-FxSoundList $want
+ if(-not $script:file){Set-FxStatus (T '請先開啟 DTX 譜面。')}
+ Update-ChartLayout
+ if(-not $Restore){Save-FxPanelState}
+ Log ('SOUNDPANEL_OPEN mode='+$script:fxMode+' sounds='+@($script:fxRows).Count+' restore='+[bool]$Restore)
+}
+function Close-FxPanel {
+ if(-not $script:fxOpen){return}
+ if($script:fxCurId -and $script:fxUi){$script:fxParamsById[[string]$script:fxCurId]=Get-FxParams}
+ $script:fxOpen=$false
+ Stop-SoundPreview
+ Remove-FxPreviewFiles
+ $FxDock.Visibility='Collapsed'
+ if($script:fxFloat){$fw=$script:fxFloat;$script:fxFloatWidth=[double]$fw.ActualWidth;$script:fxFloatHeight=[double]$fw.ActualHeight;$script:fxFloat=$null;$script:fxMoving=$true;try{$fw.Content=$null;$fw.Close()}finally{$script:fxMoving=$false}}
+ if($FxDockHost.Child){$FxDockHost.Child=$null}
+ $script:fxWin=$null
+ Save-FxPanelState
+ Update-ChartLayout
+ try{Draw-Chart}catch{}
+ Log 'SOUNDPANEL_CLOSE'
+}
+function Set-FxPanelMode([string]$mode) {
+ if($mode -notin @('dock','float')){return}
+ $script:fxMode=$mode;$script:fxAutoFloated=$false
+ if($script:fxOpen){Place-FxContent;Update-ChartLayout}
+ Save-FxPanelState
+ Log ('SOUNDPANEL_MODE '+$mode)
+}
+# A library click switches the panel to that sound (the first of the given ids that the panel lists).
+function Select-FxSound([string[]]$ids) {
+ if(-not $script:fxOpen -or -not $script:fxUi){return}
+ foreach($id in $ids){
+  if(-not $id){continue}
+  foreach($item in $script:fxUi.SoundCombo.Items){if($item.Tag -and [string]$item.Tag.Id -eq $id){if($script:fxUi.SoundCombo.SelectedItem -ne $item){$script:fxUi.SoundCombo.SelectedItem=$item};return}}
+ }
+ if((Get-FxBgmIds).ContainsKey(([string]$ids[0]).ToUpperInvariant())){Set-FxStatus (T 'BGM 不能用音效調整。')}
+}
+# The list (note counts, volumes, new references) follows the chart; refreshed shortly after a change, current sound kept.
+function Request-FxSync {
+ if(-not $script:fxOpen -or -not $script:fxUi){return}
+ if(-not $script:fxSyncTimer){
+  $tm=New-Object System.Windows.Threading.DispatcherTimer
+  $tm.Interval=[TimeSpan]::FromMilliseconds(250)
+  $tm.Add_Tick({$script:fxSyncTimer.Stop();UiSafe {if($script:fxOpen -and $script:fxUi -and -not $script:fxUi.SoundCombo.IsDropDownOpen){Build-FxSoundList ([string]$script:fxCurId)}}})
+  $script:fxSyncTimer=$tm
+ }
+ $script:fxSyncTimer.Stop();$script:fxSyncTimer.Start()
 }
 function Get-BpmTagMode {
  try{if(Test-Path -LiteralPath $script:bpmTagModePath){if(([IO.File]::ReadAllText($script:bpmTagModePath)).Trim() -eq 'Sidecar'){return 'Sidecar'}}}catch{}
@@ -4983,6 +5784,7 @@ function Set-BgmSource([string]$source,[int]$placeBar=-1,$adjMs=$null,[string]$o
             if($target -eq 0){Set-HeaderLine '(?i)^\s*#BGMADJUST(?:\s*:|\s+\S|\s*$)' $null}
             else{Set-HeaderLine '(?i)^\s*#BGMADJUST(?:\s*:|\s+\S|\s*$)' ('#BGMADJUST: '+([int]$target))}
         }
+        $dup=Resolve-BgmDuplicateRefs $id
         $bpmSync=$null
         if($syncBpm){$bpmSync=Sync-BpmFromBgm $source}
         $script:selectedWav=$id;$script:selectedRefId=$id;$script:dirty=$true
@@ -4996,7 +5798,7 @@ function Set-BgmSource([string]$source,[int]$placeBar=-1,$adjMs=$null,[string]$o
     }
     Write-OperationHistory 'BGM_SET' 0 $operation 'SUCCESS' @{wavId=$id;file=$name;replaced=$replacing;bar=$bar;adjMs=$target}
     Log ('BGM_SET id='+$id+' file='+$name+' replaced='+$replacing+' bar='+$bar+' adj='+$target)
-    $status.Text=((T '已')+$(if($replacing){(T '更換')}else{(T '設定')})+(T ' BGM：WAV')+$id+' → '+$name+$(if($replacing){(T '（舊音效保留在清單，顯示 ?）')}else{''}))
+    $status.Text=((T '已')+$(if($replacing){(T '更換')}else{(T '設定')})+(T ' BGM：WAV')+$id+' → '+$name+$(if($replacing){(T '（舊音效保留在清單，顯示 ?）')}else{''})+(Format-BgmDuplicateNote $dup))
     if($bpmSync){
         if($bpmSync.Applied){
             if($bpmSync.PSObject.Properties['Tagged'] -and $bpmSync.Tagged){$status.Text+=((T '；已套用這個 BGM 標記的 BPM ')+$bpmSync.Bpm+(T '（原 ')+$bpmSync.Old+(T '）'))}
@@ -5005,6 +5807,64 @@ function Set-BgmSource([string]$source,[int]$placeBar=-1,$adjMs=$null,[string]$o
         }elseif($bpmSync.Note -and $bpmSync.Bpm -eq 0){$status.Text+=((T '；未能自動判斷 BPM：')+$bpmSync.Note)}
     }
     return $true
+}
+# v0.9.5: the same file (same full path, or same content) referenced twice - e.g. "📁 匯入資料夾" made WAV01 for
+# the BGM file, then "♫ 添加BGM" made WAVZZ for it. Only the BGM reference is kept. Runs inside the caller's undo step.
+function Test-SameAudioFile([string]$a,[string]$b,[hashtable]$hashCache) {
+    if(-not $a -or -not $b){return $false}
+    try{$a=[IO.Path]::GetFullPath($a);$b=[IO.Path]::GetFullPath($b)}catch{return $false}
+    if([string]::Equals($a,$b,[StringComparison]::OrdinalIgnoreCase)){return $true}
+    if(-not [IO.File]::Exists($a) -or -not [IO.File]::Exists($b)){return $false}
+    if((New-Object IO.FileInfo $a).Length -ne (New-Object IO.FileInfo $b).Length){return $false}
+    if($null -eq $hashCache){$hashCache=@{}}
+    foreach($p in $a,$b){$k=$p.ToLowerInvariant();if(-not $hashCache.ContainsKey($k)){$hashCache[$k]=Get-FileSha256 $p}}
+    return ($hashCache[$a.ToLowerInvariant()] -eq $hashCache[$b.ToLowerInvariant()])
+}
+function Get-WavSourceForDedupe([string]$id) {
+    $src=$null
+    if($script:sourcePaths.ContainsKey($id) -and $script:sourcePaths[$id]){$src=[string]$script:sourcePaths[$id]}
+    if(-not $src -or -not [IO.File]::Exists($src)){try{$src=Resolve-ReferenceSource $id}catch{$src=$null}}
+    return $src
+}
+# Returns @{Removed=ids;Remapped=n;Kept=ids} - Kept = duplicates that drum lanes use (left alone, the user is told).
+function Resolve-BgmDuplicateRefs([string]$bgmId) {
+    $res=[pscustomobject]@{Removed=@();Remapped=0;Kept=@()}
+    if(-not $bgmId -or -not $script:sounds.ContainsKey($bgmId)){return $res}
+    $bgmSrc=Get-WavSourceForDedupe $bgmId
+    if(-not $bgmSrc){return $res}
+    $cache=@{};$removed=New-Object System.Collections.ArrayList;$kept=New-Object System.Collections.ArrayList;$remapped=0
+    foreach($id in @($script:sounds.Keys | ForEach-Object {[string]$_} | Sort-Object)){
+        if($id -eq $bgmId){continue}
+        $src=Get-WavSourceForDedupe $id
+        if(-not (Test-SameAudioFile $src $bgmSrc $cache)){continue}
+        $bgmNotes=@($script:events | Where-Object {[string]$_.Channel -eq '01' -and [string]$_.Id -eq $id})
+        if($bgmNotes.Count -gt 0){
+            $hasOwn=(@($script:events | Where-Object {[string]$_.Channel -eq '01' -and [string]$_.Id -eq $bgmId}).Count -gt 0)
+            foreach($n in $bgmNotes){
+                if($hasOwn){[void]$script:events.Remove($n);Mark-Edited $n}else{$n.Id=$bgmId;Mark-Edited $n;$hasOwn=$true}
+                $remapped++
+            }
+        }
+        if(@($script:events | Where-Object {[string]$_.Id -eq $id}).Count -gt 0){[void]$kept.Add($id);continue}
+        [void]$script:sounds.Remove($id);[void]$script:sourcePaths.Remove($id)
+        Sync-WavReferenceLines $id $null $id
+        $script:lines=[string[]]@($script:lines | Where-Object { $_ -notmatch ('(?i)^\s*#(?:VOLUME|WAVVOL|PAN|WAVPAN)'+[regex]::Escape($id)+'(?:\s*:|\s+\S)') })
+        if($script:selectedWav -eq $id){$script:selectedWav=$bgmId}
+        [void]$removed.Add($id)
+    }
+    $res.Removed=@($removed.ToArray());$res.Remapped=$remapped;$res.Kept=@($kept.ToArray())
+    if($removed.Count -gt 0 -or $kept.Count -gt 0){
+        Write-OperationHistory 'BGM_DUPLICATE_REFS' 0 'BGM 重複引用整理' 'SUCCESS' @{bgm=$bgmId;removed=$res.Removed;remapped=$remapped;kept=$res.Kept}
+        Log ('BGM_DUPLICATE_REFS bgm='+$bgmId+' removed='+($res.Removed -join ',')+' remapped='+$remapped+' kept='+($res.Kept -join ','))
+    }
+    return $res
+}
+function Format-BgmDuplicateNote($res) {
+    if(-not $res){return ''}
+    $t=''
+    if(@($res.Removed).Count -gt 0){$t+=((T '；已移除和 BGM 重複的引用 WAV{0}') -f (@($res.Removed) -join ((T '、')+'WAV')))}
+    if(@($res.Kept).Count -gt 0){$t+=((T '；WAV{0} 也是這個 BGM 檔，但其他軌道上有 Note 使用，所以保留') -f (@($res.Kept) -join ((T '、')+'WAV')))}
+    return $t
 }
 function Add-BgmSound([int]$PlaceBar=-1,[string]$InitialDir='') {
     if(-not $script:file){Prompt (T '請先建立或開啟 DTX');return}
@@ -5019,7 +5879,7 @@ function Add-BgmSound([int]$PlaceBar=-1,[string]$InitialDir='') {
     $pick.Multiselect=$false
     if($InitialDir -and [IO.Directory]::Exists($InitialDir)){$pick.InitialDirectory=$InitialDir}
     elseif($script:browseSoundDir -and [IO.Directory]::Exists($script:browseSoundDir)){$pick.InitialDirectory=$script:browseSoundDir}
-    if($pick.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+    if($pick.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
     $source=[IO.Path]::GetFullPath($pick.FileName)
     if(-not [IO.File]::Exists($source)){throw (T 'BGM 音效檔案不存在')}
     if($PlaceBar -gt 999){throw (T 'BGM 小節超出範圍')}
@@ -5051,6 +5911,7 @@ function Add-BgmSound([int]$PlaceBar=-1,[string]$InitialDir='') {
         [void]$script:events.Add($bgmNote);Mark-Edited $bgmNote
         Log ('BGM_NOTE_PLACED bar='+$PlaceBar+' id='+$id)
     }
+    $dup=Resolve-BgmDuplicateRefs $id
     $bpmSync=Sync-BpmFromBgm $source
     Refresh-Sounds;Refresh-References;Draw-Chart
     $RefIdBox.Text=$id;$RefPathBox.Text=[IO.Path]::GetFileName($source)
@@ -5059,7 +5920,7 @@ function Add-BgmSound([int]$PlaceBar=-1,[string]$InitialDir='') {
     Write-OperationHistory 'BGM_ADD' 0 '添加動態 BGM 引用' 'SUCCESS' @{wavId=$id;file=[IO.Path]::GetFileName($source)}
     Log ('BGM_ADD id='+$id+' file='+[IO.Path]::GetFileName($source))
     Request-BgmAutoAlign
-    $status.Text=((T '已添加 WAV')+$id+(T ' BGM；BGM 軌道最多一個 Note。'))
+    $status.Text=((T '已添加 WAV')+$id+(T ' BGM；BGM 軌道最多一個 Note。'))+(Format-BgmDuplicateNote $dup)
     if($bpmSync){
         if($bpmSync.Applied){
             if($bpmSync.PSObject.Properties['Tagged'] -and $bpmSync.Tagged){$status.Text+=((T '；已套用這個 BGM 標記的 BPM ')+$bpmSync.Bpm+(T '（原 ')+$bpmSync.Old+(T '）'))}
@@ -5127,11 +5988,14 @@ function Invoke-AutoCreateReferences([switch]$Quiet) {
     }
     $todo=New-Object System.Collections.ArrayList
     $skipped=New-Object System.Collections.ArrayList
+    # v0.9.5: the BGM file (same path or same content) never gets a second reference
+    $bgmId=[string](Get-ActiveBgmId);$bgmSrc=if($bgmId){Get-WavSourceForDedupe $bgmId}else{$null};$bgmCache=@{};$bgmSkipped=0
     foreach($path in @($script:audioLibrary.Keys | Sort-Object)){
         $full=[string]$script:audioLibrary[$path]
         if([string]::IsNullOrWhiteSpace($full) -or -not [IO.File]::Exists($full)){continue}
         $full=[IO.Path]::GetFullPath($full)
         if($knownSources.Contains($full)){continue}
+        if($bgmSrc -and (Test-SameAudioFile $full $bgmSrc $bgmCache)){$bgmSkipped++;continue}
         $name=[IO.Path]::GetFileName($full)
         $key=$name.ToLowerInvariant()
         if($usedNames.ContainsKey($key) -and -not [string]::Equals($usedNames[$key],$full,[StringComparison]::OrdinalIgnoreCase)){[void]$skipped.Add($full);continue}
@@ -5164,7 +6028,7 @@ function Invoke-AutoCreateReferences([switch]$Quiet) {
     Complete-UndoState
     $script:lastAutoRefCount=$created.Count
     Write-OperationHistory 'AUTO_CREATE_REFS' 0 '自動建立引用' 'SUCCESS' @{count=$created.Count;skipped=$skipped.Count;sample=@($created | Select-Object -First 20)}
-    Log ('AUTO_CREATE_REFS count='+$created.Count+' skipped='+$skipped.Count)
+    Log ('AUTO_CREATE_REFS count='+$created.Count+' skipped='+$skipped.Count+' bgmSkipped='+$bgmSkipped)
 }
 function Replace-Sound {
     if(-not $script:file -or -not $soundList.SelectedItem){Prompt (T '請先選擇左側音效');return}
@@ -5178,7 +6042,7 @@ function Replace-Sound {
     $pick=New-Object System.Windows.Forms.OpenFileDialog
     $pick.Title=(T '整組替換：所選音效使用的全部 WAV ID')
     $pick.Filter=(T '音效檔案|*.wav;*.ogg;*.mp3;*.xa')
-    if($pick.ShowDialog() -ne 'OK'){return}
+    if($pick.ShowDialog((Get-FormsOwner)) -ne 'OK'){return}
     $src=[IO.Path]::GetFullPath($pick.FileName)
     $name=[IO.Path]::GetFileName($src)
     $msg=((T '這是「整組替換」，將一次修改 ')+$ids.Count+(T ' 個 WAV 引用：')+($ids -join ', ') + "`n"+(T '若只要更改單一引用，請改用右側「匹配音效」。') + "`n" + (T '所有受影響的 Note 將保留原 ID。確定？'))
@@ -5210,7 +6074,7 @@ function Browse-OtherSounds {
     $dlg.ShowNewFolderButton=$false
     if($script:browseSoundDir -and [IO.Directory]::Exists($script:browseSoundDir)){$dlg.SelectedPath=$script:browseSoundDir}
     elseif(-not (Set-DialogProjectDir $dlg) -and $script:file){$dlg.SelectedPath=[IO.Path]::GetDirectoryName($script:file)}
-    if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+    if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
     $script:browseSoundDir=$dlg.SelectedPath
     $files=@([IO.Directory]::EnumerateFiles($script:browseSoundDir,'*',[IO.SearchOption]::AllDirectories) | Where-Object {[IO.Path]::GetExtension($_).ToLowerInvariant() -in @('.wav','.ogg')} | Sort-Object)
     $fresh=@($files | Where-Object {-not $script:audioLibrary.ContainsKey([IO.Path]::GetFullPath($_))})
@@ -5237,6 +6101,7 @@ function Commit-EditorSave([string]$dest,[string]$kind) {
     $script:saveCommitted=$false
     $dest=[IO.Path]::GetFullPath($dest)
     if($script:songMeta -and $script:file){Apply-SongMetaToHeader ([IO.Path]::GetDirectoryName($dest))}
+    try{[void](Repair-SongHeaderPlacement)}catch{Log ('SONGHEADER_REPAIR_FAILED '+$_.Exception.Message)}   # v0.9.5: header block back to the top when it sits below #WAV / note lines
     $was=[string]$script:file
     $fxUnusedFiles=$null
     try{$fxUnusedFiles=Invoke-FxUnusedBeforeSave $dest}catch{Log ('SOUNDFX_UNUSED_CHECK_FAILED '+$_.Exception.Message);try{Cancel-PendingEdit}catch{}}
@@ -5251,6 +6116,8 @@ function Commit-EditorSave([string]$dest,[string]$kind) {
     if($script:saveCommitted -and $script:songMeta){
         try{Write-SetDef $dest}catch{Log ('SETDEF_FAILED '+$_.Exception.Message);Prompt ((T 'DTX 已儲存，但 set.def 更新失敗：')+$_.Exception.Message)}
     }
+    # v0.9.5: an empty artist never blocks saving; one quiet hint in the status line
+    if($script:saveCommitted -and -not (Get-HeaderValue 'ARTIST')){try{$status.Text=[string]$status.Text+(T '　')+(T '提示：歌曲資訊裡還沒填演出者')}catch{}}
 }
 function Commit-EditorSaveInner([string]$dest,[string]$kind) {
     $script:trimPruneConfirmed=$false
@@ -5340,6 +6207,7 @@ function Commit-EditorSaveCore([string]$dest,[string]$kind) {
     Invoke-DtxSafeSave $plan
     Write-OperationHistory 'SAVE_DISK_COMMIT' 0 'DTX 磁碟提交' 'SUCCESS' @{kind=$kind;destination=[IO.Path]::GetFileName($dest);assets=$plan.Assets.Count}
     $script:file=$dest
+    try{Copy-WaveRefToSavedChart}catch{Log ('WAVEREF_COPY_FAILED '+$_.Exception.Message)}
     Save-Anchors
     Save-QuickSlots
     $script:lines=[string[]]@($plan.ExportLines)
@@ -5403,7 +6271,7 @@ function Choose-DtxSaveName {
     [void]$dialog.Controls.Add($ok);[void]$dialog.Controls.Add($cancel)
     $dialog.AcceptButton=$ok;$dialog.CancelButton=$cancel
     try {
-        if($dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return $null}
+        if($dialog.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return $null}
         foreach($r in $radios){if($r.Checked){return [string]$r.Tag}}
         return 'MANUAL'
     } finally {$dialog.Dispose()}
@@ -5418,7 +6286,7 @@ function Save-As {
     $dlg.InitialDirectory=[IO.Path]::GetDirectoryName($script:file)
     $dlg.FileName=if($choice -eq 'MANUAL'){[IO.Path]::GetFileNameWithoutExtension($script:file)+'_edited.dtx'}else{$choice}
     $dlg.OverwritePrompt=$true;$dlg.AddExtension=$true;$dlg.DefaultExt='dtx'
-    if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+    if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
     $dest=[IO.Path]::GetFullPath($dlg.FileName)
     if([string]::Equals($dest,[IO.Path]::GetFullPath($script:file),[StringComparison]::OrdinalIgnoreCase)){
         Prompt (T '另存新檔不可與目前檔案同名同路徑。若要覆寫請使用「覆寫原檔」按鈕。');return
@@ -5437,8 +6305,16 @@ function Build-EventLine([int]$bar,[string]$ch) {
 }
 # The lines for one bar/channel. Normally one; a second one when two notes share a place or the fractions do not fit in
 # one line (a bar of a third-party chart may have that). Refusing it made the whole chart impossible to save.
-function Build-EventLines([int]$bar,[string]$ch) {
-    $set=@($script:events | Where-Object { $_.Bar -eq $bar -and $_.Channel -eq $ch })
+# v0.9.5: $index (from New-EventLineIndex) = the notes grouped once by bar and channel. The save asked every bar/channel
+# for its notes by filtering all notes again: 234 bars x 1,166 notes took 2.2 s of every save.
+function New-EventLineIndex {
+    $index=@{}
+    foreach($n in $script:events){$k=([string][int]$n.Bar)+'|'+([string]$n.Channel).ToUpperInvariant();if(-not $index.ContainsKey($k)){$index[$k]=New-Object System.Collections.ArrayList};[void]$index[$k].Add($n)}
+    return $index
+}
+function Build-EventLines([int]$bar,[string]$ch,$index=$null) {
+    if($null -ne $index){$k=([string]$bar)+'|'+$ch.ToUpperInvariant();$set=if($index.ContainsKey($k)){@($index[$k].ToArray())}else{@()}}
+    else{$set=@($script:events | Where-Object { $_.Bar -eq $bar -and $_.Channel -eq $ch })}
     if($set.Count -eq 0){return}
     ConvertTo-ArrEventLines $bar $ch $set
 }
@@ -5496,7 +6372,7 @@ function Set-Note([int]$bar,[string]$channel,[int]$pos,[bool]$remove) {
 
 # -- WPF main view. The editor is deliberately offline.
 [xml]$xaml=(Convert-UiXaml @'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="DTX Chart Editor v0.9.2" Width="1480" Height="910" MinWidth="1150" MinHeight="710" WindowStartupLocation="CenterScreen" Background="#0D1121" Foreground="#E9EEFF" FontFamily="Microsoft JhengHei UI">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="DTX Chart Editor v0.9.5" Width="1480" Height="910" MinWidth="1150" MinHeight="710" WindowStartupLocation="CenterScreen" Background="#0D1121" Foreground="#E9EEFF" FontFamily="Microsoft JhengHei UI">
  <Window.Resources>
   <SolidColorBrush x:Key="Panel" Color="#171E35"/>
   <Style TargetType="Button"><Setter Property="Foreground" Value="#EDF4FF"/><Setter Property="Background" Value="#2A3357"/><Setter Property="BorderBrush" Value="#52618C"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="13,7"/><Setter Property="Margin" Value="3"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#473E86"/></Trigger></Style.Triggers></Style>
@@ -5504,21 +6380,21 @@ function Set-Note([int]$bar,[string]$channel,[int]$pos,[bool]$remove) {
   <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#E9EEFF"/></Style>
  </Window.Resources>
  <Grid>
-  <Grid.RowDefinitions><RowDefinition Height="88"/><RowDefinition Height="61"/><RowDefinition Height="*"/><RowDefinition Height="36"/></Grid.RowDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="88"/><RowDefinition Height="Auto" MinHeight="61"/><RowDefinition Height="*"/><RowDefinition Height="36"/></Grid.RowDefinitions>
   <Border Grid.Row="0" BorderBrush="#433F85" BorderThickness="0,0,0,1">
    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#222051" Offset="0"/><GradientStop Color="#111932" Offset="0.6"/><GradientStop Color="#10293E" Offset="1"/></LinearGradientBrush></Border.Background>
-   <Grid Margin="15,6"><Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <Grid x:Name="HeaderGrid" Margin="15,6"><Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
     <Image x:Name="Logo" Grid.Column="0" Stretch="Uniform" Margin="4"/>
-    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0"><TextBlock Text="DTX CHART EDITOR" FontWeight="Bold" FontSize="27" Foreground="#F5F4FF"/><TextBlock Text="DTXMania 4.19  ·  11 LANE  ·  OFFLINE WORKSPACE" FontSize="11" Foreground="#52D9ED" Margin="1,3,0,0"/></StackPanel>
-    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,0">
+    <StackPanel x:Name="TitleStack" Grid.Column="1" VerticalAlignment="Center" Margin="14,0"><TextBlock Text="DTX CHART EDITOR" FontWeight="Bold" FontSize="27" Foreground="#F5F4FF"/><TextBlock Text="DTXMania 4.19  ·  12 LANE  ·  OFFLINE WORKSPACE" FontSize="11" Foreground="#52D9ED" Margin="1,3,0,0"/></StackPanel>
+    <WrapPanel x:Name="FileBtnPanel" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,0">
      <Button x:Name="NewBtn" Content="＋ 開新檔案" Background="#34677A"/><Button x:Name="OpenBtn" Content="📂 開啟 DTX" Background="#5040A2"/><Button x:Name="SaveBtn" Content="💾 另存新檔" Background="#315F8B"/><Button x:Name="SaveCurrentBtn" Content="✓ 覆寫原檔" Background="#276D6B"/><Button x:Name="ProjectBtn" Content="📁 專案" Background="#4A4F6E"/>
-    </StackPanel>
-    <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right"><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><ComboBox x:Name="LangCombo" Width="92" Margin="0,0,8,0" FontSize="12" VerticalAlignment="Center" ToolTip="介面語言（Language）：切換後重新啟動編輯器生效"/><Button x:Name="DiscordBtn" Content="💬 DC" Padding="8,1" Margin="0,0,8,0" FontSize="12" Background="#5865F2" Foreground="White" ToolTip="開啟作者的 Discord（使用流程與問題回報）：https://discord.gg/3U9CawX2P" VerticalAlignment="Center"/><Image x:Name="AuthorMark" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" SnapsToDevicePixels="True"/><TextBlock Text=" · v0.9.2" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel><TextBlock Text="C# 平滑捲動測試版" Foreground="#B5BCE6" FontSize="11" HorizontalAlignment="Right" Margin="0,4,0,0"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0"><Button x:Name="SongInfoBtn" Content="🎼 歌曲資訊" ToolTip="標題、預覽圖、預覽音樂與 set.def 難度登記（存檔時一起寫入）"/><Button x:Name="ImportXmlBtn" Content="🥁 匯入 XML" Background="#2F6B52" ToolTip="匯入 XML 鼓譜（MusicXML：.musicxml／.xml／.mxl，例如 Moises、MuseScore、Guitar Pro 匯出的 Drums）：依拍子位置放進譜面，可用 Ctrl+Z 復原" Padding="10,7"/><Button x:Name="AnchorBtn" Content="📍 錨點" Background="#8A5A12" ToolTip="手動錨點的詳細內容與套用前後對照（在譜面上按 G 放錨點）" Padding="10,7"/><Button x:Name="TrimBtn" Content="✂ 音檔剪裁" ToolTip="剪裁現有 BGM、一般音樂，或無鼓聲 BGM：裁頭尾、淡入淡出、刪除或重複段落、音量曲線（都是另存新檔）"/><Button x:Name="BpmDiagBtn" Content="🎯 BPM 診斷" Background="#6B4A9E" ToolTip="分析音檔與譜面 BPM 是否對得上（只產生報告，不修改譜面）" Padding="14,4" Foreground="White"/><Button x:Name="DtxmPlayBtn" Content="🎮 用 DTXMania 播放" Background="#2F5E8C" Foreground="White" Padding="12,4" ToolTip="用 DTXMania 的遊戲畫面播放目前的譜面（含還沒存檔的修改），從目前小節開始；音量和畫面用遊戲自己的設定。右鍵：停止，或重新選擇 dtxmania.exe。"/><Button x:Name="SoundFxBtn" Content="🎚 音效調整" Background="#6A3F8C" Foreground="White" Padding="12,4" ToolTip="調整音效的音量、音高、音色、殘響，另存成新音效"/></StackPanel></StackPanel>
+    </WrapPanel>
+    <StackPanel x:Name="HeaderRight" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right"><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><ComboBox x:Name="LangCombo" Width="92" Margin="0,0,8,0" FontSize="12" VerticalAlignment="Center" ToolTip="介面語言（Language）：切換後重新啟動編輯器生效"/><Button x:Name="DiscordBtn" Content="💬 DC" Padding="8,1" Margin="0,0,8,0" FontSize="12" Background="#5865F2" Foreground="White" ToolTip="開啟作者的 Discord（使用流程與問題回報）：https://discord.gg/3U9CawX2P" VerticalAlignment="Center"/><Image x:Name="AuthorMark" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" SnapsToDevicePixels="True"/><TextBlock Text=" · v0.9.5" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel><TextBlock Text="C# 平滑捲動測試版" Foreground="#B5BCE6" FontSize="11" HorizontalAlignment="Right" Margin="0,4,0,0"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0"><Button x:Name="SongInfoBtn" Content="🎼 歌曲資訊" ToolTip="標題、預覽圖、預覽音樂與 set.def 難度登記（存檔時一起寫入）"/><Button x:Name="ImportXmlBtn" Content="🥁 匯入／匯出 XML" Background="#2F6B52" ToolTip="匯入或匯出 XML 鼓譜（MusicXML）。匯入：放進譜面，可用 Ctrl+Z 復原；匯出：另存成新的 .musicxml，不會改動譜面" Padding="10,7"/><Button x:Name="AnchorBtn" Content="📍 錨點" Background="#8A5A12" ToolTip="手動錨點的詳細內容與套用前後對照（在譜面上按 G 放錨點）" Padding="10,7"/><Button x:Name="TrimBtn" Content="✂ 音檔剪裁" ToolTip="剪裁現有 BGM、一般音樂，或無鼓聲 BGM：裁頭尾、淡入淡出、刪除或重複段落、音量曲線（都是另存新檔）"/><Button x:Name="BpmDiagBtn" Content="🎯 BPM 診斷" Background="#6B4A9E" ToolTip="分析音檔與譜面 BPM 是否對得上（只產生報告，不修改譜面）" Padding="14,4" Foreground="White"/><Button x:Name="DtxmPlayBtn" Content="🎮 用 DTXMania 播放" Background="#2F5E8C" Foreground="White" Padding="12,4" ToolTip="用 DTXMania 的遊戲畫面播放目前的譜面（含還沒存檔的修改），從目前小節開始；音量和畫面用遊戲自己的設定。右鍵或 ▾：選擇預覽程式（4.19／NX）或停止。"/><Button x:Name="DtxmPickBtn" Content="▾" Background="#2F5E8C" Foreground="White" Padding="5,4" Margin="-4,0,0,0" ToolTip="選擇預覽用的程式（DTXMania 4.19／DTXMania NX），或新增、更換程式"/><Button x:Name="SoundFxBtn" Content="🎚 音效調整" Background="#6A3F8C" Foreground="White" Padding="12,4" ToolTip="調整音效的音量、音高、音色、殘響，另存成新音效"/></StackPanel></StackPanel>
    </Grid>
   </Border>
   <Border Grid.Row="1" Background="#151A31" BorderBrush="#38466B" BorderThickness="0,0,0,1">
-   <DockPanel Margin="11,7">
-    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+   <Grid x:Name="ToolbarGrid" Margin="11,7" VerticalAlignment="Center"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel x:Name="ToolbarLeft" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
      <Button x:Name="PrevBtn" Content="◀ 上一小節"/><Button x:Name="NextBtn" Content="下一小節 ▶"/><Button x:Name="UndoBtn" Content="↶ 復原 Ctrl+Z" ToolTip="最多復原 5 步：Note 與 WAV 引用一同還原"/>
      <Border Background="#394362" Width="1" Margin="8,8"/>
      <TextBlock Text="滑鼠" Foreground="#BDD4EF" VerticalAlignment="Center" Margin="6,0,5,0"/>
@@ -5529,8 +6405,8 @@ function Set-Note([int]$bar,[string]$channel,[int]$pos,[bool]$remove) {
      <TextBlock Text="縮放" Foreground="#BDD4EF" VerticalAlignment="Center" Margin="13,0,5,0"/>
      <ComboBox x:Name="ZoomCombo" Width="62" Height="32" SelectedIndex="0" Background="#27334F" Foreground="#111827" ToolTip="把每個小節（每一格）拉高，格線很細時比較好看、好點。只改顯示，不改譜面與播放速度。"><ComboBoxItem Content="1×"/><ComboBoxItem Content="2×"/><ComboBoxItem Content="4×"/><ComboBoxItem Content="6×"/><ComboBoxItem Content="8×"/></ComboBox>
     </StackPanel>
-    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right"><Button x:Name="PlayBtn" Content="▶ 播放" MinWidth="96" ToolTip="播放／暫停（F3）：從目前小節播放；播放中再按一次＝暫停並回到編輯，再按會從停下的位置接續"/><Button x:Name="PlayFromStartBtn" Content="⏮ 從頭播放"/><Button x:Name="LoopBtn" Content="🔁 循環播放" ToolTip="在指定小節範圍內反覆播放。起／迄留空＝從目前停下的位置往上 4 小節。可輸入小數，例如 12.5。再按一次結束循環。"/><TextBox x:Name="LoopFromBox" Width="44" Margin="4,0,0,0" VerticalAlignment="Center" Background="#16213A" Foreground="#EDF4FF" CaretBrush="#EDF4FF" ToolTip="循環起點（小節）"/><TextBlock Text="→" Foreground="#8BE8F5" VerticalAlignment="Center" Margin="3,0"/><TextBox x:Name="LoopToBox" Width="44" VerticalAlignment="Center" Background="#16213A" Foreground="#EDF4FF" CaretBrush="#EDF4FF" ToolTip="循環終點（小節）"/><CheckBox x:Name="MuteBgmBox" Content="BGM 靜音" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="9,0"/><CheckBox x:Name="MuteAccompBox" Content="伴奏靜音" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="0,0,9,0" ToolTip="試聽時不播放「伴奏」軌（Channel 66）的 Note；只影響編輯器播放，不改譜面與音檔"/><CheckBox x:Name="WaveBox" Content="〰 波形" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="0,0,9,0" ToolTip="在譜面右側顯示 BGM 的 BASS 重音（左欄，越長越亮＝越重）與速度曲線（右欄：紅色中線＝譜面 BPM，細線＝±2%，橘色＋?＝疑似變速，灰色＝節奏不明顯）。唯讀，不影響譜面"/></StackPanel>
-   </DockPanel>
+    <StackPanel x:Name="ToolbarRight" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"><Button x:Name="PlayBtn" Content="▶ 播放" MinWidth="96" ToolTip="播放／暫停（F3）：從目前小節播放；播放中再按一次＝暫停並回到編輯，再按會從停下的位置接續"/><Button x:Name="PlayFromStartBtn" Content="⏮ 從頭播放"/><Button x:Name="LoopBtn" Content="🔁 循環播放" ToolTip="在指定小節範圍內反覆播放。起／迄留空＝從目前停下的位置往上 4 小節。可輸入小數，例如 12.5。再按一次結束循環。"/><TextBox x:Name="LoopFromBox" Width="44" Margin="4,0,0,0" VerticalAlignment="Center" Background="#16213A" Foreground="#EDF4FF" CaretBrush="#EDF4FF" ToolTip="循環起點（小節）"/><TextBlock Text="→" Foreground="#8BE8F5" VerticalAlignment="Center" Margin="3,0"/><TextBox x:Name="LoopToBox" Width="44" VerticalAlignment="Center" Background="#16213A" Foreground="#EDF4FF" CaretBrush="#EDF4FF" ToolTip="循環終點（小節）"/><CheckBox x:Name="MuteBgmBox" Content="BGM 靜音" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="9,0"/><CheckBox x:Name="MuteAccompBox" Content="伴奏靜音" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="0,0,9,0" ToolTip="試聽時不播放「伴奏」軌（Channel 66）的 Note；只影響編輯器播放，不改譜面與音檔"/><CheckBox x:Name="RefMuteBox" Content="參考靜音" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="0,0,9,0" Visibility="Collapsed" ToolTip="試聽時不播放參考音軌（從〰 ▾ 選單選的音檔）；只影響編輯器播放，不改譜面。音量在「對齊與音量…」裡調整"/><CheckBox x:Name="WaveBox" Content="〰 波形" VerticalAlignment="Center" Foreground="#8BE8F5" Margin="0,0,2,0" ToolTip="在譜面右側顯示 BGM 的波形（左欄：預設是低音 30–200 Hz，可看出大鼓和貝斯；右鍵或 ▾ 可換成完整波形）與速度曲線（右欄：紅色中線＝譜面 BPM，細線＝±2%，橘色＋?＝疑似變速，灰色＝節奏不明顯）。唯讀，不影響譜面"/><Button x:Name="WaveViewBtn" Content="▾" VerticalAlignment="Center" Padding="4,0" Margin="0,0,9,0" Background="#1E2A48" Foreground="#8BE8F5" BorderBrush="#38466B" ToolTip="波形來源與顯示：BGM 或自選的檔案（音檔、MusicXML）、低音／完整、對齊與音量"/></StackPanel>
+   </Grid>
   </Border>
   <Grid Grid.Row="2" Margin="11,11,11,7"><Grid.ColumnDefinitions><ColumnDefinition Width="292"/><ColumnDefinition Width="9"/><ColumnDefinition Width="*"/><ColumnDefinition Width="9"/><ColumnDefinition Width="225"/></Grid.ColumnDefinitions>
    <Border Grid.Column="0" Background="#151D35" CornerRadius="9" BorderBrush="#344368" BorderThickness="1">
@@ -5548,8 +6424,8 @@ function Set-Note([int]$bar,[string]$channel,[int]$pos,[bool]$remove) {
      </StackPanel></ScrollViewer></Border>
     </Grid>
    </Border>
-   <Grid Grid.Column="2"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-   <Border x:Name="QuickPanel" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Top" MaxWidth="215" MinWidth="0" Margin="0,0,9,0" Background="#151D35" CornerRadius="8" BorderBrush="#344368" BorderThickness="1" Padding="8">
+   <Grid Grid.Column="2" x:Name="MidGrid" ClipToBounds="True">
+   <Border x:Name="QuickPanel" HorizontalAlignment="Left" VerticalAlignment="Top" MaxWidth="215" MinWidth="0" Margin="0" Background="#151D35" CornerRadius="8" BorderBrush="#344368" BorderThickness="1" Padding="8">
     <StackPanel>
      <TextBlock Text="放置快捷" FontWeight="SemiBold" Foreground="#D5E1FF" FontSize="13"/>
      <TextBlock Text="放置模式按鍵＝切換左鍵音效" Foreground="#8A9BC2" FontSize="10" Margin="0,2,0,6" TextWrapping="Wrap"/>
@@ -5557,21 +6433,24 @@ function Set-Note([int]$bar,[string]$channel,[int]$pos,[bool]$remove) {
      <TextBlock Text="設定：音效管理右鍵「導入到放置快捷」；清除：在這裡右鍵" Foreground="#6E7A99" FontSize="10" Margin="0,6,0,0" TextWrapping="Wrap"/>
     </StackPanel>
    </Border>
-   <Border x:Name="ChartPanel" Grid.Column="1" HorizontalAlignment="Center" Width="494" Background="#10182B" CornerRadius="8" BorderBrush="#344368" BorderThickness="1">
+   <Border x:Name="ChartPanel" HorizontalAlignment="Left" Width="760" Background="#10182B" CornerRadius="8" BorderBrush="#344368" BorderThickness="1">
     <Grid><Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="54"/></Grid.RowDefinitions>
-     <Border Grid.Row="0" Background="#1C2946" CornerRadius="8,8,0,0"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="16,0,0,0"><TextBlock Text="鼓譜編輯區  ·  9 DRUM + BGM + 伴奏" FontWeight="SemiBold" Foreground="#CFDAF9"/><TextBlock x:Name="ChartInfoLabel" Text="♩ -- BPM   ⏱ 00:00.00" Foreground="#FFD27A" FontFamily="Consolas" FontSize="12" Margin="0,2,0,0" ToolTip="目前小節的 BPM 與時間（播放時顯示播放時間／結束時間）"/></StackPanel><TextBlock x:Name="BarLabel" Grid.Column="1" Text="小節 000" VerticalAlignment="Center" Margin="8,0,15,0" Foreground="#52DFEA"/></Grid></Border>
+     <Border Grid.Row="0" Background="#1C2946" CornerRadius="8,8,0,0"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="16,0,0,0"><TextBlock x:Name="ChartTitleText" Text="鼓譜編輯區  ·  10 DRUM + BGM + 伴奏" FontWeight="SemiBold" Foreground="#CFDAF9"/><TextBlock x:Name="ChartInfoLabel" Text="♩ -- BPM   ⏱ 00:00.00" Foreground="#FFD27A" FontFamily="Consolas" FontSize="12" Margin="0,2,0,0" ToolTip="目前小節的 BPM 與時間（播放時顯示播放時間／結束時間）"/></StackPanel><TextBlock x:Name="BarLabel" Grid.Column="1" Text="小節 000" VerticalAlignment="Center" Margin="8,0,15,0" Foreground="#52DFEA"/></Grid></Border>
      <Grid Grid.Row="1">
-      <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition Height="*"/></Grid.RowDefinitions>
       <Grid Grid.Row="0" x:Name="LaneButtonStrip" Margin="54,0,20,0" Background="#1C2946"/>
       <Grid Grid.Row="1">
        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="WaveCol" Width="0"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
        <Canvas Grid.Column="0" x:Name="Chart" Background="#10182B" ClipToBounds="True"/>
-       <Border Grid.Column="1" x:Name="WaveHost" ClipToBounds="True"/>
+       <Border Grid.Column="1" x:Name="WaveHost" ClipToBounds="True" Background="Transparent"/>
        <ScrollBar Grid.Column="2" x:Name="ChartScroll" Orientation="Vertical" Minimum="0" Maximum="16" Value="0" SmallChange="1" LargeChange="4" ViewportSize="4" Background="#202846" Foreground="#8C78F5" ToolTip="拖曳快速捲動譜面小節"/>
       </Grid>
      </Grid>
      <Grid Grid.Row="2" x:Name="LaneStrip" Background="#1A2540" Margin="54,0,20,0"/>
     </Grid>
+   </Border>
+   <Border x:Name="FxDock" HorizontalAlignment="Left" Visibility="Collapsed" Width="330" Margin="0" Background="#161C33" CornerRadius="8" BorderBrush="#344368" BorderThickness="1">
+    <Grid><Border x:Name="FxDockHost" Margin="0,0,4,0"/><Thumb x:Name="FxResizeThumb" HorizontalAlignment="Right" Width="6" Cursor="SizeWE" Opacity="0" ToolTip="拖曳調整面板寬度"/></Grid>
    </Border>
    </Grid>
    <ScrollViewer Grid.Column="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True"><Border Background="#171E35" CornerRadius="9" BorderBrush="#344368" BorderThickness="1">
@@ -5597,7 +6476,7 @@ function Set-Note([int]$bar,[string]$channel,[int]$pos,[bool]$remove) {
 '@)
 $reader=New-Object System.Xml.XmlNodeReader $xaml
 $window=[Windows.Markup.XamlReader]::Load($reader)
-foreach($id in @('SongInfoBtn','Logo','NewBtn','OpenBtn','SaveBtn','SaveCurrentBtn','ProjectBtn','PrevBtn','NextBtn','UndoBtn','HistoryRedoBtn','HistoryList','ReplaceBtn','AddBgmBtn','CleanBgmBtn','RefAutoBtn','GridCombo','BeatGridBox','ZoomCombo','ToolCombo','ImportBtn','FolderBtn','ReturnSoundBtn','fileLabel','soundList','SelectedSound','LoopBtn','LoopFromBox','LoopToBox','ChartPanel','WaveCol','WaveHost','WaveBox','TrimBtn','Chart','ChartScroll','LaneStrip','LaneButtonStrip','BarLabel','ChartInfoLabel','InfoName','InfoCount','InfoGrid','RefList','RefIdBox','RefPathBox','RefHint','RefNewBtn','RefApplyBtn','RefRemoveBtn','RefMatchBtn','BgmLockBtn','status','PlayBtn','PlayFromStartBtn','StopBtn','MuteBgmBox','MuteAccompBox','BpmDiagBtn','ImportXmlBtn','AnchorBtn','QuickPanel','QuickList','DiscordBtn','VolumeBtn','DtxmPlayBtn','SoundFxBtn')){Set-Variable -Scope Script -Name $id -Value $window.FindName($id)}
+foreach($id in @('SongInfoBtn','Logo','NewBtn','OpenBtn','SaveBtn','SaveCurrentBtn','ProjectBtn','PrevBtn','NextBtn','UndoBtn','HistoryRedoBtn','HistoryList','ReplaceBtn','AddBgmBtn','CleanBgmBtn','RefAutoBtn','GridCombo','BeatGridBox','ZoomCombo','ToolCombo','ImportBtn','FolderBtn','ReturnSoundBtn','fileLabel','soundList','SelectedSound','LoopBtn','LoopFromBox','LoopToBox','ChartPanel','WaveCol','WaveHost','WaveBox','WaveViewBtn','TrimBtn','Chart','ChartScroll','LaneStrip','LaneButtonStrip','BarLabel','ChartInfoLabel','InfoName','InfoCount','InfoGrid','RefList','RefIdBox','RefPathBox','RefHint','RefNewBtn','RefApplyBtn','RefRemoveBtn','RefMatchBtn','BgmLockBtn','status','PlayBtn','PlayFromStartBtn','StopBtn','MuteBgmBox','MuteAccompBox','RefMuteBox','ToolbarGrid','ToolbarLeft','ToolbarRight','ChartTitleText','HeaderGrid','TitleStack','FileBtnPanel','HeaderRight','BpmDiagBtn','ImportXmlBtn','AnchorBtn','QuickPanel','QuickList','DiscordBtn','VolumeBtn','DtxmPlayBtn','DtxmPickBtn','SoundFxBtn','MidGrid','FxDock','FxDockHost','FxResizeThumb')){Set-Variable -Scope Script -Name $id -Value $window.FindName($id)}
 try {$img=Join-Path $script:appDir 'Assets\SeaCucumber_Logo.png';if(Test-Path $img){$bi=New-Object System.Windows.Media.Imaging.BitmapImage;$bi.BeginInit();$bi.UriSource=[Uri]([IO.Path]::GetFullPath($img));$bi.CacheOption=[System.Windows.Media.Imaging.BitmapCacheOption]::OnLoad;$bi.EndInit();$Logo.Source=$bi}}catch{Log ('LOGO '+$_.Exception.Message)}
 # ---- Author attribution (MIT + attribution, see LICENSE). DO NOT REMOVE OR MODIFY. 作者署名：不可移除或修改 ----
 $script:authorMarkPng='iVBORw0KGgoAAAANSUhEUgAAAKYAAAAuCAYAAACia2LCAAAOsklEQVR42u2ce7xWRbnHvwNsQLYKjdmAIF6yY5qliUapR+2AlzLNW/ihzFITOxmZSnnBS3bsnNJSNDOtBC056tHjXVSKwAzpgKigZBpyEAgc0FHkjrDn/DHPe1zMnnXZF9i4934+n/ez9ztr1ryzZn7zXH7zzIJO6ZRO6ZRO6ZQ2F+t8H+v8jk285yjr/MFb4bPUW+d/a53/fkGdrtb5fTtnvvHAnGWd/4l1/mTr/H7W+Q9UuOdE67yzzo+1zu/Zin3Z2zq/zDq/wjo/uOI9h1nnvXxmW+fPtM6rrWRsb8j07TbrfM9EnTvl+mPW+X4t+T3VjkC5E7Aoeqb1wNFGq8k593QBXgb2yBTfZ7Q6qYV92R14CthJit4CDjVavVhy30PAsVHxmUarsW08tucCY6LiWcBBRqvVUueLwAOZ628Aw/LGvky6tCOFeUBioXUHirTmyREoAYa2Ql9uyYAS6cNEAWze5O8BHJO49Gobg/LKBCgB9gUGSp064Kbo+gflmc/u6MDcP1G2BngiZ8AVcFni0rhW6MvTibJ+wKPW+e1z7jk3MR8vGK2ebAaYlHW+WwsBWWedHwdcnrjcAHzHaPU3+d4LqE/U6wbcbJ0f1ZFN+QTgc1Hx/UarE3PqDwf+MyreCOxptHq1hX1RwFjg64nLjwLHGa0askESsBDYNlF/VRMVTZ0AAuAWo9U3m9H/fsB/AYckLntZRE+LVtxBPkOALxY0e57RakyHAqZ1vgfgZOVm5VSj1fic+i8Bu7XgZ98GTjFaTcyLUIF7gBMSl39stLo4U/dy4MrNMDTzjVa7NWEcBwBnASNLXKDmSIP4nP/dkUz5YQlQrgceyan/vRaCEqAPkEsFGa02AsOB/0n9vnV+GwHDdqKBtgZ5SEz3BzZD212AG6pW7tZOgJkKGroDP7TOrxbQPma0etw6/3Hg0lb4zakJVyAG5zrr/InAM+Jj1uRao9Ua+X8koFtowmtSJ89dk8r+qXX+MuCTm3meftlhTLnwaf/ImdysvAbsKSDZp6BeFhD1OXXWA/sZrV7K6VO90WpV5vtgYIqYsxE198I6ryXq7hM18W2j1S9a4N/2BLobrZZXvGcfYHYJHlYBr+d8lmT+vw74UuL+UUBfAh03rSMA8zTg9qj4ucTqXwI8DIwoaO4lYLDRaoV1vrtE9Icn6o00Wt2Y05+LgKuAnxutzsuU7wqsN1otzpRdIxOWlcXAh41Wa7fQ+Cngj4nnXCvjejbwLPBpo9W7cs+OwBcEZMszbR0r7kBK3pQgyQEfz45DuwOm8GdzgI9El4YD45vpQ/8JOBH4XSLKB7jHaDUspz+jgGsyRecbra7LqbuH9L37ZhiasUarMyuO4XdFy5XJvxutRsumxDTgU4AFvme0+p1E8rOK/O6M/B44ymjl2yswzwd+FhW/DuwMrAR6VPAT/6niYCJuwGeNVisTfRkqAx5HoicZrR5I1H8kxzduDVlotBpYYfz2F5BVWRwNEmTuD1wfXXtcqK4UvfQ8sF+i/LtGq+vbHTCF2ngh4Z9NNVodYp1fQZoXzILsMFn5T1SYnLmELbhlOf05UCa5a3RpNXC40WpGpu4JwH2bcXieNVoNKhk/DcwAUrtR02VcNqesBQ4wWs1pN3SRmJPxCVDGAUos6+TvPOAYo9Vqo9UU4NSSn1wMDMkDpUTgMyTCjqUX8JB1fhfpex+gSmDzVk75ajGh2U8sy0rG73jCXn7eFumntsA09gTGiy9fDkzrfDfrfG/rfE8BQJv5j9b5ba3zKa03Gji0pInYf5kFHAH8VvybpZmg5Oslbe0EnGad71tCD/0SuDpxqS9hO3I48B8RdVREgT2WMtNAf6NVX6NVX+CjiTpLS9r+EbD3VqBj9gUuSV3olqBe/g4MyJS9K9pnXWKyW1u6iV/YI+NmNFjnRxitbs2s9h80p3Gj1VOiKbDO9wcuJux0VPGx/g243Dr/BzH9vwdeMVptiOpdJD7u8Kj8Y2zKezZkFEONa83KfAFQHIDtCZwB/Fq+f7CpGlOAWwWYViizbZs41BuEnpsreJorn+8nFMqupcCUlT0gKquTT30braouNepH/LjmRtuI9h0KnC4aqWsTm6gToNTAssE6v0Ci63OMVguNVt46fzrQv0CrezGXPyak3X2UsNecdTleN1otsc4/TONUuCus83cISb9DM4A5ReghLzTa3NRHaLOrxEJVlSlikdYnxv8FsVw1F+xWcna9YmCu3ErdylWS9PtwQrM0xWw4AVdravjd5TNOzGxtx+d4ifr3IiR0/EtGO8wyWs0U1wLr/N+jdhdkqJRLZBFlF2N/8WevztGYZab8h8BtwNLMDlRqIR+c4zevk74PBO6Irh0O3GCd/1Y2UUXGZYF1/stiqa4zWt1fpI2ysu1WCsx6Me8tdSWKQJm3KB8A3i1pdzLwYDQJbwGfEU34s8hkTc5MvkpYqdcy7bxI4FRj+Wf5m9KY71jnt7POa+v8hyTgyvbNG61eKwHlGQTiffuEmR4mbtGcnNvPBu5NxQdGq8eMVocWgbIRXWSd7yWDklqF74pftDmlLsdMn2O0ukl2HE4nJBrUy8B8WCK8mC56I2fSUrTFONEic2i8tbmN8JznACfROLEYifAnFEzyBcBP23BhbwROTvGpib7uCPwcOCWnna8C9wNXEHativItXiZk4E9taodVomM9BZjrMp/1RSx9K0fj2QCoB7CxFkFn6uwFfI2QFDAzAmAeMFcKgLtlKKCxhK3DWoT+DzbNPAfokn122VceSsiYHyRBynG17bqcZ3qyAouwueVHRqtLi1gQwnbtD3IU01rgy0Jj/YrGu21F7Mg44Eqj1YJmA/N9yGm+URGYqdW/NuEyNPJvo+9dI9ZgqtHqkIL+afH5urbxUF1ltLosRxF9RXzZPF7zbQHtUcII5OHmFcJOWl6kfpcok2lliq69pL01R7pWZBrK6hxsne8q+Zd5fGQWlDPFNajPtN8zAYQ+Oe7UO1FZ72gefSbIq31WS7ScBeSuQpWNyNGQNXkT+INYl6IY5I+EM1RjgNNysHaqfBZZ5+8j5CU8bbRa0gnMLS/xcYPRRqsnMgC5QzRWVvaRaPjCqHwNsHfWtbHOPy+MQ00W5e2TS6LF1wRAgyr2v0+Ov5m1KBeKNrwZGFahzQHAd+SDdX6K0eqzRVF5e5eaWW7gve3J7DVfwZSvEbNUk0l52lLM5NGRxvtzVG33hC+3mJDtHf/29gTSPSs7NoEqmkrYeRrUhDErckGmAJ8QP3t2BMrV4ltWoSAHxOfnOxIwZ9XMntGqq/w/T64tIRy3mJ8A5QWZ78uAQUarOqOVIiTjFh33PSpyBaZnE4hF4iMe84TOWUx6e/MM6/x+me+xGbYF/Xm+lcbyReA48TevJRxhiYPGXoTdpT0IuQF51NQ64ITY52zPwIwddGW02pjRbhdntFU/wrno3RL+5U2RdpokuZQUReIi8YsTJkcadRvCbltWsic0r0FI+2jOrpf7e9N4O7VIY34j4aM2RRYIGIcQdq7+SvHJyHVGK2u0+jawC2G7dnZUZ0LqRRDtGZh1ef60df6T5CQPJCQeo34CzoElbEGPxKRNLjHjmwBTCPCLE3UOldfZpPJIczWm0cqx6QG9uRXHYBph7/8YYLBYlksTQVvW0owGjrTOD7HOzxAQP2C02leoprNE217Y0aLy7qnvsgtydwK4y4RCijXYvASABgKPW+c/U3Cu5lg23TVZR+MXIaROao6wzn+1AqX3l5zykdb5b0Rmd2gm2eRC0VpPGq3+Yp0/E/hNop3VBCJ9urgL5wEHUkwxNhASVS4SDTmBsBVbkzHA54xWc8sWRUfSmHXyFowHSZPDo4HliZU/hPBOpFj2Au4peONFTJlMS5zjSWnMXrz3EoEdyD9k1yeHUorvP4ywO1bTmouMVj8xWtWAfTewImpjMSEJ+wviNlwmprsIlA8TMtVvEWppagRKgKOt859vjplqFyJ5pPGz7SK8WWoH5k6j1a9zzN98AWfKRB5B2L5L0TKfLzHjkJPytQX87dprZK4mZLFvF13eSUx275J2PSGX4NPii99ISCs8suCef+2wwJTnSgUmqXc3PgMUHtwyWr0iIEwFDt+0zn8rKjs9QbOkznhPp/HuU2vLX4H/zdGs55JONC6TlYRtyYMJ531+Q0hqLtt2tbyXR1oo3doJCOPoe4N1/izgIIqP6z5LSMBYU/YjRqsXrPPDJHiIx+34WvQufNwZ0fX1AsK4zbsIxHRzLcMvgHhRDDRaLazwPKus8+NlEVWV6WL63xEfegrVkqznE5JYbq16LLk9ADOODHvIwN8O3G6d/5tEf7FMJOzbHmidX0ggzXcomcwnrPMj2fSNEq+yabLr0VmfTmRmFfAXRPcHCLhXCB/YW/p6UOKWZU1ofmIJMDcQztovI3C9OxMI/p4V258pAc9diUz/dg/MHiVAHUPIi6y9HWIjgbi+jZCWVSRvJMB5s/CYFxD2kE8RGub/o+JEO0+14PmuyKGMUrKgiS9KeKbk+jICSd6UBJT1wL3AjVXeuNEufUyJiLsUAVV2FEbJIM8hvFHiEqErniv5iRk5mnOUaMUjs6C0zn+ETbcga/LnFjzmJFlMVWRChTHrb52/2zr/XE5AlpV+TQDlbFmsOxutvtISULYHjdmzSpmk9PfP7tQYrRqs87cQEg/yzNi1BWZ9XqI49VZjL9RJs8RoNck6fyflR4zfIuyDl8kQqiVaVJH5hPPxdxitnmvNiX2/A1PJxKsKE5yK0lfnVH+TkDXf1FV/L4FUHyyasx/h5QOuhc+5qMyEE447VEnEfVCi6uYco/GiGR8hvLfo2S3Gb70Pzfn5AoQ1QoHcJ9FulXs/JoPcO2PqJxJ4zeUt7FcPAeeLrfCG4iMIJwp7ZebtbQIJ/qj0d2UT2nta/O4qQHxZNP4kQibV0i2lcTqlg4l1/tYEpbWUkIH+ikTiM4VNeKct+tgJzI4JzHqhmpYLIG1z6axO6ZRO6ZROaWv5P3nyb6EY0yQjAAAAAElFTkSuQmCC'
@@ -5654,7 +6533,7 @@ try{
  }
 }catch{Log ('LANG_COMBO '+$_.Exception.Message)}
 # Manual previews now use bounded SoundPlayer/FFmpeg; MediaPlayer is not used.
-$script:laneHighlights=New-Object 'bool[]' 11
+$script:laneHighlights=New-Object 'bool[]' $script:laneCount
 $script:brushCache=@{}
 function Brush([string]$hex){
  $found=$script:brushCache[$hex]
@@ -5695,8 +6574,10 @@ function Txt([string]$text,[double]$x,[double]$y,[string]$color,[double]$size=11
  [System.Windows.Controls.Canvas]::SetLeft($tb,[math]::Round($x));[System.Windows.Controls.Canvas]::SetTop($tb,[math]::Round(($y+$script:drawYOffset)));[void]$script:drawTarget.Children.Add($tb)
 }
 function Initialize-LaneHighlightButtons {
- $LaneButtonStrip.Children.Clear();$LaneButtonStrip.ColumnDefinitions.Clear()
- for($i=0;$i -lt 11;$i++){
+ $LaneButtonStrip.Children.Clear();$LaneButtonStrip.ColumnDefinitions.Clear();$LaneButtonStrip.RowDefinitions.Clear()
+ $r0=New-Object System.Windows.Controls.RowDefinition;$r0.Height=New-Object System.Windows.GridLength(22);[void]$LaneButtonStrip.RowDefinitions.Add($r0)
+ [void]$LaneButtonStrip.RowDefinitions.Add((New-Object System.Windows.Controls.RowDefinition))
+ for($i=0;$i -lt $script:laneCount;$i++){
   [void]$LaneButtonStrip.ColumnDefinitions.Add((New-Object System.Windows.Controls.ColumnDefinition))
   $toggle=New-Object System.Windows.Controls.Primitives.ToggleButton
   $toggle.Content=(T '高亮');$toggle.Tag=[int]$i;$toggle.IsChecked=[bool]$script:laneHighlights[$i]
@@ -5720,17 +6601,51 @@ function Initialize-LaneHighlightButtons {
     if($script:smoothRenderer){$script:smoothRenderer.SetLaneHighlight($index,$false)}else{Draw-Chart}
     Log ('LANE_HIGHLIGHT_OFF lane='+$script:lanes[$index])
   })
-  [System.Windows.Controls.Grid]::SetColumn($toggle,$i)
+  [System.Windows.Controls.Grid]::SetColumn($toggle,$i);[System.Windows.Controls.Grid]::SetRow($toggle,1)
   [void]$LaneButtonStrip.Children.Add($toggle)
  }
+ $ci=[array]::IndexOf([object[]]$script:channels,'16')
+ if($ci -ge 0){
+  $mb=New-Object System.Windows.Controls.Button
+  $mb.Content=$(if($script:cyRdMerged){(T '分離')}else{(T '合併 CY＋RD')})
+  $mb.Margin='3,3,3,0';$mb.Padding='1,0';$mb.FontSize=11;$mb.FontWeight=[System.Windows.FontWeights]::SemiBold
+  $mb.Cursor=[System.Windows.Input.Cursors]::Hand;$mb.Foreground=(Brush '#E6F5C8')
+  $mb.Background=(Brush $(if($script:cyRdMerged){'#3E5426'}else{'#293752'}));$mb.BorderBrush=(Brush '#B7D65A')
+  $mb.ToolTip=(T 'CY 和 RD 合併成一軌（9 軌 DTXMania 的排法），或分開成兩軌（10 軌 DTXMania NX 的排法）。只改顯示：譜面、Note 的 Channel 和存檔都不會變。合併時 RD（Channel 19）的 Note 用綠色畫在 CY 軌；在這一軌新放的 Note 是 CY（16）。')
+  $mb.Add_Click({UiSafe {Set-CyRdMerged (-not $script:cyRdMerged)}})
+  [System.Windows.Controls.Grid]::SetRow($mb,0);[System.Windows.Controls.Grid]::SetColumn($mb,$ci)
+  [System.Windows.Controls.Grid]::SetColumnSpan($mb,$(if($script:cyRdMerged){1}else{2}))
+  $script:cyRdBtn=$mb
+  [void]$LaneButtonStrip.Children.Add($mb)
+ }
+ if($ChartTitleText){$ChartTitleText.Text=$(if($script:cyRdMerged){(T '鼓譜編輯區  ·  9 DRUM + BGM + 伴奏')}else{(T '鼓譜編輯區  ·  10 DRUM + BGM + 伴奏')})}
+}
+# 合併 / 分離 of CY and RD. View only: the notes, their channels, the selection, the undo history, the dirty flag and the
+# saved file stay exactly as they are. Not while playing (the playback picture is built for one lane layout).
+function Set-CyRdMerged([bool]$merged) {
+ if($merged -eq [bool]$script:cyRdMerged){return}
+ if((Test-PlaybackEditLocked) -or $script:smoothRenderer -or $script:dragActive){$status.Text=(T '播放中不能切換 CY／RD 合併，請先暫停（F3）。');return}
+ $hl=@{};for($i=0;$i -lt $script:laneCount;$i++){$hl[[string]$script:channels[$i]]=[bool]$script:laneHighlights[$i]}
+ $cyOn=[bool]($hl['16'] -or $hl['19'])   # merged: one highlight for both; split again: both keep it
+ Set-LaneModel $merged
+ $script:laneHighlights=New-Object 'bool[]' $script:laneCount
+ for($i=0;$i -lt $script:laneCount;$i++){$c=[string]$script:channels[$i];$script:laneHighlights[$i]=$(if($c -eq '16' -or $c -eq '19'){$cyOn}else{[bool]$hl[$c]})}
+ $script:laneReplace=$null;$script:pasteCursor=$null;$script:gridCache=$null;$script:gridCacheKey=$null
+ if($script:lastTarget){$script:lastTarget=@{Bar=$script:lastTarget.Bar;Lane=[math]::Min([int]$script:lastTarget.Lane,$script:laneCount-1);Slot=$script:lastTarget.Slot}}
+ Save-LaneLayoutSetting
+ Initialize-LaneHighlightButtons;Draw-Lanes
+ try{Update-ChartLayout}catch{Log ('CHART_LAYOUT_FAILED '+$_.Exception.Message)}
+ Draw-Chart
+ $status.Text=$(if($merged){(T '已合併 CY 和 RD：RD（Channel 19）的 Note 用綠色畫在 CY 軌，在這一軌新放的是 CY（16）。只改顯示，譜面不變。')}else{(T '已分開 CY 和 RD：RD 有自己的一軌。只改顯示，譜面不變。')})
+ Log ('LANE_LAYOUT '+$(if($merged){'merged'}else{'split'})+' lanes='+$script:laneCount+' selection='+$script:selection.Count)
 }
 function Draw-Lanes {
  $LaneStrip.Children.Clear();$LaneStrip.ColumnDefinitions.Clear()
- for($i=0;$i -lt 11;$i++){
+ for($i=0;$i -lt $script:laneCount;$i++){
   $def=New-Object System.Windows.Controls.ColumnDefinition;[void]$LaneStrip.ColumnDefinitions.Add($def)
   $cell=New-Object System.Windows.Controls.StackPanel;$cell.HorizontalAlignment='Stretch';$cell.VerticalAlignment='Center';$cell.Margin='2'
-  $tag=New-Object System.Windows.Controls.TextBlock;$tag.Text=if($i -eq 9 -and $script:bgmRefLocked){'🔒 BGM'}elseif($i -eq 6){'MT'}else{(T ([string]$script:lanes[$i]))};$tag.FontWeight='Bold';if($i -eq 9){$tag.ToolTip=if($script:bgmRefLocked){(T 'BGM (Channel 01) 已鎖：Note 唯讀')}else{'BGM (Channel 01)'}};$tag.Foreground=(Brush $script:laneHex[$i]);$tag.TextAlignment='Center';$tag.FontSize=13
-  $name=New-Object System.Windows.Controls.TextBlock;$name.Text=if($i -eq 9){(T '音樂')}elseif($i -eq 10){'AUTO'}else{'DRUM'};$name.FontSize=9;$name.TextAlignment='Center';$name.Foreground=(Brush '#99ABC9')
+  $tag=New-Object System.Windows.Controls.TextBlock;$tag.Text=if($i -eq $script:bgmLane -and $script:bgmRefLocked){'🔒 BGM'}elseif($i -eq 6){'MT'}elseif($script:cyRdMerged -and [string]$script:channels[$i] -eq '16'){'CY/RD'}else{(T ([string]$script:lanes[$i]))};$tag.FontWeight='Bold';if($i -eq $script:bgmLane){$tag.ToolTip=if($script:bgmRefLocked){(T 'BGM (Channel 01) 已鎖：Note 唯讀')}else{'BGM (Channel 01)'}};$tag.Foreground=(Brush $script:laneHex[$i]);$tag.TextAlignment='Center';$tag.FontSize=13
+  $name=New-Object System.Windows.Controls.TextBlock;$name.Text=if($i -eq $script:bgmLane){(T '音樂')}elseif($i -eq $script:accompLane){'AUTO'}else{'DRUM'};$name.FontSize=9;$name.TextAlignment='Center';$name.Foreground=(Brush '#99ABC9')
   [void]$cell.Children.Add($tag);[void]$cell.Children.Add($name)
   [System.Windows.Controls.Grid]::SetColumn($cell,$i);[void]$LaneStrip.Children.Add($cell)
  }
@@ -5785,7 +6700,7 @@ function Note-Key($n){return ('{0:D3}|{1}|{2}/{3}|{4}' -f [int]$n.Bar,[string]$n
 function Contains-Selected($note){return ($script:selection -contains $note)}
 function Clear-Selection { $script:selection.Clear();$script:dragSelectionOriginal=@();$script:laneReplace=$null }
 function Get-CellFromPoint($pt) {
- $cw=([double]$Chart.ActualWidth-54.0)/11.0
+ $cw=([double]$Chart.ActualWidth-54.0)/[double]$script:laneCount
  if($cw -le 0){return $null}
  $lane=[int][math]::Floor(([double]$pt.X-54.0)/$cw)
  if($script:activeTimeline -and $script:playbackMarkerSec -ge 0){
@@ -5800,7 +6715,7 @@ function Get-CellFromPoint($pt) {
  $slot=[int][math]::Round($rel*16,[MidpointRounding]::AwayFromZero)
  if($slot -ge 16){$bar++;$slot=0}
  $slot=[int][math]::Min(15,[math]::Max(0,$slot))
- $lane=[math]::Min(10,[math]::Max(0,$lane))
+ $lane=[math]::Min($script:laneCount-1,[math]::Max(0,$lane))
  return @{Bar=$bar;Lane=$lane;Slot=$slot}
 }
 # ---- v0.9.2: editor-only side files (.marks/.anchors/.bgmcut/.quickslots) live in <song folder>\_editor.
@@ -6078,10 +6993,28 @@ function Update-WaveformData {
  try{
   $map=Get-DtxTempoMap
   Set-WaveTempo $map
+  Sync-WaveRefChart
+  $rr=$script:waveRef
+  if($rr -and $rr.Kind -eq 'xml'){
+   try{Show-WaveRefXml $map;$script:waveStrip.SetOrigin((Get-ViewOriginBar),$false,[double]$script:barHeight);return}
+   catch{Log ('WAVEREF_XML_FAILED '+$_.Exception.Message);$status.Text=((T '參考的 MusicXML 讀取失敗：')+$_.Exception.Message+(T '；波形改畫 BGM。'))}
+  }
+  $script:waveStrip.SetNotes($null,$null,$null,$null);$script:waveStrip.SourceName=''
+  if($rr -and $rr.Kind -eq 'audio'){
+   if(-not $script:waveRefAudioPath -or -not [IO.File]::Exists([string]$script:waveRefAudioPath)){$script:waveRefAudioPath=Resolve-RefAudio ([string]$rr.Path)}
+   if($script:waveRefAudioPath){
+    $script:waveStrip.SourceName=[IO.Path]::GetFileName([string]$rr.Path)
+    $script:waveStrip.SetData([float[]]@(),200.0,(Get-RefStartSeconds $map))
+    Update-BassLanes ([string]$script:waveRefAudioPath)
+    $script:waveStrip.SetOrigin((Get-ViewOriginBar),$false,[double]$script:barHeight)
+    return
+   }
+   $status.Text=((T '參考檔無法解碼：')+[IO.Path]::GetFileName([string]$rr.Path)+(T '；波形改畫 BGM。'))
+  }
   $src=Get-BgmWaveSource
   if(-not $src){
    $script:waveStrip.SetData([float[]]@(),200.0,0.0);$script:wavePeaksKey='';$script:bassShownKey=''
-   $script:waveStrip.SetBass([double[]]@(),[float[]]@(),[double[]]@(),[double[]]@(),[double[]]@())
+   $script:waveStrip.SetBass([double[]]@(),[float[]]@(),[double[]]@(),[double[]]@(),[double[]]@());$script:waveStrip.SetWave($null,$null,$null,$null,2000.0)
    $status.Text=(T '波形：找不到可解碼的 BGM（需要 Channel 01 的 BGM Note；OGG 需要 ffmpeg）。')
    return
   }
@@ -6101,6 +7034,9 @@ function Update-WaveformData {
 $script:bassJob=$null;$script:bassTimer=$null;$script:bassShownKey=''
 function Push-BassResult($r) {
  $script:waveStrip.SetBass([double[]]$r.AccentSec,[float[]]$r.AccentStrength,[double[]]$r.TempoSec,[double[]]$r.TempoBpm,[double[]]$r.TempoConf)
+ $wv=$r.Wave
+ if($wv){$script:waveStrip.SetWave($wv.LowMin,$wv.LowMax,$wv.FullMin,$wv.FullMax,[double]$wv.Fs);Log ('WAVEFORM_DATA seconds='+[math]::Round([double]$wv.Seconds,2)+' fs='+[math]::Round([double]$wv.Fs,2)+' kb='+[math]::Round([double]$wv.Bytes/1024))}
+ else{$script:waveStrip.SetWave($null,$null,$null,$null,2000.0)}
  $script:waveStrip.SetLaneStatus('')
 }
 function Show-BassSummary($r) {
@@ -6114,12 +7050,14 @@ function Update-BassLanes([string]$path) {
  if(-not $script:waveStrip){return}
  $key='';try{$key=[DtxBassAnalysis]::CacheKey($path)}catch{return}
  $hit=[DtxBassAnalysis]::Cached($path)
+ if($hit -and -not $hit.Wave){$hit=$null}   # v0.9.5: only the last few waveforms are kept; rebuild this one
  if($hit){
   if($script:bassShownKey -ne $key){Push-BassResult $hit;$script:bassShownKey=$key;Show-BassSummary $hit}
   return
  }
  if($script:bassJob -and -not $script:bassJob.Done -and $script:bassJob.Key -eq $key){return}
  $script:waveStrip.SetBass([double[]]@(),[float[]]@(),[double[]]@(),[double[]]@(),[double[]]@())
+ $script:waveStrip.SetWave($null,$null,$null,$null,2000.0)
  $script:waveStrip.SetLaneStatus((T '分析中…'))
  $script:bassShownKey=''
  $script:bassJob=[DtxBassAnalysis]::Start($path)
@@ -6140,23 +7078,93 @@ function Update-BassLanes([string]$path) {
      return
     }
     Log ('BASS_ANALYSIS_DONE bpm='+$j.Result.GlobalBpm)
-    $src=Get-BgmWaveSource
-    if($script:waveEnabled -and $script:waveStrip -and $src -and ([DtxBassAnalysis]::CacheKey([string]$src.Path)) -eq $j.Key){
+    $dp=Get-WaveDrawPath
+    if($script:waveEnabled -and $script:waveStrip -and $dp -and ([DtxBassAnalysis]::CacheKey([string]$dp)) -eq $j.Key){
      Push-BassResult $j.Result;$script:bassShownKey=$j.Key;Show-BassSummary $j.Result
     }elseif($script:waveEnabled){Update-WaveformData}
    }catch{Log ('BASS_TIMER_FAILED '+$_.Exception.Message)}
   })
  }
  $script:bassTimer.Start()
-}function Set-WaveformVisible([bool]$on) {
+}# v0.9.5: lanes are up to 1.5x wider (57 px instead of 38) when the window has room. The chart panel width is
+# 2 (border) + 54 (bar labels) + 20 (scroll bar) + waveform + lanes. The quick-slot panel gives way first, then the
+# lanes shrink (never below 24 px). A docked 音效調整 panel that would squeeze the lanes below 30 px pops out instead.
+$script:fxAutoFloated=$false;$script:laneTargetWidth=57.0;$script:laneMinWidth=24.0;$script:laneDockMinWidth=30.0
+# v0.9.5 layout: the lanes stay centred in the middle column with blank space on both sides. The waveform (right of
+# the lanes) and the docked 音效調整 panel (right of the waveform) appear in the blank space on the right, so the
+# lanes do not move or change width while there is room. When there is not: 1) the panel shrinks to its minimum,
+# 2) the lanes move left only as far as needed, 3) the lanes get narrower, 4) the panel pops out (only for now).
+# Returns Lane (px per lane), Left (lanes block x), Panel (docked panel width, 0 = none) and Float (panel must pop out).
+function Get-ChartLayout([double]$mid,[double]$wave,[bool]$panel,[double]$dockW) {
+ $n=[double]$script:laneCount;$gap=9.0;$lw=[double]$script:laneTargetWidth
+ $c0=76.0+$n*$lw
+ $left=[math]::Max(0.0,[math]::Floor(($mid-$c0)/2.0))
+ $p=0.0;if($panel){$p=$dockW}
+ $room=$mid-$left-$c0-$wave
+ if($panel -and ($p+$gap) -gt $room){$p=[math]::Max([double]$script:fxDockMin,[math]::Min($dockW,$room-$gap))}
+ $need=$wave+$(if($panel){$p+$gap}else{0.0})
+ if($need -gt ($mid-$left-$c0)){$left=[math]::Max(0.0,[math]::Floor($mid-$c0-$need))}
+ if(($left+$c0+$need) -gt $mid){
+  $lw=[math]::Floor(($mid-76.0-$need)/$n)
+  if($panel -and $lw -lt [double]$script:laneDockMinWidth){
+   $r=Get-ChartLayout $mid $wave $false $dockW
+   return [pscustomobject]@{Lane=$r.Lane;Left=$r.Left;Panel=0.0;Float=$true}
+  }
+  $lw=[math]::Max([double]$script:laneMinWidth,[math]::Min([double]$script:laneTargetWidth,$lw));$left=0.0
+ }
+ return [pscustomobject]@{Lane=[double]$lw;Left=[double]$left;Panel=$(if($panel){[double]$p}else{0.0});Float=$false}
+}
+function Update-ChartLayout {
+ if(-not $ChartPanel -or -not $MidGrid){return}
+ # The space the middle column REALLY has: the main grid's width minus its fixed columns. (MidGrid.ActualWidth itself
+ # never gets smaller than what is inside it, so a shrinking window would not shrink the lanes.)
+ $mid=[double]$MidGrid.ActualWidth;$pg=$MidGrid.Parent
+ if($pg -is [System.Windows.Controls.Grid] -and $pg.ActualWidth -gt 0){$fixed=0.0;$col=[System.Windows.Controls.Grid]::GetColumn($MidGrid);for($ci=0;$ci -lt $pg.ColumnDefinitions.Count;$ci++){if($ci -ne $col){$fixed+=[double]$pg.ColumnDefinitions[$ci].ActualWidth}};$mid=[double]$pg.ActualWidth-$fixed}
+ if($mid -le 0){return}
+ $wave=$(if($script:waveEnabled){[double]$script:waveWidth}else{0.0})
+ $wantDock=[bool]($script:fxOpen -and ($script:fxMode -eq 'dock' -or $script:fxAutoFloated))
+ $L=Get-ChartLayout $mid $wave $wantDock ([double]$script:fxDockWidth)
+ # v0.9.5: in placement mode the 放置快捷 list needs room on the left. When centring leaves too little (narrow windows,
+ # 125 % / 150 % display scaling), make the lanes a bit narrower instead of hiding the list.
+ $qr=0.0
+ if($QuickPanel -and $script:toolMode -eq 'Place' -and ([double]$L.Left-9.0) -lt 120.0){
+  $qr=135.0;$L2=Get-ChartLayout ($mid-$qr) $wave $wantDock ([double]$script:fxDockWidth)
+  if([double]$L2.Lane -ge [double]$script:laneDockMinWidth -and $L2.Float -eq $L.Float){$L=[pscustomobject]@{Lane=$L2.Lane;Left=([double]$L2.Left+$qr);Panel=$L2.Panel;Float=$L2.Float}}else{$qr=0.0}
+ }
+ if($script:fxOpen){
+  if($L.Float -and $script:fxMode -eq 'dock'){
+   # only for now: the saved choice stays "docked", and the panel comes back by itself when the window is wide again
+   $script:fxMode='float';$script:fxAutoFloated=$true;Place-FxContent
+   $status.Text=(T '視窗太窄，音效調整已改成獨立視窗。');Log ('SOUNDPANEL_AUTO_FLOAT mid='+[int]$mid)
+  }elseif(-not $L.Float -and $script:fxAutoFloated -and $script:fxMode -eq 'float'){
+   $script:fxMode='dock';$script:fxAutoFloated=$false;Place-FxContent
+   Log ('SOUNDPANEL_AUTO_DOCK mid='+[int]$mid)
+  }
+ }
+ $lw=[double]$L.Lane;$left=[double]$L.Left
+ $cw=76.0+$wave+[double]$script:laneCount*$lw
+ $ChartPanel.Margin=New-Object System.Windows.Thickness($left,0,0,0)
+ if($FxDock){
+  $FxDock.Margin=New-Object System.Windows.Thickness(($left+$cw+9.0),0,0,0)
+  if($L.Panel -gt 0){$FxDock.Width=[double]$L.Panel}
+ }
+ if($QuickPanel){
+  $q=[math]::Min(215.0,[math]::Max(0.0,$left-9.0));if($q -lt 120.0){$q=0.0}
+  $QuickPanel.MaxWidth=$q;$QuickPanel.Width=$q;$QuickPanel.Margin=New-Object System.Windows.Thickness([math]::Max(0.0,$left-9.0-$q),0,0,0)
+ }
+ $sig=('{0}|{1}|{2}' -f [int]$cw,[int]$left,[int]$L.Panel)
+ if([math]::Abs([double]$ChartPanel.Width-$cw) -gt 0.5){$ChartPanel.Width=$cw}
+ if($script:chartLayoutSig -ne $sig){$script:chartLayoutSig=$sig;Log ('CHART_LAYOUT mid='+[int]$mid+' left='+[int]$left+' panel='+[int]$L.Panel+' wave='+[int]$wave+' lane='+[int]$lw+' quick='+[int]$qr)}
+}
+function Set-WaveformVisible([bool]$on) {
  if($on){
   if(-not $script:file){$WaveBox.IsChecked=$false;return}
   Initialize-DtxAudio
   Initialize-SmoothRendererType
-  if(-not $script:waveStrip){$script:waveStrip=New-Object DtxWaveStrip;$WaveHost.Child=$script:waveStrip}
+  if(-not $script:waveStrip){$script:waveStrip=New-Object DtxWaveStrip;$WaveHost.Child=$script:waveStrip;Set-WaveStripLabels;$script:waveStrip.SetView([int]$script:waveView)}
   $script:waveEnabled=$true
   $WaveCol.Width=New-Object System.Windows.GridLength($script:waveWidth)
-  $ChartPanel.Width=494.0+$script:waveWidth
+  Update-ChartLayout
   $LaneButtonStrip.Margin=New-Object System.Windows.Thickness(54,0,(20+$script:waveWidth),0)
   $LaneStrip.Margin=New-Object System.Windows.Thickness(54,0,(20+$script:waveWidth),0)
   Update-WaveformData
@@ -6164,12 +7172,802 @@ function Update-BassLanes([string]$path) {
  }else{
   $script:waveEnabled=$false
   $WaveCol.Width=New-Object System.Windows.GridLength(0)
-  $ChartPanel.Width=494.0
+  Update-ChartLayout
   $LaneButtonStrip.Margin=New-Object System.Windows.Thickness(54,0,20,0)
   $LaneStrip.Margin=New-Object System.Windows.Thickness(54,0,20,0)
   Log 'WAVEFORM_OFF'
  }
 }
+# v0.9.5: what the waveform lane shows (0 = low band, 1 = full, 2 = low band over a faint full band), remembered in Waveform.txt
+$script:waveViewFile=Join-Path $script:appDir 'Waveform.txt'
+$script:waveView=0
+function Read-WaveViewSetting {
+ try{if(Test-Path -LiteralPath $script:waveViewFile){$m=[regex]::Match([IO.File]::ReadAllText($script:waveViewFile),'view\s*=\s*(bass|full|both)');if($m.Success){$script:waveView=@{bass=0;full=1;both=2}[$m.Groups[1].Value]}}}catch{Log ('WAVEFORM_VIEW_READ_FAILED '+$_.Exception.Message)}
+}
+function Get-WaveViewName([int]$v){@('bass','full','both')[[math]::Max(0,[math]::Min(2,$v))]}
+function Set-WaveView([int]$v) {
+ if($v -lt 0 -or $v -gt 2){$v=0}
+ $script:waveView=$v
+ try{[IO.File]::WriteAllText($script:waveViewFile,('view='+(Get-WaveViewName $v)),(New-Object System.Text.UTF8Encoding($false)))}catch{Log ('WAVEFORM_VIEW_SAVE_FAILED '+$_.Exception.Message)}
+ if($script:waveStrip){Set-WaveStripLabels;$script:waveStrip.SetView($v)}
+ if($script:waveRefChart -and $script:waveRefKey -eq (Get-WaveRefKey)){$script:waveRefChart.View=$v;Save-WaveRefChart}
+ Log ('WAVEFORM_VIEW '+(Get-WaveViewName $v))
+ $status.Text=((T '波形顯示：{0}') -f (Get-WaveViewLabel $v))
+ # choosing a view also turns the waveform on (when that is allowed)
+ if(-not $script:waveEnabled -and $script:file -and -not (Test-PlaybackEditLocked)){$WaveBox.IsChecked=$true}
+}
+function Get-WaveViewLabel([int]$v){switch($v){1{T '完整波形'}2{T '低音＋完整（完整的畫淡一點）'}default{T '低音（30–200 Hz，大鼓和貝斯）'}}}
+function Set-WaveStripLabels {
+ if(-not $script:waveStrip){return}
+ $script:waveStrip.LabelLow=(T '低音');$script:waveStrip.LabelFull=(T '完整');$script:waveStrip.LabelBoth=(T '低音＋完整');$script:waveStrip.LabelNotes=(T 'Bass（XML）')
+}
+function Show-WaveViewMenu($target) {
+ Sync-WaveRefChart
+ $m=New-Object System.Windows.Controls.ContextMenu
+ $r=$script:waveRef
+ $add={param($header,$checked,$enabled,$action,$tip)
+  $it=New-Object System.Windows.Controls.MenuItem;$it.Header=$header;$it.IsChecked=[bool]$checked;$it.IsEnabled=[bool]$enabled
+  if($tip){$it.ToolTip=$tip}
+  if($action){$it.Tag=$action;$it.Add_Click({param($s,$e) UiSafe ([scriptblock]::Create([string]$s.Tag))})}
+  [void]$m.Items.Add($it);$it
+ }
+ $hdr=New-Object System.Windows.Controls.MenuItem;$hdr.Header=(T '波形來源');$hdr.IsEnabled=$false;[void]$m.Items.Add($hdr)
+ [void](& $add (T 'BGM（譜面的背景音樂）') (-not $r) $true 'Clear-WaveRefSource' '')
+ if($r){[void](& $add ((T '參考檔：')+[IO.Path]::GetFileName([string]$r.Path)+$(if($r.Kind -eq 'xml'){(T '（MusicXML 的 Bass）')}elseif($r.Play){(T '（一起播）')}else{(T '（只看波形）')})) $true $true '' ([string]$r.Path))}
+ [void](& $add (T '選擇檔案…（音檔或 MusicXML）') $false ([bool]$script:file) 'Select-WaveRefFile' (T '畫出別的檔案：鼓聲音軌、完整歌曲或 MusicXML（畫裡面的 Bass）；只在編輯器裡使用，不會改譜面'))
+ $rec=$script:waveRefChart
+ $recent=New-Object System.Windows.Controls.MenuItem;$recent.Header=(T '最近用過（這份譜面）')
+ if($rec){foreach($x in @($rec.Items)){
+  $ri=New-Object System.Windows.Controls.MenuItem;$ri.Header=[IO.Path]::GetFileName([string]$x.Path);$ri.ToolTip=[string]$x.Path;$ri.Tag=[string]$x.Path
+  $ri.IsChecked=[bool]($r -and [string]::Equals([string]$r.Path,[string]$x.Path,[StringComparison]::OrdinalIgnoreCase))
+  $ri.Add_Click({param($s,$e) UiSafe {Set-WaveRefSource ([string]$s.Tag)}});[void]$recent.Items.Add($ri)
+ }}
+ $recent.IsEnabled=($recent.Items.Count -gt 0);[void]$m.Items.Add($recent)
+ [void]$m.Items.Add((New-Object System.Windows.Controls.Separator))
+ foreach($v in 0,1,2){
+  $it=New-Object System.Windows.Controls.MenuItem;$it.Header=(Get-WaveViewLabel $v);$it.IsChecked=($script:waveView -eq $v);$it.Tag=$v
+  $it.IsEnabled=-not ($r -and $r.Kind -eq 'xml')
+  $it.Add_Click({param($s,$e) UiSafe {Set-WaveView ([int]$s.Tag)}});[void]$m.Items.Add($it)
+ }
+ [void]$m.Items.Add((New-Object System.Windows.Controls.Separator))
+ [void](& $add (T '對齊與音量…') $false ([bool]$script:file) 'Show-WaveRefDialog' (T '參考檔的位移（毫秒）、自動對準 BGM、參考音軌和 BGM 的音量'))
+ [void](& $add (T '把這個檔案設為 BGM…') $false ([bool]($r -and $r.Kind -eq 'audio')) 'Set-WaveRefAsBgm' (T '把參考檔換成譜面的 BGM（會先確認；可 Ctrl+Z 復原）'))
+ $m.PlacementTarget=$target;$m.Placement=[System.Windows.Controls.Primitives.PlacementMode]::Bottom;$m.IsOpen=$true
+}
+# ---- v0.9.5 waveform source: the BGM (default) or a file the user picks (audio or MusicXML). Settings are kept per
+# chart in WaveformRefs.txt next to the editor (personal data: never in the .dtx, the song folder or a release).
+# An audio file can be played with the chart as a reference track (editor playback only; never saved, never in the
+# game or the preview). It is not the 伴奏 lane (Channel 66), whose Notes are saved in the chart.
+$script:waveRefFile=Join-Path $script:appDir 'WaveformRefs.txt'
+$script:waveRefStore=$null;$script:waveRef=$null;$script:waveRefKey=$null;$script:waveRefChart=$null
+$script:waveRefXml=$null;$script:waveRefAudioPath=$null;$script:waveRefOffsetUndo=New-Object System.Collections.ArrayList
+$script:waveRefWin=$null;$script:waveRefUi=$null;$script:waveRefAlignJob=$null;$script:waveRefDrag=$null
+$script:waveRefAudioExts=@('.wav','.mp3','.ogg','.flac','.m4a','.aac','.wma','.opus')
+$script:waveRefXmlExts=@('.musicxml','.xml','.mxl')
+$script:waveRefMaxItems=8;$script:waveRefMaxCharts=300
+function Get-WaveRefKey {if(-not $script:file){return ''};try{return [IO.Path]::GetFullPath([string]$script:file).ToLowerInvariant()}catch{return ([string]$script:file).ToLowerInvariant()}}
+function ConvertTo-WaveRefNumber([string]$s,[double]$def){$v=0.0;if([double]::TryParse($s,[Globalization.NumberStyles]::Float,[Globalization.CultureInfo]::InvariantCulture,[ref]$v) -and -not [double]::IsNaN($v) -and -not [double]::IsInfinity($v)){return $v};return $def}
+# one line per chart: v1 <TAB> chart <TAB> active(1/0) <TAB> bgmVol <TAB> view(-1 = global) <TAB> item <TAB> item ...
+# item = kind*play*offsetMs*vol*mute*xmlStart*xmlPart*path  ('*' and TAB cannot be in a Windows path)
+function ConvertFrom-WaveRefLine([string]$line) {
+ $p=$line.Split("`t")
+ if($p.Count -lt 5 -or $p[0] -ne 'v1'){return $null}
+ $inv=[Globalization.CultureInfo]::InvariantCulture
+ $rec=@{Key=$p[1];Active=($p[2] -eq '1');BgmVol=[math]::Max(0.0,[math]::Min(1.5,(ConvertTo-WaveRefNumber $p[3] 1.0)));View=[int](ConvertTo-WaveRefNumber $p[4] -1);Items=New-Object System.Collections.ArrayList}
+ if($rec.View -lt -1 -or $rec.View -gt 2){$rec.View=-1}
+ for($i=5;$i -lt $p.Count;$i++){
+  $q=$p[$i].Split('*')
+  if($q.Count -lt 8){continue}
+  $kind=$q[0];if($kind -ne 'audio' -and $kind -ne 'xml'){continue}
+  $path=($q[7..($q.Count-1)] -join '*');if(-not $path){continue}
+  [void]$rec.Items.Add(@{Kind=$kind;Play=($q[1] -eq '1');OffsetMs=[math]::Max(-600000.0,[math]::Min(600000.0,(ConvertTo-WaveRefNumber $q[2] 0.0)));Vol=[math]::Max(0.0,[math]::Min(1.5,(ConvertTo-WaveRefNumber $q[3] 1.0)));Mute=($q[4] -eq '1');XmlStart=[int][math]::Max(0,[math]::Min(999,(ConvertTo-WaveRefNumber $q[5] 1)));XmlPart=$q[6];Path=$path})
+ }
+ return $rec
+}
+function ConvertTo-WaveRefLine($rec) {
+ $inv=[Globalization.CultureInfo]::InvariantCulture
+ $sb=New-Object System.Text.StringBuilder
+ [void]$sb.Append('v1').Append("`t").Append($rec.Key).Append("`t").Append($(if($rec.Active){'1'}else{'0'})).Append("`t").Append(([double]$rec.BgmVol).ToString('0.###',$inv)).Append("`t").Append([int]$rec.View)
+ foreach($x in @($rec.Items)){
+  $part=([string]$x.XmlPart) -replace '[\*\t\r\n]',''
+  [void]$sb.Append("`t").Append($x.Kind).Append('*').Append($(if($x.Play){'1'}else{'0'})).Append('*').Append(([double]$x.OffsetMs).ToString('0.###',$inv)).Append('*').Append(([double]$x.Vol).ToString('0.###',$inv)).Append('*').Append($(if($x.Mute){'1'}else{'0'})).Append('*').Append([int]$x.XmlStart).Append('*').Append($part).Append('*').Append([string]$x.Path)
+ }
+ return $sb.ToString()
+}
+function Read-WaveRefStore {
+ $script:waveRefStore=New-Object System.Collections.Specialized.OrderedDictionary
+ try{
+  if(Test-Path -LiteralPath $script:waveRefFile){
+   foreach($l in [IO.File]::ReadAllLines($script:waveRefFile,[Text.Encoding]::UTF8)){
+    $rec=ConvertFrom-WaveRefLine $l
+    if($rec -and $rec.Key){$script:waveRefStore[[string]$rec.Key]=$l}
+   }
+  }
+ }catch{Log ('WAVEREF_READ_FAILED '+$_.Exception.Message)}
+}
+function Save-WaveRefChart {
+ $rec=$script:waveRefChart
+ if(-not $rec -or -not $rec.Key){return}
+ if($null -eq $script:waveRefStore){Read-WaveRefStore}
+ if($script:waveRefStore.Contains([string]$rec.Key)){$script:waveRefStore.Remove([string]$rec.Key)}
+ if($rec.Items.Count -gt 0 -or [math]::Abs([double]$rec.BgmVol-1.0) -gt 0.0001 -or [int]$rec.View -ge 0){$script:waveRefStore[[string]$rec.Key]=(ConvertTo-WaveRefLine $rec)}
+ while($script:waveRefStore.Count -gt $script:waveRefMaxCharts){$script:waveRefStore.RemoveAt(0)}
+ try{
+  $lines=New-Object System.Collections.Generic.List[string]
+  foreach($v in $script:waveRefStore.Values){$lines.Add([string]$v)}
+  $tmp=$script:waveRefFile+'.tmp'
+  [IO.File]::WriteAllLines($tmp,$lines.ToArray(),(New-Object System.Text.UTF8Encoding($false)))
+  [IO.File]::Copy($tmp,$script:waveRefFile,$true);[IO.File]::Delete($tmp)
+ }catch{Log ('WAVEREF_SAVE_FAILED '+$_.Exception.Message)}
+}
+# Loads the settings of the open chart (once per chart). A remembered file that is gone: friendly notice, back to the BGM.
+function Sync-WaveRefChart {
+ $key=Get-WaveRefKey
+ if($key -eq $script:waveRefKey -and $script:waveRefChart){return}
+ $script:waveRefKey=$key;$script:waveRef=$null;$script:waveRefXml=$null;$script:waveRefAudioPath=$null;$script:waveRefOffsetUndo.Clear()
+ if($script:waveRefWin){try{$script:waveRefWin.Close()}catch{}}
+ if($null -eq $script:waveRefStore){Read-WaveRefStore}
+ $rec=$null
+ if($key -and $script:waveRefStore.Contains($key)){$rec=ConvertFrom-WaveRefLine ([string]$script:waveRefStore[$key])}
+ if(-not $rec){$rec=@{Key=$key;Active=$false;BgmVol=1.0;View=-1;Items=New-Object System.Collections.ArrayList}}
+ $script:waveRefChart=$rec
+ if([int]$rec.View -ge 0 -and [int]$rec.View -ne [int]$script:waveView){$script:waveView=[int]$rec.View;if($script:waveStrip){Set-WaveStripLabels;$script:waveStrip.SetView($script:waveView)}}
+ if($rec.Active -and $rec.Items.Count -gt 0){
+  $it=$rec.Items[0]
+  if([IO.File]::Exists([string]$it.Path)){$script:waveRef=$it;Log ('WAVEREF_RESTORED kind='+$it.Kind+' file='+[IO.Path]::GetFileName([string]$it.Path))}
+  else{
+   $rec.Active=$false;Save-WaveRefChart
+   $status.Text=((T '上次這份譜面用的參考檔找不到了：{0}。波形改回畫 BGM；可從 ▾ 選單重新選檔。') -f [IO.Path]::GetFileName([string]$it.Path))
+   Log ('WAVEREF_MISSING file='+[IO.Path]::GetFileName([string]$it.Path))
+  }
+ }
+ Update-RefMuteBox
+}
+# Chart time where the BGM file starts (first Channel 01 Note + #BGMADJUST, not below 0); 0 when there is no BGM Note.
+function Get-BgmStartSeconds($map) {
+ $best=[double]::PositiveInfinity
+ foreach($n in $script:events){if([string]$n.Channel -eq '01'){$pos=[double]$n.Bar+[double]$n.Numer/[double]$n.Denom;if($pos -lt $best){$best=$pos}}}
+ if([double]::IsInfinity($best)){return 0.0}
+ $t=(Get-TimelineSecondsAtBar $map $best)+$script:bgmAdjustSign*(Get-BgmAdjustMs)/1000.0
+ if($t -lt 0){$t=0.0}
+ return [double]$t
+}
+# Where the reference audio starts on the chart (seconds): the same start as the BGM, plus the user's offset.
+# Drawing and playback both use this one number.
+function Get-RefStartSeconds($map) {
+ $r=$script:waveRef;$off=0.0;if($r){$off=[double]$r.OffsetMs/1000.0}
+ return [double]((Get-BgmStartSeconds $map)+$off)
+}
+# A file NAudio can stream: WAV / MP3 as they are, other formats through the decode cache (needs ffmpeg).
+function Resolve-RefAudio([string]$path) {
+ if(-not $path -or -not [IO.File]::Exists($path)){return $null}
+ $ext=[IO.Path]::GetExtension($path).ToLowerInvariant()
+ if($ext -in @('.wav','.mp3')){if(Test-NAudioReadableLength $path){return $path}}
+ $pcm=$null
+ try{$pcm=Convert-ToPreviewWav $path}catch{Log ('WAVEREF_DECODE_FAILED '+[IO.Path]::GetFileName($path)+' '+$_.Exception.Message)}
+ return $pcm
+}
+# The audio file the lane is drawing now (reference or BGM); $null for MusicXML or nothing.
+function Get-WaveDrawPath {
+ $r=$script:waveRef
+ if($r -and $r.Kind -eq 'xml'){return $null}
+ if($r -and $r.Kind -eq 'audio' -and $script:waveRefAudioPath){return [string]$script:waveRefAudioPath}
+ $src=Get-BgmWaveSource
+ if($src){return [string]$src.Path}
+ return $null
+}
+function Select-WaveRefFile {
+ if(-not $script:file){Prompt (T '請先開啟 DTX');return}
+ $dlg=New-Object System.Windows.Forms.OpenFileDialog
+ $dlg.Title=(T '選擇要畫成波形的檔案（音檔或 MusicXML）')
+ $dlg.Filter=(T '音檔或 MusicXML|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus;*.musicxml;*.xml;*.mxl|音檔|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.aac;*.wma;*.opus|MusicXML|*.musicxml;*.xml;*.mxl|所有檔案 (*.*)|*.*')
+ [void](Set-DialogProjectDir $dlg)
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
+ Set-WaveRefSource $dlg.FileName
+}
+# After an audio file is picked: play it with the chart as a reference (default) or only draw it. '' = cancelled.
+function Show-RefImportChoice([string]$name) {
+ $xaml=@'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="參考音軌" Width="520" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#10172B" Foreground="#E9EEFF" FontFamily="Microsoft JhengHei UI">
+ <StackPanel Margin="16">
+  <TextBlock x:Name="NameText" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#8BE8F5"/>
+  <TextBlock Margin="0,8,0,10" TextWrapping="Wrap" Text="要怎麼使用這個檔案？"/>
+  <Button x:Name="PlayBtn" IsDefault="True" Padding="12,8" HorizontalContentAlignment="Left" Background="#22A45D" Foreground="White" FontWeight="SemiBold" Content="🎧 匯入當參考音軌（和譜面一起播）"/>
+  <TextBlock Margin="4,4,0,10" FontSize="11" Foreground="#9FB0D8" TextWrapping="Wrap" Text="只在編輯器裡播放，可另外調音量或靜音；不會存進 .dtx，遊戲和預覽也不會播。這不是「伴奏」軌（Channel 66），譜面不會改。要換成 BGM，之後可在 ▾ 選單選「把這個檔案設為 BGM…」。"/>
+  <Button x:Name="ViewBtn" Padding="12,8" HorizontalContentAlignment="Left" Background="#33416A" Foreground="White" Content="👁 只看波形（不播）"/>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"><Button x:Name="CancelBtn" IsCancel="True" Content="取消" Padding="18,6" Background="#4A5570" Foreground="White"/></StackPanel>
+ </StackPanel>
+</Window>
+'@
+ $win=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
+ try{$win.Owner=$window}catch{}
+ $win.FindName('NameText').Text=$name
+ $script:refChoice=''
+ $win.FindName('PlayBtn').Add_Click({$script:refChoice='play';$this.Tag=1;[System.Windows.Window]::GetWindow($this).Close()})
+ $win.FindName('ViewBtn').Add_Click({$script:refChoice='view';[System.Windows.Window]::GetWindow($this).Close()})
+ $win.Add_ContentRendered({param($s,$e) try{[void]$s.FindName('PlayBtn').Focus()}catch{}})
+ [void]$win.ShowDialog()
+ return [string]$script:refChoice
+}
+# Several parts could be the bass (or none is named): let the user pick one. Returns the part id or ''.
+function Show-XmlPartPicker($parts) {
+ $xaml=@'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="選擇 Bass 聲部" Width="480" Height="360" WindowStartupLocation="CenterOwner" Background="#10172B" Foreground="#E9EEFF" FontFamily="Microsoft JhengHei UI">
+ <Grid Margin="14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <TextBlock TextWrapping="Wrap" Text="這份 MusicXML 看不出哪個是 Bass 聲部，請選一個要畫的聲部："/>
+  <ListBox x:Name="PartList" Grid.Row="1" Margin="0,8,0,0" Background="#171E35" Foreground="#E9EEFF"/>
+  <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+   <Button x:Name="OkBtn" IsDefault="True" Content="確定" Padding="18,6" Margin="0,0,8,0" Background="#22A45D" Foreground="White"/>
+   <Button x:Name="CancelBtn" IsCancel="True" Content="取消" Padding="18,6" Background="#4A5570" Foreground="White"/>
+  </StackPanel>
+ </Grid>
+</Window>
+'@
+ $win=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
+ try{$win.Owner=$window}catch{}
+ $list=$win.FindName('PartList')
+ foreach($p in @($parts | Where-Object {$_.Pitched -gt 0})){
+  $li=New-Object System.Windows.Controls.ListBoxItem
+  $li.Content=('{0}  {1}  ({2})' -f $p.Id,$(if($p.Name){$p.Name}else{(T '（沒有名稱）')}),((T '{0} 個音符') -f $p.Pitched)+$(if($p.Clef){'，'+$p.Clef+(T ' 譜號')}else{''}))
+  $li.Tag=[string]$p.Id;[void]$list.Items.Add($li)
+ }
+ if($list.Items.Count -gt 0){$list.SelectedIndex=0}
+ $script:xmlPartPick=''
+ $win.FindName('OkBtn').Add_Click({$l=[System.Windows.Window]::GetWindow($this).FindName('PartList');if($l.SelectedItem){$script:xmlPartPick=[string]$l.SelectedItem.Tag};[System.Windows.Window]::GetWindow($this).Close()})
+ [void]$win.ShowDialog()
+ return [string]$script:xmlPartPick
+}
+# ---- MusicXML: safe loading (no DTD, no external entities, size limits) and the bass part's pitched notes.
+$script:xmlRefMaxBytes=100MB;$script:xmlRefMaxZipBytes=50MB;$script:xmlRefMaxZipEntries=5000
+function New-SafeXmlReaderSettings {
+ $rs=New-Object System.Xml.XmlReaderSettings
+ $rs.DtdProcessing=[System.Xml.DtdProcessing]::Ignore
+ $rs.XmlResolver=$null
+ $rs.MaxCharactersInDocument=[long]200000000
+ $rs.MaxCharactersFromEntities=[long]1000000
+ return $rs
+}
+function Open-MusicXmlSafe([string]$path) {
+ $fi=New-Object IO.FileInfo($path)
+ if(-not $fi.Exists){throw ((T '找不到檔案：')+$path)}
+ $doc=New-Object System.Xml.XmlDocument;$doc.XmlResolver=$null
+ $zip=$null;$stream=$null;$reader=$null
+ try{
+  if($fi.Extension.ToLowerInvariant() -eq '.mxl'){
+   if($fi.Length -gt $script:xmlRefMaxZipBytes){throw (T '.mxl 檔太大（超過 50 MB），不讀取。')}
+   Add-Type -AssemblyName System.IO.Compression.FileSystem
+   $zip=[System.IO.Compression.ZipFile]::OpenRead($path)
+   if($zip.Entries.Count -gt $script:xmlRefMaxZipEntries){throw (T '.mxl 壓縮檔裡的檔案太多，不讀取。')}
+   $entry=$null
+   $cont=$zip.GetEntry('META-INF/container.xml')
+   if($cont -and $cont.Length -lt 1MB){
+    $cs=$cont.Open();try{$cr=[System.Xml.XmlReader]::Create($cs,(New-SafeXmlReaderSettings));$cd=New-Object System.Xml.XmlDocument;$cd.XmlResolver=$null;$cd.Load($cr);$cr.Close()}finally{$cs.Dispose()}
+    $rf=$cd.SelectSingleNode("//*[local-name()='rootfile']")
+    if($rf){$fp=[string]$rf.GetAttribute('full-path');if($fp){$entry=$zip.GetEntry($fp)}}
+   }
+   if(-not $entry){foreach($e in $zip.Entries){$fn=[string]$e.FullName;$lo=$fn.ToLowerInvariant();if(-not $fn.StartsWith('META-INF') -and ($lo.EndsWith('.xml') -or $lo.EndsWith('.musicxml'))){$entry=$e;break}}}
+   if(-not $entry){throw (T '.mxl 壓縮檔內找不到譜面 XML')}
+   if($entry.Length -gt $script:xmlRefMaxBytes){throw (T 'MusicXML 檔太大（超過 100 MB），不讀取。')}
+   $stream=$entry.Open()
+   $reader=[System.Xml.XmlReader]::Create($stream,(New-SafeXmlReaderSettings))
+  }else{
+   if($fi.Length -gt $script:xmlRefMaxBytes){throw (T 'MusicXML 檔太大（超過 100 MB），不讀取。')}
+   $reader=[System.Xml.XmlReader]::Create($path,(New-SafeXmlReaderSettings))
+  }
+  $doc.Load($reader)
+ }finally{if($reader){$reader.Close()};if($stream){$stream.Dispose()};if($zip){$zip.Dispose()}}
+ $root=$doc.DocumentElement
+ if($null -eq $root -or $root.Name -ne 'score-partwise'){throw (T '只支援 score-partwise 格式的 MusicXML（Moises、MuseScore、Guitar Pro 匯出的都是）。')}
+ return $doc
+}
+# Every part with what tells whether it is a bass: names, MIDI program (33-40 = basses), first clef, note counts.
+function Read-MusicXmlParts([System.Xml.XmlDocument]$doc) {
+ $out=New-Object System.Collections.ArrayList
+ foreach($sp in $doc.SelectNodes('/score-partwise/part-list/score-part')){
+  $id=[string]$sp.GetAttribute('id')
+  $nm=$sp.SelectSingleNode('part-name');$ab=$sp.SelectSingleNode('part-abbreviation')
+  $names=@();if($nm){$names+=[string]$nm.InnerText};if($ab){$names+=[string]$ab.InnerText}
+  foreach($i in $sp.SelectNodes('score-instrument/instrument-name')){$names+=[string]$i.InnerText}
+  $prog=0;$pn=$sp.SelectSingleNode('midi-instrument/midi-program');if($pn){[void][int]::TryParse(([string]$pn.InnerText).Trim(),[ref]$prog)}
+  $part=$null;foreach($p in $doc.SelectNodes('/score-partwise/part')){if([string]$p.GetAttribute('id') -eq $id){$part=$p;break}}
+  $pitched=0;$unp=0;$clef='';$staves=1
+  if($part){
+   $pitched=@($part.SelectNodes('measure/note[pitch and not(grace)]')).Count
+   $unp=@($part.SelectNodes('measure/note/unpitched')).Count
+   $cs=$part.SelectSingleNode('measure/attributes/clef/sign');if($cs){$clef=([string]$cs.InnerText).Trim()}
+   $st=$part.SelectSingleNode('measure/attributes/staves');if($st){$v=1;if([int]::TryParse(([string]$st.InnerText).Trim(),[ref]$v)){$staves=$v}}
+  }
+  $txt=($names -join ' ')
+  $nameBass=($txt -match '(?i)bass|ベース|貝斯|贝斯|베이스|basse|bajo|basso') -and ($txt -notmatch '(?i)bass\s*drum|drum|kick|bassoon|fagott|ドラム|鼓')
+  $score=0
+  if($prog -ge 33 -and $prog -le 40){$score+=3}
+  if($nameBass){$score+=3}
+  if($clef -eq 'F' -and $staves -le 1){$score+=1}
+  if($pitched -le 0){$score=-1}
+  [void]$out.Add([pscustomobject]@{Id=$id;Name=$(if($nm){[string]$nm.InnerText}else{''});Program=$prog;Clef=$clef;Staves=$staves;Pitched=$pitched;Unpitched=$unp;NameBass=$nameBass;Score=$score})
+ }
+ return @($out.ToArray())
+}
+# The bass part: sure when one part is clearly a bass (name or MIDI program); a guess when only one part has a bass clef
+# or only one part has pitched notes; otherwise Ask (the user picks). Error = no pitched notes at all (drums only).
+function Select-XmlBassPart($parts) {
+ $cand=@($parts | Where-Object {$_.Pitched -gt 0})
+ if($cand.Count -eq 0){
+  if(@($parts | Where-Object {$_.Unpitched -gt 0}).Count -gt 0){return @{Error=(T '這份 MusicXML 只有鼓（沒有音高的音符），沒有 Bass 可以畫。鼓譜請用「匯入 XML」。')}}
+  return @{Error=(T '這份 MusicXML 沒有任何音符，沒有東西可以畫。')}
+ }
+ $best=($cand | Measure-Object -Property Score -Maximum).Maximum
+ $tops=@($cand | Where-Object {$_.Score -eq $best})
+ if($best -ge 3 -and $tops.Count -eq 1){return @{Part=$tops[0];Sure=$true;Why=(T '依聲部名稱或樂器判斷')}}
+ if($best -ge 3){return @{Ask=$true;Why=(T '有好幾個聲部都像 Bass')}}
+ if($best -eq 1 -and $tops.Count -eq 1){return @{Part=$tops[0];Sure=$false;Why=(T '沒有標成 Bass，依低音譜號推測')}}
+ if($cand.Count -eq 1){return @{Part=$cand[0];Sure=$false;Why=(T '只有這個聲部有音高音符')}}
+ return @{Ask=$true;Why=(T '看不出哪個是 Bass')}
+}
+# Pitched notes of one part: measure index, beat in the measure (quarter notes), length (quarter notes), MIDI pitch.
+# Chords, voices (backup / forward) and ties (merged into one long note) as in the drum importer; grace notes skipped.
+function Read-MusicXmlBassNotes([System.Xml.XmlDocument]$doc,[string]$partId) {
+ $part=$null;foreach($p in $doc.SelectNodes('/score-partwise/part')){if([string]$p.GetAttribute('id') -eq $partId){$part=$p;break}}
+ if(-not $part){throw ((T '找不到聲部 ')+$partId)}
+ $inv=[Globalization.CultureInfo]::InvariantCulture
+ $stepVal=@{C=0;D=2;E=4;F=5;G=7;A=9;B=11}
+ $notes=New-Object System.Collections.ArrayList;$meters=New-Object System.Collections.ArrayList
+ $div=1;$len=4.0;$mi=0;$mstart=0.0;$open=@{}
+ foreach($m in $part.SelectNodes('measure')){
+  $dn=$m.SelectSingleNode('attributes/divisions');if($dn){$dv=0;if([int]::TryParse(([string]$dn.InnerText).Trim(),[ref]$dv) -and $dv -gt 0){$div=$dv}}
+  $tb=$m.SelectSingleNode('attributes/time/beats');$tt=$m.SelectSingleNode('attributes/time/beat-type')
+  if($tb -and $tt){$b=0.0;$t=0.0;if([double]::TryParse(([string]$tb.InnerText).Split('+')[0],[Globalization.NumberStyles]::Float,$inv,[ref]$b) -and [double]::TryParse([string]$tt.InnerText,[Globalization.NumberStyles]::Float,$inv,[ref]$t) -and $t -gt 0 -and $b -gt 0){$len=$b*4.0/$t}}
+  [void]$meters.Add([double]$len)
+  $cur=0;$last=0
+  foreach($e in $m.ChildNodes){
+   if($e.NodeType -ne [System.Xml.XmlNodeType]::Element){continue}
+   if($e.Name -eq 'backup'){$d=$e.SelectSingleNode('duration');if($d){$cur-=[int]$d.InnerText};continue}
+   if($e.Name -eq 'forward'){$d=$e.SelectSingleNode('duration');if($d){$cur+=[int]$d.InnerText};continue}
+   if($e.Name -ne 'note'){continue}
+   if($e.SelectSingleNode('grace')){continue}
+   $d=$e.SelectSingleNode('duration');$dur=if($d){[int]$d.InnerText}else{0}
+   if($e.SelectSingleNode('chord')){$st=$last}else{$st=$cur;$last=$cur;$cur+=$dur}
+   $pt=$e.SelectSingleNode('pitch');if(-not $pt -or $dur -le 0){continue}
+   $sn=$pt.SelectSingleNode('step');$on=$pt.SelectSingleNode('octave');if(-not $sn -or -not $on){continue}
+   $step=([string]$sn.InnerText).Trim().ToUpperInvariant();if(-not $stepVal.ContainsKey($step)){continue}
+   $oct=0;if(-not [int]::TryParse(([string]$on.InnerText).Trim(),[ref]$oct)){continue}
+   $alt=0.0;$an=$pt.SelectSingleNode('alter');if($an){[void][double]::TryParse(([string]$an.InnerText).Trim(),[Globalization.NumberStyles]::Float,$inv,[ref]$alt)}
+   $midi=12*($oct+1)+[int]$stepVal[$step]+[int][math]::Round($alt)
+   $beat=[double]$st/$div;$ql=[double]$dur/$div;$abs=$mstart+$beat
+   $tStop=$null -ne $e.SelectSingleNode("tie[@type='stop']");$tStart=$null -ne $e.SelectSingleNode("tie[@type='start']")
+   if($tStop -and $open.ContainsKey($midi) -and [math]::Abs([double]$open[$midi].AbsEnd-$abs) -lt 0.001){
+    $o=$open[$midi];$o.Dur=[double]$o.Dur+$ql;$o.AbsEnd=[double]$o.AbsEnd+$ql
+    if(-not $tStart){$open.Remove($midi)}
+    continue
+   }
+   $n=[pscustomobject]@{Measure=$mi;Beat=$beat;Dur=$ql;Midi=$midi;AbsEnd=$abs+$ql}
+   [void]$notes.Add($n)
+   if($tStart){$open[$midi]=$n}else{$open.Remove($midi)}
+  }
+  $mstart+=$len;$mi++
+ }
+ return [pscustomobject]@{Notes=@($notes.ToArray());Meters=@($meters.ToArray());Measures=$mi}
+}
+$script:noteNames=@('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
+# Chart times of the bass notes: XML measure i goes to DTX bar (start bar + i), the beat at the same fraction of the
+# bar as in the drum importer; times from the chart's own tempo map (BPM changes and bar lengths), plus the offset.
+function Get-XmlBassChartNotes($data,[int]$startBar,[double]$offsetMs,$map) {
+ $maxBar=$map.BarBeats.Length-2
+ $mt=@($data.Meters);$off=$offsetMs/1000.0
+ $s=New-Object System.Collections.Generic.List[double];$e=New-Object System.Collections.Generic.List[double]
+ $mi=New-Object System.Collections.Generic.List[int];$nm=New-Object System.Collections.Generic.List[string]
+ foreach($n in $data.Notes){
+  $m=[int]$n.Measure;$bar=$startBar+$m
+  if($bar -lt 0 -or $bar -gt $maxBar -or $m -ge $mt.Count){continue}
+  $len=[double]$mt[$m];if($len -le 0){$len=4.0}
+  $frac=[math]::Max(0.0,[math]::Min(0.999999,[double]$n.Beat/$len))
+  $t0=(Get-TimelineSecondsAtBar $map ([double]$bar+$frac))+$off
+  $eb=[double]$n.Beat+[double]$n.Dur;$em=$m
+  while($em -lt $mt.Count-1 -and $eb -gt [double]$mt[$em]+1e-9){$eb-=[double]$mt[$em];$em++}
+  $ebar=$startBar+$em;$ef=[math]::Min(1.0,$eb/[math]::Max(0.0001,[double]$mt[$em]))
+  if($ebar -gt $maxBar){$ebar=$maxBar;$ef=1.0}
+  $t1=(Get-TimelineSecondsAtBar $map ([double]$ebar+$ef))+$off
+  $s.Add($t0);$e.Add([math]::Max($t0,$t1));$mi.Add([int]$n.Midi)
+  $nm.Add([string]$script:noteNames[[int]$n.Midi%12]+([string]([math]::Floor([int]$n.Midi/12)-1)))
+ }
+ return [pscustomobject]@{Start=$s.ToArray();End=$e.ToArray();Midi=$mi.ToArray();Name=$nm.ToArray()}
+}
+# Parsed bass notes of the active MusicXML reference (kept until the file, its date or the part changes).
+function Get-WaveRefXmlData($r) {
+ $fi=New-Object IO.FileInfo([string]$r.Path)
+ $key=$fi.FullName+'|'+$fi.Length+'|'+$fi.LastWriteTimeUtc.Ticks+'|'+[string]$r.XmlPart
+ if($script:waveRefXml -and $script:waveRefXml.Key -eq $key){return $script:waveRefXml}
+ $doc=Open-MusicXmlSafe ([string]$r.Path)
+ $parts=@(Read-MusicXmlParts $doc)
+ $p=@($parts | Where-Object {$_.Id -eq [string]$r.XmlPart} | Select-Object -First 1)
+ if($p.Count -eq 0){throw ((T '找不到聲部 ')+[string]$r.XmlPart)}
+ $d=Read-MusicXmlBassNotes $doc ([string]$r.XmlPart)
+ $script:waveRefXml=[pscustomobject]@{Key=$key;Data=$d;PartName=[string]$p[0].Name;Parts=$parts}
+ return $script:waveRefXml
+}
+function Show-WaveRefXml($map) {
+ $r=$script:waveRef
+ $x=Get-WaveRefXmlData $r
+ $pl=Get-XmlBassChartNotes $x.Data ([int]$r.XmlStart) ([double]$r.OffsetMs) $map
+ $script:waveStrip.SetBass([double[]]@(),[float[]]@(),[double[]]@(),[double[]]@(),[double[]]@())
+ $script:waveStrip.SetWave($null,$null,$null,$null,2000.0)
+ $script:waveStrip.SetData([float[]]@(),200.0,0.0)
+ $script:waveStrip.LabelNotes=(T 'Bass（XML）')
+ $script:waveStrip.SourceName=[IO.Path]::GetFileName([string]$r.Path)
+ $script:waveStrip.SetNotes([double[]]$pl.Start,[double[]]$pl.End,[int[]]$pl.Midi,[string[]]$pl.Name)
+ $script:waveStrip.SetLaneStatus('XML')
+ $script:bassShownKey='';$script:waveRefXmlShown=$pl
+ Log ('WAVEREF_XML_SHOWN notes='+$pl.Midi.Length+' part='+[string]$r.XmlPart+' startBar='+$r.XmlStart+' offsetMs='+$r.OffsetMs)
+}
+# Make a file the waveform source of this chart (also used by the recent-files menu).
+function Set-WaveRefSource([string]$path) {
+ if(-not $script:file){Prompt (T '請先開啟 DTX');return}
+ Sync-WaveRefChart
+ $path=[IO.Path]::GetFullPath($path)
+ if(-not [IO.File]::Exists($path)){Prompt ((T '找不到檔案：')+$path);return}
+ $ext=[IO.Path]::GetExtension($path).ToLowerInvariant()
+ $rec=$script:waveRefChart
+ $it=$null;foreach($x in @($rec.Items)){if([string]::Equals([string]$x.Path,$path,[StringComparison]::OrdinalIgnoreCase)){$it=$x;break}}
+ $isNew=-not $it
+ if($isNew){$it=@{Kind='';Play=$true;OffsetMs=0.0;Vol=1.0;Mute=$false;XmlStart=1;XmlPart='';Path=$path}}
+ $name=[IO.Path]::GetFileName($path);$msg=''
+ if($ext -in $script:waveRefXmlExts){
+  try{$doc=Open-MusicXmlSafe $path;$parts=@(Read-MusicXmlParts $doc)}catch{Prompt ((T '讀取 MusicXML 失敗：')+$_.Exception.Message);Log ('WAVEREF_XML_FAILED '+$_.Exception.Message);return}
+  $partId=''
+  if($it.XmlPart -and @($parts | Where-Object {$_.Id -eq [string]$it.XmlPart -and $_.Pitched -gt 0}).Count -gt 0){$partId=[string]$it.XmlPart;$why=(T '上次選的聲部')}
+  else{
+   $sel=Select-XmlBassPart $parts
+   if($sel.Error){Prompt $sel.Error;Log ('WAVEREF_XML_NO_BASS '+$name);return}
+   if($sel.Ask){$partId=Show-XmlPartPicker $parts;if(-not $partId){return};$why=(T '你選的聲部')}else{$partId=[string]$sel.Part.Id;$why=[string]$sel.Why}
+  }
+  $d=Read-MusicXmlBassNotes $doc $partId
+  if(@($d.Notes).Count -eq 0){Prompt (T '這個聲部沒有可以畫的音符。');return}
+  $it.Kind='xml';$it.XmlPart=$partId;$it.Play=$false
+  $pn=[string](@($parts | Where-Object {$_.Id -eq $partId})[0].Name)
+  $msg=((T '波形：{0} 的 Bass 聲部「{1}」，{2} 個音符（{3}）；第 1 小節對到 DTX 小節 {4}，可在「對齊與音量…」調整。') -f $name,$pn,@($d.Notes).Count,$why,[int]$it.XmlStart)
+ }elseif($ext -in $script:waveRefAudioExts){
+  $choice=Show-RefImportChoice $name
+  if(-not $choice){return}
+  $ap=Resolve-RefAudio $path
+  if(-not $ap){Prompt ((T '這個音檔無法解碼：')+$name+"`n"+(T 'OGG、FLAC、M4A 等格式需要 ffmpeg（和 OGG 試聽用的是同一個）。'));return}
+  $it.Kind='audio';$it.Play=($choice -eq 'play')
+  $msg=$(if($it.Play){(T '波形：參考音軌 {0}（和譜面一起播，只在編輯器裡；不會存進譜面）') -f $name}else{(T '波形：{0}（只看波形，不播）') -f $name})
+ }else{Prompt (T '不支援這種檔案。可以選音檔（WAV、MP3、OGG、FLAC、M4A）或 MusicXML（.musicxml、.xml、.mxl）。');return}
+ foreach($x in @($rec.Items)){if([string]::Equals([string]$x.Path,$path,[StringComparison]::OrdinalIgnoreCase)){$rec.Items.Remove($x)}}
+ $rec.Items.Insert(0,$it)
+ while($rec.Items.Count -gt $script:waveRefMaxItems){$rec.Items.RemoveAt($rec.Items.Count-1)}
+ $rec.Active=$true;Save-WaveRefChart
+ $script:waveRef=$it;$script:waveRefAudioPath=$null;$script:waveRefXml=$null;$script:waveRefOffsetUndo.Clear();$script:loopTimelineCache=$null
+ Log ('WAVEREF_SET kind='+$it.Kind+' play='+$it.Play+' file='+$name+' part='+$it.XmlPart)
+ if(-not $script:waveEnabled -and -not (Test-PlaybackEditLocked)){$WaveBox.IsChecked=$true}else{Update-WaveformData}
+ Update-WaveRefDialog
+ $status.Text=$msg
+}
+function Clear-WaveRefSource {
+ Sync-WaveRefChart
+ if($script:waveRefChart){$script:waveRefChart.Active=$false;Save-WaveRefChart}
+ $script:waveRef=$null;$script:waveRefAudioPath=$null;$script:waveRefXml=$null;$script:loopTimelineCache=$null
+ if($script:waveStrip){$script:waveStrip.SetNotes($null,$null,$null,$null);$script:waveStrip.SourceName=''}
+ Log 'WAVEREF_CLEARED'
+ Update-WaveformData;Update-WaveRefDialog
+ $status.Text=(T '波形：改回畫 BGM')
+}
+# The offset of the reference (ms; positive = the reference starts later). Each change can be undone in the dialog.
+function Set-WaveRefOffset([double]$ms,[switch]$NoUndo) {
+ $r=$script:waveRef
+ if(-not $r){return}
+ if(Test-PlaybackEditLocked){$status.Text=(T '播放中不能改位移，請先暫停（F3）。');return}
+ $ms=[math]::Round([math]::Max(-600000.0,[math]::Min(600000.0,$ms)),1)
+ if([math]::Abs($ms-[double]$r.OffsetMs) -lt 0.05){Update-WaveRefDialog;return}
+ if(-not $NoUndo){[void]$script:waveRefOffsetUndo.Add([double]$r.OffsetMs);while($script:waveRefOffsetUndo.Count -gt 50){$script:waveRefOffsetUndo.RemoveAt(0)}}
+ $r.OffsetMs=$ms;$script:loopTimelineCache=$null
+ Save-WaveRefChart
+ Update-WaveRefOffsetView
+ Update-WaveRefDialog
+ $status.Text=((T '參考檔位移：{0} 毫秒') -f $ms.ToString('0.#',[Globalization.CultureInfo]::InvariantCulture))
+}
+# Redraw only what the offset moves (no new analysis).
+function Update-WaveRefOffsetView {
+ if(-not $script:waveEnabled -or -not $script:waveStrip -or -not $script:waveRef){return}
+ $map=Get-DtxTempoMap
+ if($script:waveRef.Kind -eq 'xml'){Show-WaveRefXml $map}else{$script:waveStrip.SetData([float[]]@(),200.0,(Get-RefStartSeconds $map))}
+}
+function Undo-WaveRefOffset {
+ if($script:waveRefOffsetUndo.Count -eq 0){$status.Text=(T '沒有可以復原的位移');return}
+ $v=[double]$script:waveRefOffsetUndo[$script:waveRefOffsetUndo.Count-1];$script:waveRefOffsetUndo.RemoveAt($script:waveRefOffsetUndo.Count-1)
+ Set-WaveRefOffset $v -NoUndo
+}
+# Auto-align: cross-correlate the reference with the BGM (both waveforms from the analysis cache). Shows the result
+# and asks; never applied silently; the old offset can be restored with 復原.
+function Start-WaveRefAutoAlign {
+ $r=$script:waveRef
+ if(-not $r -or $r.Kind -ne 'audio'){Prompt (T '自動對準只適用於音檔參考。');return}
+ if(Test-PlaybackEditLocked){$status.Text=(T '播放中不能改位移，請先暫停（F3）。');return}
+ $src=Get-BgmWaveSource
+ if(-not $src){Prompt (T '這份譜面沒有可用的 BGM，沒辦法自動對準。');return}
+ $ap=$script:waveRefAudioPath;if(-not $ap){$ap=Resolve-RefAudio ([string]$r.Path);$script:waveRefAudioPath=$ap}
+ if(-not $ap){Prompt (T '參考檔無法解碼。');return}
+ $script:waveRefAlignJob=@{Ref=$ap;Bgm=[string]$src.Path;RefJob=$null;BgmJob=$null;Task=$null;Started=[DateTime]::UtcNow}
+ Set-WaveRefDialogText 'AutoText' (T '對準中…（先分析兩個檔案）')
+ if(-not $script:waveRefAlignTimer){
+  $script:waveRefAlignTimer=New-Object System.Windows.Threading.DispatcherTimer
+  $script:waveRefAlignTimer.Interval=[TimeSpan]::FromMilliseconds(200)
+  $script:waveRefAlignTimer.Add_Tick({try{Step-WaveRefAutoAlign}catch{$script:waveRefAlignTimer.Stop();$script:waveRefAlignJob=$null;Log ('WAVEREF_ALIGN_FAILED '+$_.Exception.Message);Set-WaveRefDialogText 'AutoText' ((T '自動對準失敗：')+$_.Exception.Message)}})
+ }
+ $script:waveRefAlignTimer.Start()
+}
+function Get-WaveLevelsFor([string]$path,$job) {
+ $hit=[DtxBassAnalysis]::Cached($path)
+ if($hit -and $hit.Wave){return @{Wave=$hit.Wave;Job=$job}}
+ if(-not $job){$job=[DtxBassAnalysis]::Start($path)}
+ if($job.Done){if($job.Error){throw $job.Error};if($job.Result -and $job.Result.Wave){return @{Wave=$job.Result.Wave;Job=$job}}}
+ return @{Wave=$null;Job=$job}
+}
+function Step-WaveRefAutoAlign {
+ $j=$script:waveRefAlignJob
+ if(-not $j){$script:waveRefAlignTimer.Stop();return}
+ if(([DateTime]::UtcNow-$j.Started).TotalSeconds -gt 120){throw (T '等太久了（超過 2 分鐘）')}
+ if(-not $j.Task){
+  $a=Get-WaveLevelsFor $j.Ref $j.RefJob;$j.RefJob=$a.Job
+  $b=Get-WaveLevelsFor $j.Bgm $j.BgmJob;$j.BgmJob=$b.Job
+  if(-not $a.Wave -or -not $b.Wave){return}
+  $j.Task=[DtxWaveAlign]::AlignAsync($a.Wave,$b.Wave,30.0)
+  Set-WaveRefDialogText 'AutoText' (T '對準中…（比對兩個波形）')
+  return
+ }
+ if(-not $j.Task.IsCompleted){return}
+ $script:waveRefAlignTimer.Stop();$script:waveRefAlignJob=$null
+ if($j.Task.IsFaulted){throw $j.Task.Exception.InnerException}
+ $res=$j.Task.Result
+ $r=$script:waveRef;if(-not $r){return}
+ $newMs=[math]::Round($res.Lag*1000.0,1);$inv=[Globalization.CultureInfo]::InvariantCulture
+ Log ('WAVEREF_ALIGN lagMs='+$newMs+' score='+[math]::Round($res.Score,3)+' ratio='+[math]::Round($res.Ratio,2)+' reliable='+$res.Reliable+' reason='+$res.Reason)
+ if(-not $res.Reliable){
+  $why=switch([string]$res.Reason){'weak'{(T '兩個檔案的節奏不太像')}'ambiguous'{(T '有好幾個位置都差不多像（例如重複的段落）')}'edge'{(T '差距超過 30 秒')}default{[string]$res.Reason}}
+  $m=((T '沒辦法可靠地自動對準：{0}。最接近的位置是 {1} 毫秒，但不一定對，所以不套用。請用位移按鈕或 Alt＋拖曳自己對。') -f $why,$newMs.ToString('0.#',$inv))
+  Set-WaveRefDialogText 'AutoText' $m;Prompt $m;return
+ }
+ $m=((T '自動對準結果：位移 {0} 毫秒（目前 {1} 毫秒；相似度 {2}）。要套用嗎？套用後可按「復原」改回來。') -f $newMs.ToString('0.#',$inv),([double]$r.OffsetMs).ToString('0.#',$inv),([math]::Round($res.Score,2)).ToString('0.##',$inv))
+ if((Confirm-WaveRefAlign $m)){Set-WaveRefOffset $newMs;Set-WaveRefDialogText 'AutoText' ((T '已套用自動對準：{0} 毫秒') -f $newMs.ToString('0.#',$inv))}
+ else{Set-WaveRefDialogText 'AutoText' ((T '沒有套用（結果是 {0} 毫秒）') -f $newMs.ToString('0.#',$inv))}
+}
+function Confirm-WaveRefAlign([string]$m){return ([System.Windows.MessageBox]::Show($m,(T '自動對準 BGM'),'YesNo','Question') -eq 'Yes')}
+# Reference track volume / mute and the BGM volume: editor playback only, applied live while playing.
+function Set-WaveRefVolume([string]$what,$value) {
+ $rec=$script:waveRefChart;$r=$script:waveRef
+ switch($what){
+  'RefVol'{if($r){$r.Vol=[math]::Max(0.0,[math]::Min(1.5,[double]$value))}}
+  'RefMute'{if($r){$r.Mute=[bool]$value}}
+  'Play'{if($r -and $r.Kind -eq 'audio'){$r.Play=[bool]$value;$script:loopTimelineCache=$null}}
+  'BgmVol'{if($rec){$rec.BgmVol=[math]::Max(0.0,[math]::Min(1.5,[double]$value))}}
+ }
+ Save-WaveRefChart
+ Update-RefMuteBox
+ $e=$script:playbackEngine
+ if($e){try{
+  if($r){$e.RefGain=[float]$r.Vol;$e.RefMuted=[bool]$r.Mute}
+  if($rec){$e.BgmGain=[float]$rec.BgmVol}
+ }catch{Log ('WAVEREF_LIVE_VOLUME_FAILED '+$_.Exception.Message)}}
+}
+function Set-WaveRefXmlStart([int]$bar) {
+ $r=$script:waveRef;if(-not $r -or $r.Kind -ne 'xml'){return}
+ if($bar -lt 0 -or $bar -gt 999){Prompt (T '小節請輸入 0～999 的整數。');return}
+ $r.XmlStart=$bar;Save-WaveRefChart;Update-WaveRefOffsetView;Update-WaveRefDialog
+}
+function Select-WaveRefXmlPart {
+ $r=$script:waveRef;if(-not $r -or $r.Kind -ne 'xml'){return}
+ $doc=Open-MusicXmlSafe ([string]$r.Path);$parts=@(Read-MusicXmlParts $doc)
+ $p=Show-XmlPartPicker $parts;if(-not $p){return}
+ $r.XmlPart=$p;$script:waveRefXml=$null;Save-WaveRefChart;Update-WaveRefOffsetView;Update-WaveRefDialog
+}
+# ---- the 對齊與音量 window (stays open while you play; every change is applied and remembered at once)
+function Set-WaveRefDialogText([string]$name,[string]$text){if($script:waveRefUi -and $script:waveRefUi[$name]){$script:waveRefUi[$name].Text=$text}}
+function Show-WaveRefDialog {
+ if(-not $script:file){Prompt (T '請先開啟 DTX');return}
+ Sync-WaveRefChart
+ if($script:waveRefWin){try{$script:waveRefWin.Activate();return}catch{$script:waveRefWin=$null}}
+ $xaml=@'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="波形來源：對齊與音量" Width="500" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#10172B" Foreground="#E9EEFF" FontFamily="Microsoft JhengHei UI" ShowInTaskbar="False">
+ <StackPanel Margin="14">
+  <TextBlock x:Name="SrcText" TextWrapping="Wrap" Foreground="#8BE8F5" FontWeight="SemiBold"/>
+  <Border Margin="0,10,0,0" Background="#171E35" CornerRadius="6" Padding="10" BorderBrush="#344368" BorderThickness="1">
+   <StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <TextBlock Text="位移（毫秒）" VerticalAlignment="Center" Width="92"/>
+     <TextBox x:Name="OffBox" Width="80" Padding="3" ToolTip="正數＝參考檔晚一點開始；輸入後按 Enter"/>
+     <Button x:Name="M10Btn" Content="−10" Width="38" Margin="6,0,0,0"/><Button x:Name="M1Btn" Content="−1" Width="34" Margin="2,0,0,0"/>
+     <Button x:Name="P1Btn" Content="+1" Width="34" Margin="2,0,0,0"/><Button x:Name="P10Btn" Content="+10" Width="38" Margin="2,0,0,0"/>
+     <Button x:Name="ZeroBtn" Content="歸零" Padding="8,0" Margin="6,0,0,0" ToolTip="回到和 BGM 同一個起點"/>
+    </StackPanel>
+    <TextBlock Margin="0,4,0,0" FontSize="11" Foreground="#9FB0D8" TextWrapping="Wrap" Text="0 ＝ 和 BGM Note 同一個起點（沒有 BGM 時是譜面開頭）。也可以在波形上按住 Alt 拖曳。聲音和波形用同一個位移。"/>
+    <StackPanel x:Name="AutoRow" Orientation="Horizontal" Margin="0,8,0,0">
+     <Button x:Name="AutoBtn" Content="🎯 自動對準 BGM" Padding="10,4" Background="#5040A2" Foreground="White" ToolTip="比對參考檔和 BGM 的節奏，找出位移；會先問你才套用"/>
+     <Button x:Name="UndoBtn" Content="↶ 復原上一次位移" Padding="10,4" Margin="6,0,0,0"/>
+    </StackPanel>
+    <TextBlock x:Name="AutoText" Margin="0,4,0,0" FontSize="11" Foreground="#FFD27A" TextWrapping="Wrap"/>
+    <StackPanel x:Name="XmlRow" Orientation="Horizontal" Margin="0,8,0,0">
+     <TextBlock Text="XML 第 1 小節放在 DTX 小節" VerticalAlignment="Center"/>
+     <TextBox x:Name="StartBox" Width="56" Padding="3" Margin="6,0,0,0" ToolTip="和「匯入 XML」的同一個設定；輸入後按 Enter"/>
+     <Button x:Name="PartBtn" Content="換聲部…" Padding="10,2" Margin="8,0,0,0"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Margin="0,10,0,0" Background="#171E35" CornerRadius="6" Padding="10" BorderBrush="#344368" BorderThickness="1">
+   <StackPanel>
+    <CheckBox x:Name="PlayBox" Foreground="#E9EEFF" Content="試聽時一起播參考音軌"/>
+    <StackPanel Orientation="Horizontal" Margin="0,6,0,0"><TextBlock Text="參考音軌音量" Width="92" VerticalAlignment="Center"/><Slider x:Name="RefVol" Width="200" Minimum="0" Maximum="150" IsSnapToTickEnabled="True" TickFrequency="5"/><TextBlock x:Name="RefVolText" Width="44" Margin="6,0,0,0" VerticalAlignment="Center"/><CheckBox x:Name="RefMute" Foreground="#E9EEFF" VerticalAlignment="Center" Content="靜音"/></StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,6,0,0"><TextBlock Text="BGM 音量" Width="92" VerticalAlignment="Center"/><Slider x:Name="BgmVol" Width="200" Minimum="0" Maximum="150" IsSnapToTickEnabled="True" TickFrequency="5"/><TextBlock x:Name="BgmVolText" Width="44" Margin="6,0,0,0" VerticalAlignment="Center"/></StackPanel>
+    <TextBlock Margin="0,6,0,0" FontSize="11" Foreground="#9FB0D8" TextWrapping="Wrap" Text="音量只影響編輯器裡的試聽，播放中也會立刻生效；不會寫進譜面，遊戲和預覽不受影響。"/>
+   </StackPanel>
+  </Border>
+  <TextBlock Margin="0,8,0,0" FontSize="11" Foreground="#9FB0D8" TextWrapping="Wrap" Text="這些設定只記在這台電腦的編輯器裡（每份譜面各自記住），不會存進 .dtx 或歌曲資料夾。"/>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0"><Button x:Name="CloseBtn" IsCancel="True" Content="關閉" Padding="18,6" Background="#4A5570" Foreground="White"/></StackPanel>
+ </StackPanel>
+</Window>
+'@
+ $win=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
+ try{$win.Owner=$window}catch{}
+ $ui=@{};foreach($n in 'SrcText','OffBox','M10Btn','M1Btn','P1Btn','P10Btn','ZeroBtn','AutoRow','AutoBtn','UndoBtn','AutoText','XmlRow','StartBox','PartBtn','PlayBox','RefVol','RefVolText','RefMute','BgmVol','BgmVolText','CloseBtn'){$ui[$n]=$win.FindName($n)}
+ $script:waveRefWin=$win;$script:waveRefUi=$ui;$script:waveRefUiBusy=$false
+ $ui.OffBox.Add_KeyDown({param($s,$e) if($e.Key -eq [System.Windows.Input.Key]::Enter){UiSafe {$v=ConvertTo-WaveRefNumber ([string]$script:waveRefUi.OffBox.Text) ([double]::NaN);if([double]::IsNaN($v)){Prompt (T '位移請輸入數字（毫秒）。')}else{Set-WaveRefOffset $v}}}})
+ foreach($b in @(@('M10Btn',-10),@('M1Btn',-1),@('P1Btn',1),@('P10Btn',10))){$ui[$b[0]].Tag=$b[1];$ui[$b[0]].Add_Click({param($s,$e) UiSafe {if($script:waveRef){Set-WaveRefOffset ([double]$script:waveRef.OffsetMs+[double]$s.Tag)}}})}
+ $ui.ZeroBtn.Add_Click({UiSafe {Set-WaveRefOffset 0}})
+ $ui.AutoBtn.Add_Click({UiSafe {Start-WaveRefAutoAlign}})
+ $ui.UndoBtn.Add_Click({UiSafe {Undo-WaveRefOffset}})
+ $ui.StartBox.Add_KeyDown({param($s,$e) if($e.Key -eq [System.Windows.Input.Key]::Enter){UiSafe {$v=0;if([int]::TryParse(([string]$script:waveRefUi.StartBox.Text).Trim(),[ref]$v)){Set-WaveRefXmlStart $v}else{Prompt (T '小節請輸入 0～999 的整數。')}}}})
+ $ui.PartBtn.Add_Click({UiSafe {Select-WaveRefXmlPart}})
+ $ui.PlayBox.Add_Click({UiSafe {Set-WaveRefVolume 'Play' ([bool]$script:waveRefUi.PlayBox.IsChecked);Update-WaveRefDialog}})
+ $ui.RefMute.Add_Click({UiSafe {Set-WaveRefVolume 'RefMute' ([bool]$script:waveRefUi.RefMute.IsChecked)}})
+ $ui.RefVol.Add_ValueChanged({if($script:waveRefUiBusy){return};UiSafe {Set-WaveRefVolume 'RefVol' ([double]$script:waveRefUi.RefVol.Value/100.0);$script:waveRefUi.RefVolText.Text=([string][int]$script:waveRefUi.RefVol.Value)+' %'}})
+ $ui.BgmVol.Add_ValueChanged({if($script:waveRefUiBusy){return};UiSafe {Set-WaveRefVolume 'BgmVol' ([double]$script:waveRefUi.BgmVol.Value/100.0);$script:waveRefUi.BgmVolText.Text=([string][int]$script:waveRefUi.BgmVol.Value)+' %'}})
+ $ui.CloseBtn.Add_Click({$script:waveRefWin.Close()})
+ $win.Add_Closed({$script:waveRefWin=$null;$script:waveRefUi=$null})
+ Update-WaveRefDialog
+ $win.Show()
+}
+# Toolbar 「參考靜音」: shown only while an audio reference plays along; same setting as the mute in 「對齊與音量…」.
+function Update-RefMuteBox {
+ $b=Get-Variable -Scope Script -Name RefMuteBox -ValueOnly -ErrorAction SilentlyContinue;if(-not $b){return}
+ $r=$script:waveRef;$show=[bool]($r -and $r.Kind -eq 'audio' -and $r.Play)
+ $script:refMuteBoxBusy=$true
+ try{$b.Visibility=$(if($show){'Visible'}else{'Collapsed'});$b.IsChecked=[bool]($show -and $r.Mute)}finally{$script:refMuteBoxBusy=$false}
+}
+function Set-RefMuteFromToolbar([bool]$on) {
+ if($script:refMuteBoxBusy -or -not $script:waveRef){return}
+ Set-WaveRefVolume 'RefMute' $on
+ Update-WaveRefDialog
+ Log $(if($on){'REF_MUTE_ON'}else{'REF_MUTE_OFF'})
+ $status.Text=$(if($on){(T '參考音軌已靜音（只影響試聽，不改譜面）')}else{(T '參考音軌恢復播放')})
+}
+function Update-WaveRefDialog {
+ Update-RefMuteBox
+ $ui=$script:waveRefUi;if(-not $ui){return}
+ $script:waveRefUiBusy=$true
+ try{
+  $r=$script:waveRef;$rec=$script:waveRefChart;$inv=[Globalization.CultureInfo]::InvariantCulture
+  $ui.SrcText.Text=$(if($r){(T '目前波形：')+[IO.Path]::GetFileName([string]$r.Path)+$(if($r.Kind -eq 'xml'){(T '（MusicXML 的 Bass）')}else{''})}else{(T '目前波形：BGM（譜面的背景音樂）。要對齊或調音量，先從 ▾ 選單選一個參考檔。')})
+  $has=[bool]$r
+  foreach($n in 'OffBox','M10Btn','M1Btn','P1Btn','P10Btn','ZeroBtn','UndoBtn'){$ui[$n].IsEnabled=$has}
+  $ui.OffBox.Text=$(if($r){([double]$r.OffsetMs).ToString('0.#',$inv)}else{''})
+  $isAudio=($r -and $r.Kind -eq 'audio');$isXml=($r -and $r.Kind -eq 'xml')
+  $ui.AutoBtn.IsEnabled=$isAudio
+  $ui.XmlRow.Visibility=$(if($isXml){'Visible'}else{'Collapsed'})
+  if($isXml){$ui.StartBox.Text=[string][int]$r.XmlStart}
+  $ui.PlayBox.IsEnabled=$isAudio;$ui.PlayBox.IsChecked=[bool]($isAudio -and $r.Play)
+  $ui.RefVol.IsEnabled=$isAudio;$ui.RefMute.IsEnabled=$isAudio
+  $ui.RefVol.Value=$(if($r){[double]$r.Vol*100}else{100});$ui.RefVolText.Text=([string][int]$ui.RefVol.Value)+' %'
+  $ui.RefMute.IsChecked=[bool]($r -and $r.Mute)
+  $ui.BgmVol.Value=$(if($rec){[double]$rec.BgmVol*100}else{100});$ui.BgmVolText.Text=([string][int]$ui.BgmVol.Value)+' %'
+ }finally{$script:waveRefUiBusy=$false}
+}
+# Alt + drag on the waveform moves the reference (whole milliseconds; released = remembered, one undo step).
+function Start-WaveRefDrag($e) {
+ if(-not $script:waveRef -or -not $script:waveStrip -or -not $script:waveEnabled){return $false}
+ if(([System.Windows.Input.Keyboard]::Modifiers -band [System.Windows.Input.ModifierKeys]::Alt) -eq 0){return $false}
+ if(Test-PlaybackEditLocked){$status.Text=(T '播放中不能改位移，請先暫停（F3）。');return $true}
+ $y=$e.GetPosition($WaveHost).Y
+ $map=Get-DtxTempoMap
+ $script:waveRefDrag=@{Y0=$y;Off0=[double]$script:waveRef.OffsetMs;Map=$map}
+ [void]$WaveHost.CaptureMouse()
+ return $true
+}
+function Move-WaveRefDrag($e) {
+ $d=$script:waveRefDrag;if(-not $d){return}
+ $y=$e.GetPosition($WaveHost).Y
+ # dragging down = later; pixels -> seconds at the drag position (bar height and tempo there)
+ $h=[double]$WaveHost.ActualHeight
+ $b0=Get-StripBarAtY $d.Y0 $h;$b1=Get-StripBarAtY $y $h
+ $s0=Get-TimelineSecondsAtBar $d.Map ([math]::Max(0.0,$b0));$s1=Get-TimelineSecondsAtBar $d.Map ([math]::Max(0.0,$b1))
+ $ms=[math]::Round($d.Off0+($s0-$s1)*1000.0)
+ $script:waveRef.OffsetMs=[math]::Max(-600000.0,[math]::Min(600000.0,$ms))
+ Update-WaveRefOffsetView
+ $status.Text=((T '參考檔位移：{0} 毫秒') -f ([double]$script:waveRef.OffsetMs).ToString('0.#',[Globalization.CultureInfo]::InvariantCulture))
+}
+function Stop-WaveRefDrag {
+ $d=$script:waveRefDrag;if(-not $d){return}
+ $script:waveRefDrag=$null
+ try{$WaveHost.ReleaseMouseCapture()}catch{}
+ if($script:waveRef -and [math]::Abs([double]$script:waveRef.OffsetMs-$d.Off0) -ge 0.5){[void]$script:waveRefOffsetUndo.Add($d.Off0);$script:loopTimelineCache=$null;Save-WaveRefChart;Log ('WAVEREF_DRAG offsetMs='+$script:waveRef.OffsetMs)}
+ Update-WaveRefDialog
+}
+function Get-StripBarAtY([double]$y,[double]$h) {
+ $judgeY=[math]::Max(12.0,$h-24.0)
+ return [double](Get-ViewOriginBar)+($judgeY-$y)/[double]$script:barHeight
+}
+# 把這個檔案設為 BGM: an explicit action (asks first). The file is copied into the song folder only when saving, never over
+# another file (a different file with the same name gets a new name now); the old BGM file stays; one Ctrl+Z.
+# The current offset becomes the BGM Note position + #BGMADJUST so the music stays where it is now.
+function Set-WaveRefAsBgm {
+ $r=$script:waveRef
+ if(-not $r -or $r.Kind -ne 'audio'){Prompt (T '請先選一個音檔當參考。');return}
+ if(Test-PlaybackEditLocked){Prompt (T '播放中不能換 BGM，請先暫停（F3）。');return}
+ $src=[string]$r.Path;$name=[IO.Path]::GetFileName($src)
+ if(-not [IO.File]::Exists($src)){Prompt ((T '找不到檔案：')+$src);return}
+ $ext=[IO.Path]::GetExtension($src).ToLowerInvariant()
+ if($ext -notin @('.wav','.ogg')){Prompt ((T 'BGM 只能用 WAV 或 OGG（遊戲的限制），這個檔是 {0}。請先轉成 WAV 或 OGG，再選它當參考並設為 BGM。') -f $ext.TrimStart('.').ToUpperInvariant());return}
+ if($script:bgmRefLocked){Prompt (T 'BGM 已鎖定，請先解除鎖定');return}
+ $map=Get-DtxTempoMap
+ $refStart=Get-RefStartSeconds $map
+ $notes=@($script:events | Where-Object {[string]$_.Channel -eq '01'})
+ $active=Get-ActiveBgmId
+ $bar=1;if($notes.Count -gt 0){$bar=[int](($notes | ForEach-Object {[int]$_.Bar} | Measure-Object -Minimum).Minimum)}elseif(-not $active){$bar=0}
+ $barSec=Get-TimelineSecondsAtBar $map ([double]$bar)
+ # a BGM cannot start before the chart: then it starts at 0 s and everything in it is heard that much later (said clearly)
+ $lost=''
+ if($refStart -lt 0){$lost=((T '注意：參考檔現在要從譜面開頭之前 {0} 毫秒開始才對得上，BGM 沒辦法比譜面早開始。設為 BGM 後它會從譜面開頭開始播，整首會比現在晚 {0} 毫秒。想保持對齊，請先用「音檔剪裁」把這個檔的開頭剪掉 {0} 毫秒，再設為 BGM。') -f ([math]::Round(-$refStart*1000)))}
+ $adj=[math]::Round(([math]::Max(0.0,$refStart)-$barSec)*1000.0/$script:bgmAdjustSign)
+ # the song folder copy: never over another file
+ $dir=[IO.Path]::GetDirectoryName([IO.Path]::GetFullPath([string]$script:file))
+ $use=$src;$rename=''
+ if(-not $src.StartsWith($dir+'\',[StringComparison]::OrdinalIgnoreCase)){
+  $target=Join-Path $dir $name
+  if([IO.File]::Exists($target) -and -not (Test-SameFileContent $target $src)){
+   $base=[IO.Path]::GetFileNameWithoutExtension($name);$k=2
+   do{$target=Join-Path $dir ('{0} ({1}){2}' -f $base,$k,$ext);$k++}while([IO.File]::Exists($target) -and -not (Test-SameFileContent $target $src))
+   $rename=[IO.Path]::GetFileName($target)
+  }
+ }
+ $old=$(if($active){'WAV'+$active+'：'+[string]$script:sounds[[string]$active]}else{(T '（目前沒有 BGM）')})
+ $m=((T '要把「{0}」設為這份譜面的 BGM 嗎？') -f $name)+"`n`n"+(T '・會取代：')+$old+(T '（舊的檔案留在清單和資料夾裡，不會刪除）')+"`n"+$(if($lost){((T '・BGM Note 放在第 {0} 小節，#BGMADJUST 設為 {1}（沒辦法完全保持對齊，見下方注意）。') -f $bar,[int]$adj)}else{((T '・BGM Note 放在第 {0} 小節，#BGMADJUST 設為 {1}，讓音樂維持在現在對齊的位置。') -f $bar,[int]$adj)})+"`n"+$(if($rename){((T '・歌曲資料夾已經有另一個同名檔案，這個檔會存成「{0}」，不會覆蓋。') -f $rename)}else{(T '・存檔時才複製到歌曲資料夾，不會覆蓋任何檔案。')})+$(if($lost){"`n`n"+$lost}else{''})+"`n`n"+(T '之後這個檔就是 BGM（會存進譜面，遊戲也會播），不再當參考音軌。可用 Ctrl+Z 一次復原。')
+ if(-not (Confirm-WaveRefAsBgm $m)){return}
+ if($rename){$target=Join-Path $dir $rename;[IO.File]::Copy($src,$target,$false);$use=$target;Log ('WAVEREF_BGM_COPY_RENAMED '+$rename)}
+ $ok=Set-BgmSource $use $bar ([double]$adj) (T '參考檔設為 BGM') $false
+ if(-not $ok){return}
+ Clear-WaveRefSource
+ $status.Text=((T '已把 {0} 設為 BGM（第 {1} 小節，#BGMADJUST {2}）；可用 Ctrl+Z 復原。') -f [IO.Path]::GetFileName($use),$bar,[int]$adj)
+ Log ('WAVEREF_SET_AS_BGM file='+[IO.Path]::GetFileName($use)+' bar='+$bar+' adj='+$adj)
+}
+function Confirm-WaveRefAsBgm([string]$m){return ([System.Windows.MessageBox]::Show($m,(T '設為 BGM｜確認'),'YesNo','Warning') -eq 'Yes')}
+function Test-SameFileContent([string]$a,[string]$b) {
+ $fa=New-Object IO.FileInfo($a);$fb=New-Object IO.FileInfo($b)
+ if($fa.Length -ne $fb.Length){return $false}
+ $sha=[System.Security.Cryptography.SHA256]::Create()
+ try{
+  $sa=[IO.File]::OpenRead($a);try{$ha=[BitConverter]::ToString($sha.ComputeHash($sa))}finally{$sa.Dispose()}
+  $sb=[IO.File]::OpenRead($b);try{$hb=[BitConverter]::ToString($sha.ComputeHash($sb))}finally{$sb.Dispose()}
+ }finally{$sha.Dispose()}
+ return $ha -eq $hb
+}
+# Save As: the waveform settings follow the chart to its new name (unless that name already has its own).
+function Copy-WaveRefToSavedChart {
+ $rec=$script:waveRefChart;$new=Get-WaveRefKey
+ if(-not $rec -or -not $new -or $new -eq $script:waveRefKey){return}
+ if($null -eq $script:waveRefStore){Read-WaveRefStore}
+ if($script:waveRefStore.Contains($new)){return}
+ $rec.Key=$new;$script:waveRefKey=$new;Save-WaveRefChart
+}
+# The reference track for playback (editor only): one streamed voice at the reference start, $null when off.
+function Get-WaveRefPlaybackEvent($map) {
+ Sync-WaveRefChart
+ $r=$script:waveRef
+ if(-not $r -or $r.Kind -ne 'audio' -or -not $r.Play){return $null}
+ $ap=$script:waveRefAudioPath;if(-not $ap -or -not [IO.File]::Exists($ap)){$ap=Resolve-RefAudio ([string]$r.Path);$script:waveRefAudioPath=$ap}
+ if(-not $ap){Log 'WAVEREF_PLAYBACK_NO_FILE';return $null}
+ $ev=New-Object DtxPlaybackEvent
+ $ev.Seconds=[double](Get-RefStartSeconds $map);$ev.Path=$ap;$ev.Gain=[float]1.0;$ev.Bgm=$false;$ev.Reference=$true
+ return $ev
+}
+Read-WaveViewSetting
 # ---- v0.7.0 BGM trim: cut the head / tail of the BGM file and save a NEW file (never overwrites, never edits the chart).
 function Test-TrimRange([double]$start,[double]$end,[double]$duration) {
  if($start -lt 0){return (T '起點不可小於 0。')}
@@ -6977,7 +8775,7 @@ function Invoke-TrimFinish {
  $defaultOut=Get-TrimOutputPath ([string]$src.Original)
  if($ext.ToLowerInvariant() -notin @('.wav','.ogg')){$defaultOut=[IO.Path]::ChangeExtension($defaultOut,'.wav')}
  $dlg.InitialDirectory=[IO.Path]::GetDirectoryName($defaultOut);$dlg.FileName=[IO.Path]::GetFileName($defaultOut)
- if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
  $out=[IO.Path]::GetFullPath($dlg.FileName)
  $ro=Get-TrimOutNow
  $script:trWin.Cursor=[System.Windows.Input.Cursors]::Wait
@@ -7700,7 +9498,7 @@ function Invoke-ArrFinish {
  $dir=[IO.Path]::GetDirectoryName($orig);$stem=[IO.Path]::GetFileNameWithoutExtension($orig);$name=$stem+'_edit'+$ext
  for($i=2;[IO.File]::Exists([IO.Path]::Combine($dir,$name)) -and $i -lt 100;$i++){$name=$stem+'_edit'+$i+$ext}
  $dlg.InitialDirectory=$dir;$dlg.FileName=$name
- if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
  $out=[IO.Path]::GetFullPath($dlg.FileName)
  $srcA=New-ArrSource $a.Audio $a.Layout (Get-ArrFadeMs) $a.Env
  $a.Win.Cursor=[System.Windows.Input.Cursors]::Wait
@@ -8064,7 +9862,7 @@ function Save-ArrAudioOnly {
  $dlg=New-Object System.Windows.Forms.SaveFileDialog;$dlg.Title=(T '輸出剪好的音檔（新檔）')
  $dlg.Filter=$(if($ext -eq '.ogg'){'OGG (*.ogg)|*.ogg|WAV (*.wav)|*.wav'}else{'WAV (*.wav)|*.wav|OGG (*.ogg)|*.ogg'})
  $dir=[IO.Path]::GetDirectoryName($orig);$dlg.InitialDirectory=$dir;$dlg.FileName=(Get-ArrFreeName $dir $orig $ext)
- if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
  $out=[IO.Path]::GetFullPath($dlg.FileName)
  if(Test-ArrFileInUse $out){[System.Windows.MessageBox]::Show((T '目前的譜面正在使用這個檔案，請換一個檔名。'),(T '音檔剪裁'),'OK','Warning')|Out-Null;return}
  $warn=Export-ArrResult $out
@@ -8078,7 +9876,7 @@ function New-ArrDtx {
  $dlg.Filter=(T 'DTX 譜面 (*.dtx)|*.dtx');$dlg.DefaultExt='dtx';$dlg.AddExtension=$true;$dlg.OverwritePrompt=$true
  $dlg.FileName=[IO.Path]::GetFileNameWithoutExtension($orig)+'.dtx'
  if(-not (Set-DialogProjectDir $dlg)){$dlg.InitialDirectory=[IO.Path]::GetDirectoryName($orig);$dlg.RestoreDirectory=$true}
- if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
  $path=[IO.Path]::GetFullPath($dlg.FileName)
  if([IO.File]::Exists($path)){[System.Windows.MessageBox]::Show((T '選擇的檔案已存在。為避免覆蓋原譜面，請使用不同檔名。'),(T '音檔剪裁'),'OK','Warning')|Out-Null;return}
  $dir=[IO.Path]::GetDirectoryName($path);$name=Get-ArrFreeName $dir $orig (Get-ArrExportExt $orig)
@@ -8124,7 +9922,7 @@ function New-ArrChartLines($grid,[double]$from,[double]$to,[int]$meter,[double]$
  $last=$n0+$bars.Count-2;if($last -gt 999){throw (T '超過 999 小節，DTX 放不下。')}
  $fmt={param([double]$v)$v.ToString('0.######',$inv)}
  $out=New-Object System.Collections.ArrayList
- foreach($l in ('#TITLE: '+$title),'#ARTIST: ',('#BPM: '+(& $fmt $bpm0)),'#DLEVEL: 1',('#WAVZZ: '+$bgm)){[void]$out.Add($l)}
+ foreach($l in $script:editorCreatorLine,'',('#TITLE: '+$title),'#ARTIST: ',('#BPM: '+(& $fmt $bpm0)),'#DLEVEL: 1','',('#WAVZZ: '+$bgm)){[void]$out.Add($l)}
  $ids=@{};$k='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
  for($i=1;$i -lt $chg.Count;$i++){$key=(& $fmt $chg[$i].Bpm);if(-not $ids.ContainsKey($key)){$n=$ids.Count+1;if($n -gt 1295){throw (T '變速太多，DTX 放不下。')};$ids[$key]=[string]$k[[int][math]::Floor($n/36)]+[string]$k[$n%36];[void]$out.Add('#BPM'+$ids[$key]+': '+$key)}}
  $ratio=1.0;$c=1
@@ -8213,7 +10011,7 @@ function Confirm-ArrRef($r) {
 function Select-ArrFile([string]$title,[string]$near) {
  $dlg=New-Object System.Windows.Forms.OpenFileDialog;$dlg.Title=$title;$dlg.Filter=(T '音檔')+' (*.ogg;*.wav;*.mp3)|*.ogg;*.wav;*.mp3'
  if($near){$dlg.InitialDirectory=[IO.Path]::GetDirectoryName($near)}else{$null=Set-DialogProjectDir $dlg}
- if($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK){return [string]$dlg.FileName};return ''
+ if($dlg.ShowDialog((Get-FormsOwner)) -eq [System.Windows.Forms.DialogResult]::OK){return [string]$dlg.FileName};return ''
 }
 # Small window: the BGM without drums and the full song (only used to find the beats). Returns @(bgm,full) or nothing.
 function Show-ArrDrumlessDialog([string]$bgm) {
@@ -8319,16 +10117,21 @@ function Set-ChartLastBar([int]$k) {
 function Get-HitNote($pt){
  $cell=Get-CellFromPoint $pt
  if(-not $cell -or $pt.X -lt 54){return $null}
- $cw=([double]$Chart.ActualWidth-54)/11.0
+ $cw=([double]$Chart.ActualWidth-54)/[double]$script:laneCount
  $lane=$cell.Lane
  $ch=$script:channels[$lane]
  $nw=[math]::Max(12.0,$cw*0.66)
  $localX=$pt.X-54-$lane*$cw
  if($localX -lt (($cw-$nw)/2) -or $localX -gt (($cw+$nw)/2)){return $null}
+ $cyPairs=Get-CyRdPairs
  foreach($n in $script:events){
   if($n.Bar -ne $cell.Bar -or (Get-LaneIndex ([string]$n.Channel)) -ne $lane){continue}
   $y=Get-NoteVisualY $n
-  if($pt.Y -ge $y-1 -and $pt.Y -le $y+$script:noteHeight+1){return $n}
+  if($pt.Y -ge $y-1 -and $pt.Y -le $y+$script:noteHeight+1){
+   $hf=Get-CyRdHalf $n $cyPairs
+   if($hf){$sp=Get-NoteSpan $cw $nw $hf;if($localX -lt $sp[0] -or $localX -gt $sp[1]){continue}}
+   return $n
+  }
  }
  return $null
 }
@@ -8337,11 +10140,13 @@ function Select-InRectangle($a,$b){
  if(-not $a -or -not $b){return}
  $x1=[math]::Min([double]$a.X,[double]$b.X);$x2=[math]::Max([double]$a.X,[double]$b.X)
  $y1=[math]::Min([double]$a.Y,[double]$b.Y);$y2=[math]::Max([double]$a.Y,[double]$b.Y)
- $cw=([double]$Chart.ActualWidth-54)/11.0
+ $cw=([double]$Chart.ActualWidth-54)/[double]$script:laneCount
+ $cyPairs=Get-CyRdPairs
  foreach($n in $script:events){
   $lane=(Get-LaneIndex ([string]$n.Channel))
   if($lane -lt 0){continue}
   $cx=54+($lane+0.5)*$cw
+  $hf=Get-CyRdHalf $n $cyPairs;if($hf -eq 1){$cx-=$cw/4.0}elseif($hf -eq 2){$cx+=$cw/4.0}
   # Evaluate the function result first. PowerShell otherwise treats `$n + ...` as a command argument,
   # attempting to convert a Note object into Int32 and throwing OverflowException.
   $cy=([double](Get-NoteVisualY $n))+([double]$script:noteHeight/2.0)
@@ -8405,7 +10210,7 @@ function Build-ShiftedNotes($sources,[double]$shift){
  $created=New-Object System.Collections.ArrayList
  foreach($n in $sources){
   $lane=(Get-LaneIndex ([string]$n.Channel))
-  if($lane -lt 0 -or $lane -ge 11){throw (T '音軌不合法；取消修改')}
+  if($lane -lt 0 -or $lane -ge $script:laneCount){throw (T '音軌不合法；取消修改')}
   $absolute=(Get-NoteTime $n)+$shift
   $slotNumber=[int][math]::Round($absolute*16.0,[MidpointRounding]::AwayFromZero)
   if($slotNumber -lt 0 -or $slotNumber -gt 999*16+15){throw (T '超出小節範圍；取消修改')}
@@ -8472,7 +10277,7 @@ function Paste-Selection {
  if(-not $anchor){Prompt (T '請將滑鼠移至譜面格子內再貼上');return}
  # The earliest copied note goes to the cursor line (1/16); every other note keeps its EXACT distance to it, as in a drag.
  # (Rounding each note to 1/16 moved triplets and 1/32 notes, without a word.)
- foreach($c in $script:clipboard){if([int]$c.Lane -lt 0 -or [int]$c.Lane -ge 11){Prompt (T '貼上失敗：音軌超出範圍');return}} # lanes never shift with cursor X
+ foreach($c in $script:clipboard){if([int]$c.Lane -lt 0 -or [int]$c.Lane -ge $script:laneCount){Prompt (T '貼上失敗：音軌超出範圍');return}} # lanes never shift with cursor X
  $from=@($script:clipboard[0].From)
  $shiftP=([long]$anchor.Bar*16+[long]$anchor.Slot)*[long]$from[2]-([long]$from[0]*[long]$from[2]+[long]$from[1])*16
  try{$created=Build-ExactShiftedNotes $script:clipboard $shiftP ([long]$from[2]*16)}catch{Prompt (T '貼上失敗：範圍超出小節');return}
@@ -8506,7 +10311,7 @@ function Build-ExactShiftedNotes($sources,[long]$p,[long]$q){
  $created=New-Object System.Collections.ArrayList
  foreach($n in $sources){
   $lane=(Get-LaneIndex ([string]$n.Channel))
-  if($lane -lt 0 -or $lane -ge 11){throw (T '音軌不合法；取消修改')}
+  if($lane -lt 0 -or $lane -ge $script:laneCount){throw (T '音軌不合法；取消修改')}
   $D=[long]$n.Denom
   $num=([long]$n.Bar*$D+[long]$n.Numer)*$q+$p*$D
   $den=$D*$q
@@ -8521,7 +10326,7 @@ function Build-ExactShiftedNotes($sources,[long]$p,[long]$q){
  }
  return ,$created
 }
-# v0.9.2: box-select drag may also move Notes left/right into other DRUM lanes (LC..CY, lanes 0-8).
+# v0.9.2: box-select drag may also move Notes left/right into other DRUM lanes (LC..RD, lanes 0..$script:drumLaneMax).
 # Whole lanes only; the whole selection keeps its layout and is clamped at the edges; BGM / 伴奏 never take part.
 function Get-DragLaneDelta([double]$dx,[double]$cw,$notes) {
  if($cw -le 0){return 0}
@@ -8530,15 +10335,15 @@ function Get-DragLaneDelta([double]$dx,[double]$cw,$notes) {
  $lanes=@(foreach($n in $notes){Get-LaneIndex ([string]$n.Channel)})
  if($lanes.Count -eq 0){return 0}
  $mn=($lanes|Measure-Object -Minimum).Minimum;$mx=($lanes|Measure-Object -Maximum).Maximum
- if($mn -lt 0 -or $mx -gt 8){return 0}
- return [int][math]::Max(-$mn,[math]::Min(8-$mx,$raw))
+ if($mn -lt 0 -or $mx -gt $script:drumLaneMax){return 0}
+ return [int][math]::Max(-$mn,[math]::Min($script:drumLaneMax-$mx,$raw))
 }
 function Set-NotesLaneShift($created,[int]$laneDelta) {
  # A Note that changes lane takes the target lane's own channel (e.g. open HH 18 -> SN 12).
  if($laneDelta -eq 0){return}
  foreach($n in $created){
   $nl=(Get-LaneIndex ([string]$n.Channel))+$laneDelta
-  if($nl -lt 0 -or $nl -gt 8){throw (T '音軌不合法；取消修改')}
+  if($nl -lt 0 -or $nl -gt $script:drumLaneMax){throw (T '音軌不合法；取消修改')}
   $n.Channel=[string]$script:channels[$nl]
  }
 }
@@ -9214,7 +11019,7 @@ function Draw-ChartCore {
  $w=[double]$Chart.ActualWidth;$h=[double]$Chart.ActualHeight
  if($w -lt 90 -or $h -lt 90){return}
  $Chart.Children.Clear()
- $left=54.0;$cw=($w-$left)/11.0;$barHeight=$script:barHeight
+ $left=54.0;$cw=($w-$left)/[double]$script:laneCount;$barHeight=$script:barHeight
  $origin=Get-ViewOriginBar
  $playingViewport=($script:activeTimeline -and $script:playbackMarkerSec -ge 0)
  $margin=0.0
@@ -9259,10 +11064,10 @@ function Draw-ChartCore {
  if($gridKey -and $gridKey -eq $script:gridCacheKey -and $script:gridCache){
   foreach($ge in $script:gridCache){[void]$Chart.Children.Add($ge)}
  }else{
- for($i=0;$i -lt 11;$i++){
+ for($i=0;$i -lt $script:laneCount;$i++){
   $x=$left+$i*$cw
   if($i%2 -eq 0){Rect $x (-$margin) $cw ($h+2*$margin) '#141F35'}else{Rect $x (-$margin) $cw ($h+2*$margin) '#101B30'}
-  if($i -ge 9){Rect $x (-$margin) $cw ($h+2*$margin) '#202543'}
+  if($i -ge $script:bgmLane){Rect $x (-$margin) $cw ($h+2*$margin) '#202543'}
   # ARGB 0x1A = 26/255 ~ 10% opacity. Only the lane background is tinted.
   if($script:laneHighlights[$i]){Rect $x (-$margin) $cw ($h+2*$margin) ('#1A'+$script:noteHex[$i].Substring(1))}
   Rect $x (-$margin) 2 ($h+2*$margin) '#334265'
@@ -9332,6 +11137,7 @@ function Draw-ChartCore {
  foreach($sn in $script:selection){[void]$selSet.Add($sn)}
  $dragMove=($script:dragActive -and $script:dragType -eq 'Move')
  $baseY=$judgeY+$origin*$barHeight-$script:noteHeight/2.0
+ $cyPairs=Get-CyRdPairs
  foreach($n in $script:events){
   if($n.Bar -lt $firstBar -or $n.Bar -gt ($firstBar+$visible)){continue}
   $lane=(Get-LaneIndex ([string]$n.Channel))
@@ -9339,6 +11145,8 @@ function Draw-ChartCore {
   if($dragMove -and [int]$script:dragLaneDelta -ne 0 -and $selSet.Contains($n)){$lane+=[int]$script:dragLaneDelta}
   $noteWidth=[math]::Min(($cw-2.0),[math]::Max(17.0,$cw*0.88))
   $x=$left+$lane*$cw+($cw-$noteWidth)/2.0
+  $hf=Get-CyRdHalf $n $cyPairs
+  if($hf){$sp=Get-NoteSpan $cw $noteWidth $hf;$x=$left+$lane*$cw+$sp[0]+$(if($hf -eq 2){1.0}else{0.0});$noteWidth=$sp[1]-$sp[0]-1.0}
   if($playingViewport){
    $y=$judgeY+($playBar-([double]$n.Bar+([double]$n.Numer/[double]$n.Denom)))*$barHeight-$script:noteHeight/2.0
   }else{$y=$baseY-([double]$n.Bar+([double]$n.Numer/[double]$n.Denom))*$barHeight}
@@ -9347,7 +11155,7 @@ function Draw-ChartCore {
   }
   if($y -lt (-$script:noteHeight-$margin) -or $y -gt ($h+$margin)){continue}
   if($selSet.Contains($n)){Rect ($x-3) ($y-2) ($noteWidth+6) ($script:noteHeight+4) '#F2F7FF' 2}
-  Rect $x $y $noteWidth $script:noteHeight $script:noteHex[$lane] 2
+  Rect $x $y $noteWidth $script:noteHeight $(if($script:cyRdMerged -and [string]$n.Channel -eq '19'){$script:rdMergedHex}else{$script:noteHex[$lane]}) 2
   # The two-character WAV ID is part of the Note, not a separate beat marker.
   $idText=[string]$n.Id
   if($idText.Length -eq 2 -and $noteWidth -ge 17){
@@ -9466,7 +11274,7 @@ $script:renderCallback=[System.EventHandler] {
   $script:renderFrames++
   if(($now-$script:lastStatusSeconds) -ge 0.25){
    $script:lastStatusSeconds=$now
-   $status.Text=((T '播放中 {0:N2} 秒 ｜ BGM {1}') -f $sec,$(if($MuteBgmBox.IsChecked){(T '靜音')}else{(T '開啟')}))+$(if($MuteAccompBox -and $MuteAccompBox.IsChecked){(T ' ｜ 伴奏 靜音')}else{''})
+   $status.Text=((T '播放中 {0:N2} 秒 ｜ BGM {1}') -f $sec,$(if($MuteBgmBox.IsChecked){(T '靜音')}else{(T '開啟')}))+$(if($MuteAccompBox -and $MuteAccompBox.IsChecked){(T ' ｜ 伴奏 靜音')}else{''})+$(if($script:waveRef -and $script:waveRef.Kind -eq 'audio' -and $script:waveRef.Play -and $script:waveRef.Mute){(T ' ｜ 參考 靜音')}else{''})
    if($script:activeTimeline){$pb=Get-PlaybackBarAtSeconds $sec;$BarLabel.Text=((T '小節 {0:D3}') -f [int][math]::Floor($pb));Update-ChartInfoLabel ([double]$pb) $sec $script:playbackEngine.EndSeconds}
   }
   if(($now-$script:renderFpsStart) -ge 5.0){
@@ -9575,17 +11383,26 @@ function Get-HeaderValue([string]$name) {
  }
  return ''
 }
-function Read-SetDefLines([string]$path,[ref]$encOut) {
+# v0.9.5: set.def can be UTF-16 LE/BE with BOM (some song packs), UTF-8 (with or without BOM) or Shift-JIS; the encoding is kept when writing.
+function Read-SetDefText([string]$path,[ref]$encOut) {
  $bytes=[IO.File]::ReadAllBytes($path)
- $bom=($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191)
- $enc=$null
- try{$strict=New-Object System.Text.UTF8Encoding($false,$true);$txt=$strict.GetString($bytes);$enc=if($bom){New-Object System.Text.UTF8Encoding($true)}else{New-Object System.Text.UTF8Encoding($false)}}catch{$enc=$null}
- if($null -eq $enc){$enc=[Text.Encoding]::GetEncoding(932);$txt=$enc.GetString($bytes)}
- $txt=$txt.TrimStart([char]0xFEFF)
+ $enc=$null;$txt=$null
+ if($bytes.Length -ge 2 -and $bytes[0] -eq 255 -and $bytes[1] -eq 254){$enc=New-Object System.Text.UnicodeEncoding($false,$true);$txt=$enc.GetString($bytes,2,$bytes.Length-2)}
+ elseif($bytes.Length -ge 2 -and $bytes[0] -eq 254 -and $bytes[1] -eq 255){$enc=New-Object System.Text.UnicodeEncoding($true,$true);$txt=$enc.GetString($bytes,2,$bytes.Length-2)}
+ else{
+  $bom=($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191)
+  try{$strict=New-Object System.Text.UTF8Encoding($false,$true);$txt=$strict.GetString($bytes);$enc=if($bom){New-Object System.Text.UTF8Encoding($true)}else{New-Object System.Text.UTF8Encoding($false)}}catch{$enc=$null}
+  if($null -eq $enc){$enc=[Text.Encoding]::GetEncoding(932);$txt=$enc.GetString($bytes)}
+  $txt=$txt.TrimStart([char]0xFEFF)
+ }
  $encOut.Value=$enc
- return ,@([regex]::Split($txt,'\r\n|\n|\r'))
+ return $txt
 }
-# Which slot (1..5) of an existing set.def lists this file? 0 = not listed / no set.def.
+function Read-SetDefLines([string]$path,[ref]$encOut) {
+ $e=$null;$txt=Read-SetDefText $path ([ref]$e)
+ $encOut.Value=$e
+ return ,@([regex]::Split($txt,'\r\n|\n|\r'))
+}# Which slot (1..5) of an existing set.def lists this file? 0 = not listed / no set.def.
 function Find-SetDefSlot([string]$dtxPath) {
  $sd=Join-Path ([IO.Path]::GetDirectoryName($dtxPath)) 'set.def'
  if(-not [IO.File]::Exists($sd)){return 0}
@@ -9612,18 +11429,110 @@ function Copy-SongAsset([string]$src,[string]$destDir) {
  Log ('SONGINFO_ASSET_COPIED '+$src+' -> '+$target)
  return [IO.Path]::GetFileName($target)
 }
-# Before saving: copy preview image / music next to the DTX and write #TITLE / #DLEVEL / #PREIMAGE / #PREVIEW into the header.
+# v0.9.5: the song header block, in the order DTXCreator charts use. Set-HeaderLine put a missing line after the LAST header-like
+# line, which in DTXCreator charts is the #DTXC_ block at the very end of the file (after the notes), so #PREIMAGE / #PREVIEW
+# ended up there. Set-SongHeaderLines keeps these six lines together at the top instead.
+$script:songHeaderOrder=@('TITLE','ARTIST','PREVIEW','PREIMAGE','BPM','DLEVEL')
+function Get-SongHeaderPattern([string]$key){return ('(?i)^\s*#'+$key+'(?:\s*:|\s+\S|\s*$)')}
+# $values: key -> new value. A key that is not in $values is left exactly as it is. Value '' removes the line, except that
+# an existing line whose value is already empty (e.g. "#ARTIST: " in new charts) is left alone.
+function Set-SongHeaderLines([hashtable]$values) {
+ $ls=New-Object System.Collections.ArrayList;foreach($l in $script:lines){[void]$ls.Add([string]$l)}
+ $firstData={param($list)for($i=0;$i -lt $list.Count;$i++){if(([string]$list[$i]) -match '^\s*#\d{3}[0-9A-Za-z]{2}\s*:'){return $i}};return $list.Count}
+ foreach($key in $script:songHeaderOrder){
+  if(-not $values.ContainsKey($key)){continue}
+  $val=[string]$values[$key];$pat=Get-SongHeaderPattern $key
+  $hits=@();for($i=0;$i -lt $ls.Count;$i++){if(([string]$ls[$i]) -match $pat){$hits+=$i}}
+  if($val -eq ''){
+   if($hits.Count -eq 1 -and (Get-SongHeaderLineValue ([string]$ls[$hits[0]]) $key) -eq ''){continue}
+   for($h=$hits.Count-1;$h -ge 0;$h--){$ls.RemoveAt($hits[$h])};continue
+  }
+  $line='#'+$key+': '+$val
+  $fd=& $firstData $ls
+  if($hits.Count -gt 0 -and $hits[0] -lt $fd){
+   # update in place (keep its position); drop any later duplicate of the same header
+   $ls[$hits[0]]=$line
+   for($h=$hits.Count-1;$h -ge 1;$h--){$ls.RemoveAt($hits[$h])}
+   continue
+  }
+  # missing, or only found after the notes (left there by older versions): put it into the top block
+  for($h=$hits.Count-1;$h -ge 0;$h--){$ls.RemoveAt($hits[$h])}
+  $fd=& $firstData $ls
+  $at=-1;$k=[array]::IndexOf($script:songHeaderOrder,$key)
+  for($j=$k-1;$j -ge 0 -and $at -lt 0;$j--){$p=Get-SongHeaderPattern $script:songHeaderOrder[$j];for($i=0;$i -lt $fd;$i++){if(([string]$ls[$i]) -match $p){$at=$i+1;break}}}
+  for($j=$k+1;$j -lt $script:songHeaderOrder.Count -and $at -lt 0;$j++){$p=Get-SongHeaderPattern $script:songHeaderOrder[$j];for($i=0;$i -lt $fd;$i++){if(([string]$ls[$i]) -match $p){$at=$i;break}}}
+  if($at -lt 0){$at=0;for($i=0;$i -lt $fd;$i++){if(([string]$ls[$i]) -match '^\s*#'){$at=$i;break};if($i -eq $fd-1){$at=$fd}}}   # before the first header line (after a leading comment)
+  $ls.Insert($at,$line)
+ }
+ $script:lines=[string[]]@($ls.ToArray())
+}
+# First line of charts the editor creates (or repairs), like DTXCreator's "; Created by DTXCreator 025". No user or PC data.
+$script:editorCreatorLine='; Created by DTX Chart Editor v0.9.5'
+function Test-SongHeaderLine([string]$line){foreach($k in $script:songHeaderOrder){if($line -match (Get-SongHeaderPattern $k)){return $true}};return $false}
+function Test-DtxBodyLine([string]$line){return ($line -match '^\s*#WAV[0-9A-Za-z]{2}\b' -or $line -match '^\s*#\d{3}[0-9A-Za-z]{2}\s*:')}
+# Where the first #WAV of a chart goes: right after the song header block (before the first note line); without one, after a leading "; comment".
+function Get-SongHeaderEndIndex($list) {
+ $end=-1;$lead=0
+ for($i=0;$i -lt $list.Count;$i++){$l=[string]$list[$i];if(Test-DtxBodyLine $l){break};if(Test-SongHeaderLine $l){$end=$i+1}}
+ if($end -ge 0){return $end}
+ for($i=0;$i -lt $list.Count;$i++){$l=[string]$list[$i];if($l -match '^\s*;'){$lead=$i+1;continue};if([string]::IsNullOrWhiteSpace($l) -and $lead -gt 0){$lead=$i+1;continue};break}
+ return $lead
+}
+# v0.9.5: when #TITLE / #ARTIST / #PREVIEW / #PREIMAGE / #BPM / #DLEVEL sit below a #WAV or note line (charts started with 開新檔案 and
+# then given sounds had the whole #WAV list above #TITLE), move them to the top in this order, after a leading "; comment"
+# (or a new "; Created by DTX Chart Editor" line), then one blank line, then everything else in its original order.
+# A chart whose header is already at the top is not touched at all. Returns $true when it moved something.
+function Repair-SongHeaderPlacement {
+ $ls=New-Object System.Collections.ArrayList;foreach($l in $script:lines){[void]$ls.Add([string]$l)}
+ $firstBody=$ls.Count;for($i=0;$i -lt $ls.Count;$i++){if(Test-DtxBodyLine $ls[$i]){$firstBody=$i;break}}
+ $need=$false;for($i=$firstBody+1;$i -lt $ls.Count;$i++){if(Test-SongHeaderLine $ls[$i]){$need=$true;break}}
+ if(-not $need){return $false}
+ $block=New-Object System.Collections.ArrayList
+ foreach($k in $script:songHeaderOrder){
+  $pat=Get-SongHeaderPattern $k;$first=$null
+  for($i=$ls.Count-1;$i -ge 0;$i--){if($ls[$i] -match $pat){$first=$ls[$i];$ls.RemoveAt($i)}}
+  if($null -ne $first){[void]$block.Add($first)}
+ }
+ $lead=0;$hasComment=$false
+ for($i=0;$i -lt $ls.Count;$i++){if($ls[$i] -match '^\s*;'){$hasComment=$true;$lead=$i+1;continue};if([string]::IsNullOrWhiteSpace($ls[$i])){continue};break}
+ $out=New-Object System.Collections.ArrayList
+ if($hasComment){for($i=0;$i -lt $lead;$i++){[void]$out.Add($ls[$i])}}else{[void]$out.Add($script:editorCreatorLine);$lead=0}
+ [void]$out.Add('')
+ foreach($b in $block){[void]$out.Add($b)}
+ [void]$out.Add('')
+ $r=$lead;while($r -lt $ls.Count -and [string]::IsNullOrWhiteSpace($ls[$r])){$r++}
+ for(;$r -lt $ls.Count;$r++){[void]$out.Add($ls[$r])}
+ $script:lines=[string[]]@($out.ToArray())
+ Log ('SONGHEADER_MOVED_TO_TOP lines='+$block.Count+' comment='+$hasComment)
+ return $true
+}
+function Get-SongHeaderLineValue([string]$line,[string]$key){$m=[regex]::Match($line,'(?i)^\s*#'+$key+'(?:\s*:\s*|\s+)(.*?)\s*$');if($m.Success){return $m.Groups[1].Value};return ''}
+# Can the chart's own text encoding hold this text? (the save would be blocked otherwise; see Test-DtxRoundTrip)
+function Test-ChartTextFits([string]$text) {
+ if(-not $text -or -not $script:encoding){return $true}
+ try{return ($script:encoding.GetString($script:encoding.GetBytes($text)) -eq $text)}catch{return $true}
+}
+# Before saving: copy preview image / music next to the DTX and write the header block (#TITLE #ARTIST #PREVIEW #PREIMAGE #DLEVEL; #BPM is not touched).
 function Apply-SongMetaToHeader([string]$destDir) {
  $m=$script:songMeta
- if($m.Title){Set-HeaderLine '(?i)^\s*#TITLE(?:\s*:|\s+\S|\s*$)' ('#TITLE: '+$m.Title)}
- if($m.DLevel){Set-HeaderLine '(?i)^\s*#DLEVEL(?:\s*:|\s+\S|\s*$)' ('#DLEVEL: '+$m.DLevel)}
- $pi=Copy-SongAsset $m.PreImage $destDir
- if($pi){Set-HeaderLine '(?i)^\s*#PREIMAGE(?:\s*:|\s+\S|\s*$)' ('#PREIMAGE: '+$pi);$m.PreImage=[IO.Path]::Combine($destDir,$pi)}
- else{Set-HeaderLine '(?i)^\s*#PREIMAGE(?:\s*:|\s+\S|\s*$)' $null}
+ $v=@{}
+ if($m.Title){$v['TITLE']=[string]$m.Title}
+ if($m.ContainsKey('Artist')){$v['ARTIST']=[string]$m.Artist}
+ if($m.DLevel){$v['DLEVEL']=[string]$m.DLevel}
  $pv=Copy-SongAsset $m.Preview $destDir
- if($pv){Set-HeaderLine '(?i)^\s*#PREVIEW(?:\s*:|\s+\S|\s*$)' ('#PREVIEW: '+$pv);$m.Preview=[IO.Path]::Combine($destDir,$pv)}
- else{Set-HeaderLine '(?i)^\s*#PREVIEW(?:\s*:|\s+\S|\s*$)' $null}
+ if($pv){$v['PREVIEW']=$pv;$m.Preview=[IO.Path]::Combine($destDir,$pv)}elseif(-not $m.Preview){$v['PREVIEW']=''}   # a file that cannot be found: leave the existing line alone
+ $pi=Copy-SongAsset $m.PreImage $destDir
+ if($pi){$v['PREIMAGE']=$pi;$m.PreImage=[IO.Path]::Combine($destDir,$pi)}elseif(-not $m.PreImage){$v['PREIMAGE']=''}
+ Set-SongHeaderLines $v
  $script:dirty=$true
+}
+# set.def labels already written for each slot (1..5), so a custom difficulty name is kept exactly.
+function Get-SetDefLabels([string]$dir) {
+ $r=@{};$sd=Join-Path $dir 'set.def'
+ if(-not [IO.File]::Exists($sd)){return $r}
+ $e=$null
+ foreach($l in (Read-SetDefLines $sd ([ref]$e))){$mm=[regex]::Match([string]$l,'(?i)^\s*#L([1-5])LABEL\s*[:\s]\s*(.*?)\s*$');if($mm.Success -and -not $r.ContainsKey([int]$mm.Groups[1].Value)){$r[[int]$mm.Groups[1].Value]=$mm.Groups[2].Value}}
+ return $r
 }
 # After the DTX is on disk: create / update set.def in the same folder (backup first, other difficulties untouched).
 function Write-SetDef([string]$dest) {
@@ -9632,48 +11541,49 @@ function Write-SetDef([string]$dest) {
  $dir=[IO.Path]::GetDirectoryName($dest);$path=[IO.Path]::Combine($dir,'set.def');$fn=[IO.Path]::GetFileName($dest)
  $title=if($m.Title){[string]$m.Title}else{Get-HeaderValue 'TITLE'}
  $slot=[int]$m.Slot;if($slot -lt 1 -or $slot -gt 5){$slot=4}
- $label=if($m.Label){[string]$m.Label}else{[string]$script:setDefLabels[$slot-1]}
- $enc=$null;$crlf="`r`n"
+ # v0.9.5: a label already in set.def for this slot is kept exactly (custom names were replaced by BASIC/…/MASTER before)
+ $label=if($m.Label){[string]$m.Label}else{$old=Get-SetDefLabels $dir;if($old.ContainsKey($slot) -and $old[$slot]){[string]$old[$slot]}else{[string]$script:setDefLabels[$slot-1]}}
+ # v0.9.5: every line keeps its own line ending and text, so changing one difficulty leaves the rest of set.def byte for byte
+ # (also UTF-16 files with stray bare-LF blank lines, as some song packs use). Only the lines that change are rewritten.
+ $enc=$null;$items=New-Object System.Collections.ArrayList;$eol="`r`n"
  if([IO.File]::Exists($path)){
-  $raw=[IO.File]::ReadAllText($path,[Text.Encoding]::GetEncoding(28591))
-  if($raw -notmatch "`r`n" -and $raw -match "`n"){$crlf="`n"}
-  $ls=[System.Collections.ArrayList]@(Read-SetDefLines $path ([ref]$enc))
+  $txt=Read-SetDefText $path ([ref]$enc)
+  $parts=[regex]::Split($txt,'(\r\n|\n|\r)')
+  for($p=0;$p -lt $parts.Length;$p+=2){$e=if($p+1 -lt $parts.Length){$parts[$p+1]}else{''};[void]$items.Add([pscustomobject]@{T=[string]$parts[$p];E=[string]$e})}
+  if($items.Count -gt 0 -and $items[$items.Count-1].T -eq '' -and $items[$items.Count-1].E -eq ''){$items.RemoveAt($items.Count-1);$endsNl=$true}else{$endsNl=$false}
+  $nCrlf=([regex]::Matches($txt,"`r`n")).Count;$nLf=([regex]::Matches($txt,"(?<!`r)`n")).Count;if($nLf -gt $nCrlf){$eol="`n"}
  }else{
-  $ls=New-Object System.Collections.ArrayList
-  $enc=[Text.Encoding]::GetEncoding(932)
+  $enc=[Text.Encoding]::GetEncoding(932);$endsNl=$true
  }
- # drop trailing empty lines for tidy appends
- while($ls.Count -gt 0 -and [string]::IsNullOrWhiteSpace([string]$ls[$ls.Count-1])){$ls.RemoveAt($ls.Count-1)}
+ $valueOf={param($t,$key)$mm=[regex]::Match([string]$t,'(?i)^\s*#'+$key+'\s*[:\s]\s*(.*?)\s*$');if($mm.Success){$mm.Groups[1].Value}else{$null}}
+ $find={param($key)for($q=0;$q -lt $items.Count;$q++){if(([string]$items[$q].T) -match ('(?i)^\s*#'+$key+'\b')){return $q}};return -1}
+ $newItem={param($t)[pscustomobject]@{T=[string]$t;E=$eol}}
  # remove this DTX from any other slot (pair of LnLABEL / LnFILE)
  for($k=1;$k -le 5;$k++){
   if($k -eq $slot){continue}
   $hit=$false
-  foreach($l in $ls){$mm=[regex]::Match([string]$l,'(?i)^\s*#L'+$k+'FILE\s*[:\s]\s*(.+?)\s*$');if($mm.Success -and [string]::Equals($mm.Groups[1].Value,$fn,[StringComparison]::OrdinalIgnoreCase)){$hit=$true}}
-  if($hit){for($i=$ls.Count-1;$i -ge 0;$i--){if(([string]$ls[$i]) -match '(?i)^\s*#L'+$k+'(LABEL|FILE)\b'){$ls.RemoveAt($i)}}}
+  foreach($it in $items){$v=& $valueOf $it.T ('L'+$k+'FILE');if($null -ne $v -and [string]::Equals($v,$fn,[StringComparison]::OrdinalIgnoreCase)){$hit=$true}}
+  if($hit){for($q=$items.Count-1;$q -ge 0;$q--){if(([string]$items[$q].T) -match '(?i)^\s*#L'+$k+'(LABEL|FILE)\b'){$items.RemoveAt($q)}}}
  }
- $setLine={param($key,$value)
-  $idx=-1
-  for($i=0;$i -lt $ls.Count;$i++){if(([string]$ls[$i]) -match ('(?i)^\s*#'+$key+'\b')){$idx=$i;break}}
-  return @($idx,('#'+$key+': '+$value))
+ # set a line: an existing line whose value is already right is not touched (keeps its spelling)
+ $setItem={param($key,$value)$q=& $find $key;if($q -ge 0){if((& $valueOf $items[$q].T $key) -cne $value){$items[$q].T='#'+$key+': '+$value}};return $q}
+ if((& $setItem 'TITLE' $title) -lt 0){$items.Insert(0,(& $newItem ('#TITLE: '+$title)));if($items.Count -gt 1 -and -not [string]::IsNullOrWhiteSpace([string]$items[1].T)){$items.Insert(1,(& $newItem ''))}}
+ $qL=& $setItem ('L'+$slot+'LABEL') $label
+ $qF=& $setItem ('L'+$slot+'FILE') $fn
+ if($qL -lt 0 -and $qF -ge 0){$items.Insert($qF,(& $newItem ('#L'+$slot+'LABEL: '+$label)))}
+ elseif($qF -lt 0){
+  # append after the last non-empty line (trailing blank lines stay at the end)
+  $last=-1;for($q=$items.Count-1;$q -ge 0;$q--){if(-not [string]::IsNullOrWhiteSpace([string]$items[$q].T)){$last=$q;break}}
+  if($last -ge 0 -and $items[$last].E -eq ''){$items[$last].E=$eol}
+  $add=New-Object System.Collections.ArrayList
+  if($last -ge 0){[void]$add.Add((& $newItem ''))}
+  if($qL -lt 0){[void]$add.Add((& $newItem ('#L'+$slot+'LABEL: '+$label)))}
+  [void]$add.Add((& $newItem ('#L'+$slot+'FILE: '+$fn)))
+  $at=$last+1;foreach($it in $add){$items.Insert($at,$it);$at++}
  }
- # TITLE
- $r=& $setLine 'TITLE' $title
- if($r[0] -ge 0){$ls[$r[0]]=$r[1]}else{$ls.Insert(0,$r[1]);if($ls.Count -gt 1 -and -not [string]::IsNullOrWhiteSpace([string]$ls[1])){$ls.Insert(1,'')}}
- # slot label + file
- $r1=& $setLine ('L'+$slot+'LABEL') $label
- $r2=& $setLine ('L'+$slot+'FILE') $fn
- if($r1[0] -ge 0){$ls[$r1[0]]=$r1[1]}
- if($r2[0] -ge 0){$ls[$r2[0]]=$r2[1]}
- if($r1[0] -lt 0 -or $r2[0] -lt 0){
-  if($r2[0] -ge 0){$ls.Insert($r2[0],$r1[1])}
-  else{
-   if($ls.Count -gt 0){[void]$ls.Add('')}
-   if($r1[0] -lt 0){[void]$ls.Add($r1[1])}
-   [void]$ls.Add($r2[1])
-  }
- }
- $text=([string]::Join($crlf,[string[]]$ls.ToArray()))+$crlf
- # Japanese code page cannot hold some Chinese titles: fall back to UTF-8 with BOM.
+ $sb=New-Object System.Text.StringBuilder;foreach($it in $items){[void]$sb.Append([string]$it.T).Append([string]$it.E)}
+ $text=$sb.ToString()
+ if($endsNl -and $items.Count -gt 0 -and $items[$items.Count-1].E -eq ''){$text+=$eol} # Japanese code page cannot hold some Chinese titles: fall back to UTF-8 with BOM.
  $note=''
  $bytes=$enc.GetBytes($text)
  if($enc.GetString($bytes) -ne $text){$enc=New-Object System.Text.UTF8Encoding($true);$bytes=$enc.GetBytes($text);$note=(T '（標題含 Shift-JIS 無法表示的字，set.def 改以 UTF-8 儲存）')}
@@ -9705,43 +11615,49 @@ function Show-SongInfoDialog {
   $stem=[IO.Path]::GetFileNameWithoutExtension($fn).ToLowerInvariant()
   if($stem -match '^(bsc|basic)'){$slot=1}elseif($stem -match '^(adv|advanced)'){$slot=2}elseif($stem -match '^(ext|extreme)'){$slot=3}else{$slot=4}
  }
- $label=if($m -and $m.Label){[string]$m.Label}else{[string]$script:setDefLabels[$slot-1]}
+ # v0.9.5: the difficulty name comes from the drop-down; a name already in set.def (also a custom one) is shown and kept exactly
+ $artist=if($m -and $m.ContainsKey('Artist')){[string]$m.Artist}else{Get-HeaderValue 'ARTIST'}
+ $oldLabels=Get-SetDefLabels $dir
+ $script:siLabels=@(for($k=1;$k -le 5;$k++){if($oldLabels.ContainsKey($k) -and $oldLabels[$k]){[string]$oldLabels[$k]}else{[string]$script:setDefLabels[$k-1]}})
+ if($m -and $m.Label -and [int]$m.Slot -ge 1 -and [int]$m.Slot -le 5){$script:siLabels[[int]$m.Slot-1]=[string]$m.Label}
+ $bpmShown=Get-HeaderValue 'BPM'
  $sync=if($m){[bool]$m.SyncSetDef}else{$true}
  $hasSetDef=[IO.File]::Exists((Join-Path $dir 'set.def'))
  $xaml=@'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="歌曲資訊 / set.def" Width="640" SizeToContent="Height" WindowStartupLocation="CenterOwner" Background="#10142A" Foreground="#E8EAFB" ResizeMode="NoResize">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="歌曲資訊" Width="640" SizeToContent="Height" WindowStartupLocation="CenterOwner" Background="#10142A" Foreground="#E8EAFB" ResizeMode="NoResize">
  <StackPanel Margin="16">
   <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="#8E9BBE" FontSize="11"/>
+  <TextBlock Text="這些資料存進 DTX 譜面檔的開頭；set.def 只登記標題和難度。" TextWrapping="Wrap" Foreground="#C9B458" FontSize="11" Margin="0,4,0,0"/>
   <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
    <TextBlock Text="標題 #TITLE" VerticalAlignment="Center"/><TextBox x:Name="TitleBox" Grid.Column="1" Padding="4"/></Grid>
   <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="90"/><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
    <TextBlock Text="難度數值" VerticalAlignment="Center"/><TextBox x:Name="LevelBox" Grid.Column="1" Padding="4"/>
    <TextBlock Text="　set.def 難度" Grid.Column="2" VerticalAlignment="Center"/><ComboBox x:Name="SlotBox" Grid.Column="3" Padding="4"/></Grid>
   <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-   <TextBlock Text="難度名稱" VerticalAlignment="Center"/><TextBox x:Name="LabelBox" Grid.Column="1" Padding="4"/></Grid>
+   <TextBlock Text="演出者 #ARTIST" VerticalAlignment="Center"/><TextBox x:Name="ArtistBox" Grid.Column="1" Padding="4"/></Grid>
+  <TextBlock x:Name="BpmText" Foreground="#8E9BBE" FontSize="11" Margin="110,6,0,0"/>
   <CheckBox x:Name="SyncBox" Content="存檔時建立／更新 set.def（標題與難度登記跟著 DTX 一起更換）" IsChecked="True" Foreground="#E8EAFB" Margin="0,10,0,0"/>
   <Border BorderBrush="#364567" BorderThickness="0,1,0,0" Margin="0,12,0,8"/>
   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
    <TextBlock Text="預覽圖 #PREIMAGE" VerticalAlignment="Center" TextWrapping="Wrap"/><TextBox x:Name="ImgBox" Grid.Column="1" Padding="4" IsReadOnly="True"/>
    <Button x:Name="ImgBrowse" Grid.Column="2" Content="瀏覽…" Padding="10,3" Margin="6,0,0,0"/><Button x:Name="ImgClear" Grid.Column="3" Content="清除" Padding="10,3" Margin="6,0,0,0"/></Grid>
-  <Border Background="#0B1120" BorderBrush="#344368" BorderThickness="1" Width="200" Height="200" HorizontalAlignment="Left" Margin="110,8,0,0"><Image x:Name="ImgView" Stretch="Uniform"/></Border>
+  <Border Background="#0B1120" BorderBrush="#344368" BorderThickness="1" Width="160" Height="160" HorizontalAlignment="Left" Margin="110,8,0,0"><Image x:Name="ImgView" Stretch="Uniform"/></Border>
   <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
    <TextBlock Text="預覽音樂 #PREVIEW" VerticalAlignment="Center" TextWrapping="Wrap"/><TextBox x:Name="SndBox" Grid.Column="1" Padding="4" IsReadOnly="True"/>
    <Button x:Name="SndBrowse" Grid.Column="2" Content="瀏覽…" Padding="10,3" Margin="6,0,0,0"/><Button x:Name="SndClear" Grid.Column="3" Content="清除" Padding="10,3" Margin="6,0,0,0"/></Grid>
   <StackPanel Orientation="Horizontal" Margin="110,8,0,0"><Button x:Name="SndPlay" Content="▶ 試聽" Padding="12,3" Margin="0,0,6,0"/><Button x:Name="SndStop" Content="■ 停止" Padding="12,3"/></StackPanel>
-  <StackPanel Orientation="Horizontal" Margin="0,16,0,0"><Button x:Name="OkBtn" Content="✔ 完成" ToolTip="套用這些設定；存檔時複製預覽檔並寫入 set.def" Padding="22,5" Margin="0,0,8,0" Background="#276D6B" Foreground="White"/><Button x:Name="CancelBtn" Content="取消" Padding="16,5"/></StackPanel>
+  <StackPanel Orientation="Horizontal" Margin="0,16,0,0"><Button x:Name="OkBtn" Content="✔ 完成" ToolTip="套用這些設定；存檔時複製預覽檔並寫入 set.def" Padding="22,5" Margin="0,0,8,0" Background="#276D6B" Foreground="White"/><Button x:Name="CancelBtn" Content="取消" Padding="16,5"/><TextBlock Text="（存檔時才會複製檔案、寫入譜面與 set.def）" Foreground="#8E9BBE" FontSize="11" VerticalAlignment="Center" Margin="10,0,0,0"/></StackPanel>
  </StackPanel>
 </Window>
 '@
  $w=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
  try{$w.Owner=$window}catch{}
- $u=@{};foreach($n in @('Hint','TitleBox','LevelBox','SlotBox','LabelBox','SyncBox','ImgBox','ImgBrowse','ImgClear','ImgView','SndBox','SndBrowse','SndClear','SndPlay','SndStop','OkBtn','CancelBtn')){$u[$n]=$w.FindName($n)}
+ $u=@{};foreach($n in @('Hint','TitleBox','LevelBox','SlotBox','ArtistBox','BpmText','SyncBox','ImgBox','ImgBrowse','ImgClear','ImgView','SndBox','SndBrowse','SndClear','SndPlay','SndStop','OkBtn','CancelBtn')){$u[$n]=$w.FindName($n)}
  $script:siWin=$w;$script:siUi=$u;$script:siImg=$pre;$script:siSnd=$prv;$script:siOk=$false;$script:siOut=$null;$script:siRd=$null
  $u.Hint.Text=((T '資料夾：')+$dir+(T '　目前檔案：')+$fn+"`n"+$(if($hasSetDef){(T '此資料夾已有 set.def，存檔時只更新這份 DTX 的那一個難度，其他難度不動（會先備份）。')}else{(T '此資料夾還沒有 set.def，存檔時會自動建立。')}))
- $u.TitleBox.Text=$title;$u.LevelBox.Text=$dlevel;$u.LabelBox.Text=$label;$u.SyncBox.IsChecked=$sync
- for($k=1;$k -le 5;$k++){[void]$u.SlotBox.Items.Add(('L'+$k+(T '　')+$script:setDefLabels[$k-1]))}
+ $u.TitleBox.Text=$title;$u.LevelBox.Text=$dlevel;$u.ArtistBox.Text=$artist;$u.BpmText.Text=((T 'BPM（只顯示，請在主視窗調整）：')+$bpmShown);$u.SyncBox.IsChecked=$sync
+ for($k=1;$k -le 5;$k++){[void]$u.SlotBox.Items.Add(('L'+$k+(T '　')+$script:siLabels[$k-1]))}
  $u.SlotBox.SelectedIndex=$slot-1
- $u.SlotBox.Add_SelectionChanged({UiSafe {$i=$script:siUi.SlotBox.SelectedIndex;if($i -ge 0 -and $script:setDefLabels -contains $script:siUi.LabelBox.Text){$script:siUi.LabelBox.Text=[string]$script:setDefLabels[$i]}}})
  $showImg={
   $script:siUi.ImgBox.Text=[IO.Path]::GetFileName([string]$script:siImg)
   $script:siUi.ImgView.Source=$null
@@ -9754,12 +11670,12 @@ function Show-SongInfoDialog {
  & $showImg
  $u.ImgBrowse.Add_Click({UiSafe {
   $d=New-Object System.Windows.Forms.OpenFileDialog;$d.Filter=(T '圖片 (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp')
-  if($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK){$script:siImg=[IO.Path]::GetFullPath($d.FileName);& $script:siShow}
+  if($d.ShowDialog((Get-FormsOwner)) -eq [System.Windows.Forms.DialogResult]::OK){$script:siImg=[IO.Path]::GetFullPath($d.FileName);& $script:siShow}
  }})
  $u.ImgClear.Add_Click({UiSafe {$script:siImg='';& $script:siShow}})
  $u.SndBrowse.Add_Click({UiSafe {
   $d=New-Object System.Windows.Forms.OpenFileDialog;$d.Filter=(T '音檔 (*.wav;*.ogg;*.mp3)|*.wav;*.ogg;*.mp3')
-  if($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK){$script:siSnd=[IO.Path]::GetFullPath($d.FileName);& $script:siShow}
+  if($d.ShowDialog((Get-FormsOwner)) -eq [System.Windows.Forms.DialogResult]::OK){$script:siSnd=[IO.Path]::GetFullPath($d.FileName);& $script:siShow}
  }})
  $u.SndClear.Add_Click({UiSafe {Stop-SongInfoPreview;$script:siSnd='';& $script:siShow}})
  $u.SndPlay.Add_Click({UiSafe {Play-SongInfoPreview}})
@@ -9771,16 +11687,19 @@ function Show-SongInfoDialog {
   if($t -match '[\r\n]'){[System.Windows.MessageBox]::Show((T '標題不可換行。'),(T '歌曲資訊'),'OK','Warning')|Out-Null;return}
   $lv=([string]$script:siUi.LevelBox.Text).Trim()
   if($lv -and $lv -notmatch '^\d{1,3}(\.\d{1,2})?$'){[System.Windows.MessageBox]::Show((T '難度數值請輸入數字（例如 8.5）。'),(T '歌曲資訊'),'OK','Warning')|Out-Null;return}
-  $lb=([string]$script:siUi.LabelBox.Text).Trim();if(-not $lb){$lb=[string]$script:setDefLabels[[math]::Max(0,$script:siUi.SlotBox.SelectedIndex)]}
-  $script:songMeta=@{Title=$t;DLevel=$lv;Slot=([int]$script:siUi.SlotBox.SelectedIndex+1);Label=$lb;SyncSetDef=[bool]$script:siUi.SyncBox.IsChecked;PreImage=[string]$script:siImg;Preview=[string]$script:siSnd}
+  $ar=([string]$script:siUi.ArtistBox.Text).Trim()
+  if($ar -match '[\r\n]'){[System.Windows.MessageBox]::Show((T '演出者不可換行。'),(T '歌曲資訊'),'OK','Warning')|Out-Null;return}
+  foreach($txt in @($t,$ar)){if(-not (Test-ChartTextFits $txt)){[System.Windows.MessageBox]::Show(((T '這份譜面的文字編碼存不下「{0}」裡的某些字，存檔時會被擋下。請改用其他字。') -f $txt),(T '歌曲資訊'),'OK','Warning')|Out-Null;return}}
+  $lb=[string]$script:siLabels[[math]::Max(0,$script:siUi.SlotBox.SelectedIndex)]
+  $script:songMeta=@{Title=$t;DLevel=$lv;Slot=([int]$script:siUi.SlotBox.SelectedIndex+1);Label=$lb;Artist=$ar;SyncSetDef=[bool]$script:siUi.SyncBox.IsChecked;PreImage=[string]$script:siImg;Preview=[string]$script:siSnd}
   # show the new values in the header right away (undoable); files are copied and set.def written at save
   Save-UndoState ((T '歌曲資訊：')+$t)
-  Set-HeaderLine '(?i)^\s*#TITLE(?:\s*:|\s+\S|\s*$)' ('#TITLE: '+$t)
-  if($lv){Set-HeaderLine '(?i)^\s*#DLEVEL(?:\s*:|\s+\S|\s*$)' ('#DLEVEL: '+$lv)}
+  $hv=@{TITLE=$t;ARTIST=$ar};if($lv){$hv['DLEVEL']=$lv}
+  Set-SongHeaderLines $hv
   $script:dirty=$true
   Complete-UndoState
-  Log ('SONGINFO_SET title='+$t+' slot='+$script:songMeta.Slot+' dlevel='+$lv+' preimage='+[IO.Path]::GetFileName([string]$script:siImg)+' preview='+[IO.Path]::GetFileName([string]$script:siSnd)+' setdef='+$script:songMeta.SyncSetDef)
-  $status.Text=(T '歌曲資訊已設定；存檔時會複製預覽圖／音樂到 DTX 資料夾並更新 set.def')
+  Log ('SONGINFO_SET title='+$t+' slot='+$script:songMeta.Slot+' dlevel='+$lv+' preimage='+[IO.Path]::GetFileName([string]$script:siImg)+' preview='+[IO.Path]::GetFileName([string]$script:siSnd)+' setdef='+$script:songMeta.SyncSetDef+' artist='+$ar+' label='+$lb)
+  $status.Text=(T '歌曲資訊已設定；存檔時會複製預覽圖／音樂到 DTX 資料夾並更新 set.def')+$(if(-not $ar){(T '　')+(T '演出者還沒填，可以之後再補')}else{''})
   $script:siOk=$true;$script:siWin.Close()
  }})
  $w.Add_Closed({Stop-SongInfoPreview})
@@ -9973,7 +11892,7 @@ function Show-BpmDiagWindow([string]$prefillDrums='') {
   $dlg=New-Object System.Windows.Forms.OpenFileDialog
   $dlg.Title=$title
   $dlg.Filter=(T '音檔 (*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.xa)|*.wav;*.mp3;*.ogg;*.flac;*.m4a;*.xa|所有檔案 (*.*)|*.*')
-  if($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK){$box.Text=$dlg.FileName}
+  if($dlg.ShowDialog((Get-FormsOwner)) -eq [System.Windows.Forms.DialogResult]::OK){$box.Text=$dlg.FileName}
  }
  $script:bpmUi.FullBrowse.Add_Click({UiSafe{& $script:bpmBrowse $script:bpmUi.FullBox (T '選擇原始完整音檔')}})
  $script:bpmUi.DrumsBrowse.Add_Click({UiSafe{& $script:bpmBrowse $script:bpmUi.DrumsBox (T '選擇鼓聲音軌')}})
@@ -10284,9 +12203,9 @@ function Invoke-BpmTagFromDiag {
 }
 # ---------------------------------------------------------------- MusicXML drum score import (v0.8.0)
 # Notes are placed by BEAT POSITION (not seconds): the chart's own BPM / tempo map decides the timing.
-$script:xmlKindOrder=@('BD','SD','HH','HHO','LP','CY','RD','RDB','HT','MT','FT')
-$script:xmlKindName=@{BD=(T '大鼓 Kick');SD=(T '小鼓 Snare');HH=(T '腳踏鈸 Hi-hat');HHO=(T '開鈸 Open HH');LP=(T '踩鈸 Pedal HH');CY='Crash';RD='Ride';RDB='Ride bell';HT=(T '高 Tom');MT=(T '中 Tom');FT=(T '落地 Tom')}
-$script:xmlKindChannel=@{BD='13';SD='12';HH='11';HHO='18';LP='1B';CY='16';RD='19';RDB='19';HT='14';MT='15';FT='17'}
+$script:xmlKindOrder=@('BD','LBD','SD','HH','HHO','LP','LC','CY','RD','RDB','HT','MT','FT')
+$script:xmlKindName=@{BD=(T '大鼓 Kick');SD=(T '小鼓 Snare');HH=(T '腳踏鈸 Hi-hat');HHO=(T '開鈸 Open HH');LP=(T '踩鈸 Pedal HH');LC='LC Crash 1';LBD='LBD Kick 2';CY='Crash';RD='Ride';RDB='Ride bell';HT=(T '高 Tom');MT=(T '中 Tom');FT=(T '落地 Tom')}
+$script:xmlKindChannel=@{LC='1A';LBD='1C';BD='13';SD='12';HH='11';HHO='18';LP='1B';CY='16';RD='19';RDB='19';HT='14';MT='15';FT='17'}
 $script:xmlChannelChoices=@((T '1A LC 左鈸'),'11 HH',(T '1B LP 左踏'),'12 SN','13 BD','14 HT','15 MT','17 FT','16 CY',(T '18 HHO 開鈸'),'19 RD Ride','1C LBD')
 $script:xmlMidiKind=@{35='BD';36='BD';37='SD';38='SD';40='SD';42='HH';44='LP';46='HHO';49='CY';57='CY';55='CY';52='CY';51='RD';59='RD';53='RDB';41='FT';43='FT';45='MT';47='MT';48='HT';50='HT'}
 function Get-XmlDrumKind([string]$name,[int]$midi) {
@@ -10345,6 +12264,9 @@ function Read-MusicXmlDrums([string]$path) {
     $root=$doc.DocumentElement
     if($null -eq $root -or $root.Name -ne 'score-partwise'){throw (T '只支援 score-partwise 格式的 MusicXML（Moises、MuseScore、Guitar Pro 匯出的都是）。')}
     $instName=@{};$instMidi=@{}
+    # our own export: instrument ids carry the source lane ("P1-ILC-1A") -> every note goes back to its own lane
+    $sw=$doc.SelectSingleNode('//identification/encoding/software')
+    $ownFile=[bool]($sw -and ([string]$sw.InnerText).Contains($script:xmlExportSoftware))
     foreach($si in $doc.SelectNodes('//score-part/score-instrument')){
         $nm=$si.SelectSingleNode('instrument-name')
         $instName[[string]$si.GetAttribute('id')]=$(if($nm){[string]$nm.InnerText}else{''})
@@ -10362,6 +12284,7 @@ function Read-MusicXmlDrums([string]$path) {
     if($null -eq $part -or $bestCount -le 0){throw (T '譜面裡找不到鼓組（unpitched）音符。請確認匯出的是 Drums 聲部。')}
     $notes=New-Object System.Collections.ArrayList
     $meters=New-Object System.Collections.ArrayList
+    $fulls=New-Object System.Collections.ArrayList   # v0.9.5: each measure's real length in divisions (for exact positions)
     $div=1;$len=4.0;$mi=0;$unknown=@{}
     foreach($m in $part.SelectNodes('measure')){
         $dn=$m.SelectSingleNode('attributes/divisions')
@@ -10375,7 +12298,7 @@ function Read-MusicXmlDrums([string]$path) {
             if($okb -and $okt -and $t -gt 0){$len=$b*4.0/$t}
         }
         [void]$meters.Add([double]$len)
-        $cur=0;$last=0
+        $cur=0;$last=0;$mfull=0
         foreach($e in $m.ChildNodes){
             if($e.NodeType -ne [System.Xml.XmlNodeType]::Element){continue}
             if($e.Name -eq 'backup'){$d=$e.SelectSingleNode('duration');if($d){$cur-=[int]$d.InnerText};continue}
@@ -10385,6 +12308,7 @@ function Read-MusicXmlDrums([string]$path) {
             $dur=if($d){[int]$d.InnerText}else{0}
             $isChord=($null -ne $e.SelectSingleNode('chord'))
             if($isChord){$st=$last}else{$st=$cur;$last=$cur;$cur+=$dur}
+            if($cur -gt $mfull){$mfull=$cur}
             if($null -ne $e.SelectSingleNode('rest')){continue}
             if($null -eq $e.SelectSingleNode('unpitched')){continue}
             if($null -ne $e.SelectSingleNode("tie[@type='stop']")){continue}
@@ -10392,10 +12316,13 @@ function Read-MusicXmlDrums([string]$path) {
             $iid=if($ins){[string]$ins.GetAttribute('id')}else{''}
             $nm=[string]$instName[$iid]
             $mid=0;if($instMidi.ContainsKey($iid)){$mid=[int]$instMidi[$iid]}
-            $kind=Get-XmlDrumKind $nm $mid
+            $kind=''
+            if($ownFile -and $iid -match '-([0-9A-Z]{2})$' -and $script:xmlOwnChannelKind.ContainsKey([string]$matches[1])){$kind=[string]$script:xmlOwnChannelKind[[string]$matches[1]]}
+            if(-not $kind){$kind=Get-XmlDrumKind $nm $mid}
             if(-not $kind){$key=$(if($nm){$nm}else{(T '(未命名 ')+$iid+')'});$unknown[$key]=1+[int]$unknown[$key];continue}
-            [void]$notes.Add([pscustomobject]@{Measure=$mi;Beat=([double]$st/$div);Kind=$kind})
+            [void]$notes.Add([pscustomobject]@{Measure=$mi;Beat=([double]$st/$div);Kind=$kind;Pos=[long]$st})
         }
+        [void]$fulls.Add([long]$mfull)
         $mi++
     }
     $tl=@(Get-MusicXmlTempos $doc)
@@ -10403,7 +12330,7 @@ function Read-MusicXmlDrums([string]$path) {
     $title=''
     $wt=$doc.SelectSingleNode('//work/work-title')
     if($wt){$title=[string]$wt.InnerText}
-    return [pscustomobject]@{Title=$title;Measures=$mi;Meters=@($meters.ToArray());Notes=@($notes.ToArray());Tempo=$tempo;Tempos=$tl;Unknown=$unknown}
+    return [pscustomobject]@{Title=$title;Measures=$mi;Meters=@($meters.ToArray());Notes=@($notes.ToArray());Tempo=$tempo;Tempos=$tl;Unknown=$unknown;Own=$ownFile;MeasureFull=@($fulls.ToArray())}
 }
 # Every tempo of the score in order, repeats removed (quarter-note BPM): <sound tempo="..."> first, else the
 # metronome mark (<per-minute> with its <beat-unit>: half = x2, eighth = /2, dotted = x1.5). Empty = no tempo given.
@@ -10422,6 +12349,331 @@ function Get-MusicXmlTempos([System.Xml.XmlDocument]$doc) {
         & $add ($tv*$f)
     }
     return @($out.ToArray())
+}
+# ---------------------------------------------------------------- MusicXML drum score export (v0.9.5)
+# Writes the drum lanes as a NEW .musicxml file (the chart is never changed). Positions are beats (not seconds).
+# Two modes: Readable = every beat snapped to 1/32 or a triplet grid (1/12, 1/24, 1/48 of a bar of 4/4);
+# Exact = every note at its own position, other tuplets (5, 7, ...) where needed. Hands = voice 1 (stems up),
+# feet (BD, LP, LBD) = voice 2 (stems down). Instrument ids carry the source lane ("P1-ILC-1A"), and the file says
+# it was written by this editor, so importing our own file puts every note back on its own lane; other apps' files
+# import exactly as before.
+$script:xmlExportSoftware='DTX Chart Editor'
+$script:xmlExportInst=[ordered]@{
+ LC =@{Name='Crash Cymbal 1';Midi=50;Step='A';Oct=5;Head='x'}
+ CY =@{Name='Crash Cymbal 2';Midi=58;Step='B';Oct=5;Head='x'}
+ RD =@{Name='Ride Cymbal 1';Midi=52;Step='F';Oct=5;Head='x'}
+ RDB=@{Name='Ride Bell';Midi=54;Step='F';Oct=5;Head='diamond'}
+ SPL=@{Name='Splash Cymbal';Midi=56;Step='C';Oct=6;Head='x'}
+ CHN=@{Name='China Cymbal';Midi=53;Step='C';Oct=6;Head='circle-x'}
+ HH =@{Name='Closed Hi-Hat';Midi=43;Step='G';Oct=5;Head='x'}
+ HHO=@{Name='Open Hi-Hat';Midi=47;Step='G';Oct=5;Head='circle-x'}
+ HT =@{Name='High Tom';Midi=51;Step='E';Oct=5;Head='normal'}
+ MT =@{Name='Low-Mid Tom';Midi=48;Step='D';Oct=5;Head='normal'}
+ SD =@{Name='Acoustic Snare';Midi=39;Step='C';Oct=5;Head='normal'}
+ FT =@{Name='High Floor Tom';Midi=44;Step='A';Oct=4;Head='normal'}
+ BD =@{Name='Bass Drum 1';Midi=37;Step='F';Oct=4;Head='normal'}
+ LBD=@{Name='Acoustic Bass Drum';Midi=36;Step='E';Oct=4;Head='normal'}
+ LP =@{Name='Pedal Hi-Hat';Midi=45;Step='D';Oct=4;Head='x'}
+}
+$script:xmlExportChannelInst=@{'1A'='LC';'11'='HH';'18'='HHO';'1B'='LP';'1C'='LBD';'12'='SD';'13'='BD';'14'='HT';'15'='MT';'17'='FT';'16'='CY';'19'='RD'}
+$script:xmlExportFeet=@('13','1B','1C')
+$script:xmlExportCymbalChannels=@('1A','16','19')
+# importing our own file: source lane -> import kind
+$script:xmlOwnChannelKind=@{'1A'='LC';'11'='HH';'18'='HHO';'1B'='LP';'1C'='LBD';'12'='SD';'13'='BD';'14'='HT';'15'='MT';'17'='FT';'16'='CY';'19'='RD'}
+function Get-Gcd64([long]$a,[long]$b){$a=[math]::Abs($a);$b=[math]::Abs($b);while($b -ne 0){$t=$a%$b;$a=$b;$b=$t};if($a -lt 1){return [long]1};return $a}
+function Get-Lcm64([long]$a,[long]$b){return [long]($a/(Get-Gcd64 $a $b)*$b)}
+# A bar length ratio (double, e.g. 0.75 or 1.125) as a fraction a/b.
+function ConvertTo-XmlFraction([double]$v){
+ foreach($b in 1,2,3,4,5,6,8,10,12,16,20,24,25,32,40,48,50,64,80,96,100,125,128,192,200,250,256,384,500,1000,10000,100000){
+  $a=[math]::Round($v*$b);if([math]::Abs($a/$b-$v) -lt 1e-9){$g=Get-Gcd64 ([long]$a) ([long]$b);return @([long]($a/$g),[long]($b/$g))}
+ }
+ return @([long][math]::Round($v*100000),[long]100000)
+}
+# Which grid a beat uses. Exact: the smallest subdivision that holds every note (capped at 192 per beat).
+# Readable: 1/32 (8 per beat) or triplets (3, 6, 12 per beat); exact fits first (smallest), else the least total shift.
+function Get-XmlBeatGrid([object[]]$xs,[long]$lbN,[long]$lbD,[string]$mode){
+ if($mode -eq 'exact'){
+  $s=[long]$lbD;$fine=$true
+  foreach($x in $xs){$s=Get-Lcm64 $s ([long]$x.D);if($s -gt 192){$fine=$false;break}}
+  if(-not $fine){$s=Get-Lcm64 192 ([long]$lbD)}
+  return [long]$s
+ }
+ $cands=@(foreach($c in 1,2,3,4,6,8,12){if((($lbN*$c) % $lbD) -eq 0){[long]$c}})
+ if($cands.Count -eq 0){return [long](Get-Lcm64 8 ([long]$lbD))}
+ foreach($c in $cands){$ok=$true;foreach($x in $xs){if((([long]$x.N*$c) % [long]$x.D) -ne 0){$ok=$false;break}};if($ok){return $c}}
+ $best=$null;$bestErr=[double]::MaxValue
+ foreach($c in @($cands|Sort-Object {if(@(3,6,12) -contains $_){1}else{0}},{$_})){
+  $e=0.0;foreach($x in $xs){$v=[double]$x.N/[double]$x.D;$e+=[math]::Abs($v-[math]::Round($v*$c)/$c)}
+  if($e -lt $bestErr-1e-12){$bestErr=$e;$best=$c}
+ }
+ return [long]$best
+}
+# The whole score as plain data: measures -> voices -> beats -> onsets (slot, instruments). Pure (no file, no UI).
+function Get-MusicXmlExportPlan([object[]]$events,[double[]]$barBeats,[object[]]$segments,[string]$mode,[hashtable]$soundInst,[int]$lastBar=-1){
+ if($mode -ne 'exact'){$mode='readable'}
+ if($null -eq $soundInst){$soundInst=@{}}
+ $notes=New-Object System.Collections.ArrayList;$seen=@{}
+ foreach($e in $events){
+  $ch=([string]$e.Channel).ToUpperInvariant();if(-not $script:xmlExportChannelInst.ContainsKey($ch)){continue}
+  $inst=[string]$script:xmlExportChannelInst[$ch]
+  if($script:xmlExportCymbalChannels -contains $ch){$o=[string]$soundInst[[string]$e.Id];if($o -and $script:xmlExportInst.Contains($o)){$inst=$o}}
+  $g=Gcd ([int]$e.Numer) ([int]$e.Denom);$key=('{0}|{1}|{2}/{3}' -f [int]$e.Bar,$ch,([int]$e.Numer/$g),([int]$e.Denom/$g))
+  if($seen.ContainsKey($key)){continue};$seen[$key]=$true
+  [void]$notes.Add([pscustomobject]@{Bar=[int]$e.Bar;Ch=$ch;N=[long]$e.Numer;D=[long]$e.Denom;Inst=$inst;Voice=$(if($script:xmlExportFeet -contains $ch){2}else{1})})
+ }
+ if($lastBar -lt 0){$lastBar=0;foreach($n in $notes){if($n.Bar -gt $lastBar){$lastBar=$n.Bar}}}
+ $measures=New-Object System.Collections.ArrayList;$warn=New-Object System.Collections.ArrayList
+ for($m=0;$m -le $lastBar;$m++){
+  $r=ConvertTo-XmlFraction (([double]$barBeats[$m+1]-[double]$barBeats[$m])/4.0)
+  $lN=4*[long]$r[0];$lD=[long]$r[1];$g=Get-Gcd64 $lN $lD;$lN=$lN/$g;$lD=$lD/$g   # bar length in quarters
+  $nb=[int][math]::Ceiling([double]$lN/[double]$lD)
+  $ts=$null;foreach($bt in 4,8,16,32,64){$k=$lN*$bt;if(($k % (4*$lD)) -eq 0){$ts=@([long]($k/(4*$lD)),$bt);break}}
+  if(-not $ts){$ts=@([long][math]::Max(1,[math]::Round([double]$lN/[double]$lD*16)),64);[void]$warn.Add($m)}
+  [void]$measures.Add([pscustomobject]@{Index=$m;LN=$lN;LD=$lD;Beats=$nb;TimeBeats=$ts[0];TimeType=$ts[1];Voices=@{1=@{};2=@{}};Grids=@{1=@{};2=@{}}})
+ }
+ # every note: measure, beat, position inside the beat as a fraction
+ $byBeat=@{}
+ foreach($n in $notes){
+  $ms=$measures[$n.Bar];$pN=$ms.LN*$n.N;$pD=$ms.LD*$n.D;$g=Get-Gcd64 $pN $pD;$pN=$pN/$g;$pD=$pD/$g
+  $k=[long][math]::Floor([double]$pN/[double]$pD);$xN=$pN-$k*$pD;$g=Get-Gcd64 $xN $pD;if($xN -eq 0){$xN=0;$xd=1}else{$xN=$xN/$g;$xd=$pD/$g}
+  $key=('{0}|{1}|{2}' -f $n.Bar,$n.Voice,$k);if(-not $byBeat.ContainsKey($key)){$byBeat[$key]=New-Object System.Collections.ArrayList}
+  [void]$byBeat[$key].Add([pscustomobject]@{N=[long]$xN;D=[long]$xd;Inst=$n.Inst;Ch=$n.Ch;Orig=$true})
+ }
+ $moved=0;$maxShift=0.0;$divs=[long]1
+ foreach($v in 1,2){
+  $carry=@()
+  for($m=0;$m -le $lastBar;$m++){
+   $ms=$measures[$m]
+   for($k=0;$k -lt $ms.Beats;$k++){
+    $lbN=[long]$ms.LD;$lbD=[long]$ms.LD;if($k -eq $ms.Beats-1){$lbN=$ms.LN-([long]$k*$ms.LD)}   # beat length = lbN/lbD quarters
+    $g=Get-Gcd64 $lbN $lbD;$lbN=$lbN/$g;$lbD=$lbD/$g
+    $xs=New-Object System.Collections.ArrayList
+    foreach($c in $carry){[void]$xs.Add($c)};$carry=@()
+    $key=('{0}|{1}|{2}' -f $m,$v,$k);if($byBeat.ContainsKey($key)){foreach($x in $byBeat[$key]){[void]$xs.Add($x)}}
+    if($xs.Count -eq 0){continue}
+    $s=Get-XmlBeatGrid @($xs) $lbN $lbD $mode
+    $U=[long]($lbN*$s/$lbD)
+    $slots=@{}
+    foreach($x in $xs){
+     $exact=[double]$x.N/[double]$x.D;$slot=[long][math]::Round($exact*$s,[MidpointRounding]::AwayFromZero)
+     if(-not ((([long]$x.N*$s) % [long]$x.D) -eq 0)){if($x.Orig){$moved++};$maxShift=[math]::Max($maxShift,[math]::Abs($exact-[double]$slot/$s))}
+     if($slot -ge $U){
+      if($k -lt $ms.Beats-1 -or $m -lt $lastBar){$carry+=,([pscustomobject]@{N=[long]0;D=[long]1;Inst=$x.Inst;Ch=$x.Ch;Orig=$false});continue}
+      $slot=$U-1
+     }
+     if(-not $slots.ContainsKey($slot)){$slots[$slot]=New-Object System.Collections.ArrayList}
+     $dupe=$false;foreach($o in $slots[$slot]){if($o.Inst -eq $x.Inst -and $o.Ch -eq $x.Ch){$dupe=$true}};if(-not $dupe){[void]$slots[$slot].Add([pscustomobject]@{Inst=$x.Inst;Ch=$x.Ch})}
+    }
+    if($slots.Count -eq 0){continue}
+    $ms.Voices[$v][$k]=[pscustomobject]@{S=$s;U=$U;LbN=$lbN;LbD=$lbD;Slots=$slots}
+    $divs=Get-Lcm64 $divs $s
+   }
+  }
+ }
+ foreach($ms in $measures){$divs=Get-Lcm64 $divs ([long]$ms.LD)}
+ # tempo: every segment of the chart's tempo map, at its beat inside its measure
+ $tempos=New-Object System.Collections.ArrayList
+ foreach($sg in $segments){
+  $b=[double]$sg.Beat;$m=0;while($m -lt $lastBar -and [double]$barBeats[$m+1] -le $b+1e-9){$m++}
+  if($m -gt $lastBar -or $b -gt [double]$barBeats[$lastBar+1]+1e-9){continue}
+  [void]$tempos.Add([pscustomobject]@{Measure=$m;Offset=($b-[double]$barBeats[$m]);Bpm=[double]$sg.Bpm})
+ }
+ return [pscustomobject]@{Mode=$mode;Measures=@($measures);Divisions=[long]$divs;Notes=$notes.Count;Moved=$moved;MaxShift=$maxShift;WarnBars=@($warn);Tempos=@($tempos);LastBar=$lastBar}
+}
+function Get-XmlNoteType([int]$idx){
+ $names=@{-3='breve';-2='whole';-1='half';0='quarter';1='eighth';2='16th';3='32nd';4='64th';5='128th';6='256th';7='512th';8='1024th'}
+ if($names.ContainsKey($idx)){return $names[$idx]};if($idx -lt -3){return 'breve'};return '1024th'
+}
+# len units -> pieces of (units, type index offset, dot): 2^j units or dotted 3*2^(j-1).
+function Get-XmlDurationPieces([long]$len){
+ $out=New-Object System.Collections.ArrayList
+ while($len -gt 0){
+  $best=[long]1;$bj=0;$dot=$false
+  for($j=1;$j -lt 40;$j++){
+   $p=[long][math]::Pow(2,$j);$q=[long](3*[math]::Pow(2,$j-1))
+   if($p -le $len -and $p -gt $best){$best=$p;$bj=$j;$dot=$false}
+   if($q -le $len -and $q -gt $best){$best=$q;$bj=$j;$dot=$true}
+   if($p -gt $len -and $q -gt $len){break}
+  }
+  [void]$out.Add([pscustomobject]@{Units=$best;J=$bj;Dot=$dot});$len-=$best
+ }
+ return @($out)
+}function ConvertTo-MusicXmlText($plan,[string]$title){
+ $inv=[Globalization.CultureInfo]::InvariantCulture;$D=[long]$plan.Divisions
+ $sb=New-Object System.Text.StringBuilder
+ $esc={param([string]$s) [System.Security.SecurityElement]::Escape($s)}
+ [void]$sb.Append("<?xml version=""1.0"" encoding=""UTF-8"" standalone=""no""?>`n<!DOCTYPE score-partwise PUBLIC ""-//Recordare//DTD MusicXML 4.0 Partwise//EN"" ""http://www.musicxml.org/dtds/partwise.dtd"">`n<score-partwise version=""4.0"">`n")
+ if($title){[void]$sb.Append(' <work><work-title>'+(& $esc $title)+"</work-title></work>`n")}
+ [void]$sb.Append(' <identification><encoding><software>'+$script:xmlExportSoftware+'</software><encoding-date>'+[DateTime]::Now.ToString('yyyy-MM-dd',$inv)+"</encoding-date></encoding></identification>`n")
+ # instruments used (instrument + source lane)
+ $used=[ordered]@{}
+ foreach($ms in $plan.Measures){foreach($v in 1,2){foreach($bt in $ms.Voices[$v].Values){foreach($sl in $bt.Slots.Values){foreach($o in $sl){$used[('P1-I'+$o.Inst+'-'+$o.Ch)]=$o}}}}}
+ $order=@($script:xmlExportInst.Keys)
+ $ids=@($used.Keys|Sort-Object {[array]::IndexOf($order,[string]$used[$_].Inst)},{[string]$_})
+ [void]$sb.Append(" <part-list>`n  <score-part id=""P1"">`n   <part-name>Drums</part-name>`n")
+ foreach($id in $ids){$i=$script:xmlExportInst[[string]$used[$id].Inst];[void]$sb.Append('   <score-instrument id="'+$id+'"><instrument-name>'+$i.Name+"</instrument-name></score-instrument>`n")}
+ foreach($id in $ids){$i=$script:xmlExportInst[[string]$used[$id].Inst];[void]$sb.Append('   <midi-instrument id="'+$id+'"><midi-channel>10</midi-channel><midi-unpitched>'+$i.Midi+"</midi-unpitched></midi-instrument>`n")}
+ [void]$sb.Append("  </score-part>`n </part-list>`n <part id=""P1"">`n")
+ $prevTs=''
+ foreach($ms in $plan.Measures){
+  $full=[long]($ms.LN*$D/$ms.LD)
+  [void]$sb.Append('  <measure number="'+($ms.Index+1)+"`">`n")
+  $ts=('{0}/{1}' -f $ms.TimeBeats,$ms.TimeType)
+  if($ms.Index -eq 0 -or $ts -ne $prevTs){
+   [void]$sb.Append('   <attributes>')
+   if($ms.Index -eq 0){[void]$sb.Append('<divisions>'+$D+'</divisions>')}
+   [void]$sb.Append('<time><beats>'+$ms.TimeBeats+'</beats><beat-type>'+$ms.TimeType+'</beat-type></time>')
+   if($ms.Index -eq 0){[void]$sb.Append('<clef><sign>percussion</sign></clef>')}
+   [void]$sb.Append("</attributes>`n");$prevTs=$ts
+  }
+  foreach($tp in @($plan.Tempos|Where-Object {$_.Measure -eq $ms.Index})){
+   $off=[long][math]::Round([double]$tp.Offset*$D);$bpm=[math]::Round([double]$tp.Bpm,3).ToString('0.###',$inv)
+   [void]$sb.Append('   <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>'+([math]::Round([double]$tp.Bpm,2)).ToString('0.##',$inv)+'</per-minute></metronome></direction-type>'+$(if($off -gt 0){'<offset>'+$off+'</offset>'}else{''})+'<sound tempo="'+$bpm+"`"/></direction>`n")
+  }
+  foreach($v in 1,2){
+   if($v -eq 2){[void]$sb.Append('   <backup><duration>'+$full+"</duration></backup>`n")}
+   $stem=$(if($v -eq 1){'up'}else{'down'})
+   if($ms.Voices[$v].Count -eq 0){[void]$sb.Append('   <note><rest measure="yes"/><duration>'+$full+'</duration><voice>'+$v+"</voice></note>`n");continue}
+   for($k=0;$k -lt $ms.Beats;$k++){
+    $bt=$ms.Voices[$v][$k]
+    if(-not $bt){
+     $lbN=[long]$ms.LD;$lbD=[long]$ms.LD;if($k -eq $ms.Beats-1){$lbN=$ms.LN-([long]$k*$ms.LD)};$g=Get-Gcd64 $lbN $lbD;$lbN=$lbN/$g;$lbD=$lbD/$g
+     $s=[long]1;while((($lbN*$s) % $lbD) -ne 0 -and $s -lt 4096){$s*=2}
+     if((($lbN*$s) % $lbD) -ne 0){[void]$sb.Append('   <note><rest/><duration>'+([long]($lbN*$D/$lbD))+'</duration><voice>'+$v+"</voice></note>`n");continue}
+     foreach($pc in (Get-XmlDurationPieces ([long]($lbN*$s/$lbD)))){$ti=[int][math]::Log($s,2)-$pc.J;[void]$sb.Append('   <note><rest/><duration>'+([long]($pc.Units*$D/$s))+'</duration><voice>'+$v+'</voice><type>'+(Get-XmlNoteType $ti)+'</type>'+$(if($pc.Dot){'<dot/>'}else{''})+"</note>`n")}
+     continue
+    }
+    $s=[long]$bt.S;$nm=[long]1;while($nm*2 -le $s){$nm*=2}
+    $tup=($nm -ne $s);$g=Get-Gcd64 $s $nm;$act=$s/$g;$nor=$nm/$g;$uIdx=[int][math]::Log($nm,2)
+    $items=New-Object System.Collections.ArrayList   # each: @{Units;J;Dot;Notes(or $null for rest)}
+    $keys=@($bt.Slots.Keys|Sort-Object)
+    if($keys[0] -gt 0){foreach($pc in (Get-XmlDurationPieces ([long]$keys[0]))){[void]$items.Add(@{P=$pc;Notes=$null})}}
+    for($i=0;$i -lt $keys.Count;$i++){
+     $end=$(if($i+1 -lt $keys.Count){[long]$keys[$i+1]}else{[long]$bt.U});$pcs=@(Get-XmlDurationPieces ($end-[long]$keys[$i]))
+     [void]$items.Add(@{P=$pcs[0];Notes=@($bt.Slots[$keys[$i]]|Sort-Object {[array]::IndexOf($order,[string]$_.Inst)})})
+     for($j=1;$j -lt $pcs.Count;$j++){[void]$items.Add(@{P=$pcs[$j];Notes=$null})}
+    }
+    for($i=0;$i -lt $items.Count;$i++){
+     $it=$items[$i];$pc=$it.P;$dur=[long]($pc.Units*$D/$s);$type=Get-XmlNoteType ($uIdx-$pc.J);$dot=$(if($pc.Dot){'<dot/>'}else{''})
+     $tm=$(if($tup){'<time-modification><actual-notes>'+$act+'</actual-notes><normal-notes>'+$nor+'</normal-notes></time-modification>'}else{''})
+     $tn='';if($tup -and $items.Count -gt 1){if($i -eq 0){$tn='<notations><tuplet type="start" bracket="yes"/></notations>'}elseif($i -eq $items.Count-1){$tn='<notations><tuplet type="stop"/></notations>'}}
+     if(-not $it.Notes){[void]$sb.Append('   <note><rest/><duration>'+$dur+'</duration><voice>'+$v+'</voice><type>'+$type+'</type>'+$dot+$tm+$tn+"</note>`n");continue}
+     $first=$true
+     foreach($o in $it.Notes){
+      $ins=$script:xmlExportInst[[string]$o.Inst]
+      [void]$sb.Append('   <note>'+$(if($first){''}else{'<chord/>'})+'<unpitched><display-step>'+$ins.Step+'</display-step><display-octave>'+$ins.Oct+'</display-octave></unpitched><duration>'+$dur+'</duration><instrument id="P1-I'+$o.Inst+'-'+$o.Ch+'"/><voice>'+$v+'</voice><type>'+$type+'</type>'+$dot+$tm+'<stem>'+$stem+'</stem><notehead>'+$ins.Head+'</notehead>'+$(if($first){$tn}else{''})+"</note>`n")
+      $first=$false
+     }
+    }
+   }
+  }
+  [void]$sb.Append("  </measure>`n")
+ }
+ [void]$sb.Append(" </part>`n</score-partwise>`n")
+ return $sb.ToString()
+}
+# Cymbal sounds of the chart (LC / CY / RD lanes) for the optional per-sound instrument choice.
+function Get-XmlExportCymbalSounds {
+ $c=@{}
+ foreach($e in $script:events){$ch=([string]$e.Channel).ToUpperInvariant();if($script:xmlExportCymbalChannels -notcontains $ch){continue};$k=[string]$e.Id+'|'+$ch;$c[$k]=1+[int]$c[$k]}
+ $out=New-Object System.Collections.ArrayList
+ foreach($k in @($c.Keys|Sort-Object)){
+  $p=$k.Split('|');$name=$(if($script:sounds.ContainsKey($p[0])){[IO.Path]::GetFileName([string]$script:sounds[$p[0]])}else{''})
+  $ride=($p[1] -eq '16' -and @(Get-SoundNameTokens $name) -contains 'ride')
+  [void]$out.Add([pscustomobject]@{Id=$p[0];Ch=$p[1];Name=$name;Count=[int]$c[$k];RideName=$ride})
+ }
+ return @($out)
+}
+function Confirm-XmlExportSave([string]$suggest,[string]$dir){
+ $dlg=New-Object Microsoft.Win32.SaveFileDialog
+ $dlg.Title=(T '匯出 XML');$dlg.Filter=(T 'MusicXML 鼓譜 (*.musicxml)|*.musicxml|MusicXML (*.xml)|*.xml');$dlg.FileName=$suggest;$dlg.OverwritePrompt=$true
+ if($dir -and [IO.Directory]::Exists($dir)){$dlg.InitialDirectory=$dir}
+ if($dlg.ShowDialog($window) -eq $true){return $dlg.FileName};return $null
+}
+function Show-MusicXmlExportDialog {
+ if(-not $script:file){Prompt (T '請先開啟一份 DTX 譜面，再匯出 XML。');return}
+ $drum=@($script:events|Where-Object {$script:xmlExportChannelInst.ContainsKey(([string]$_.Channel).ToUpperInvariant())})
+ if($drum.Count -eq 0){Prompt (T '這份譜面的鼓軌沒有 Note，沒有東西可以匯出。');return}
+ $lastBar=0;foreach($n in $drum){if([int]$n.Bar -gt $lastBar){$lastBar=[int]$n.Bar}}
+ $xaml=@'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="匯出 XML" Width="600" SizeToContent="Height" MaxHeight="780" WindowStartupLocation="CenterOwner" Background="#10172B" Foreground="#E9EEFF" FontFamily="Microsoft JhengHei UI" ResizeMode="NoResize">
+ <Grid Margin="16"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <TextBlock Grid.Row="0" Text="把目前譜面的鼓軌匯出成 MusicXML 鼓譜（.musicxml），可以用 MuseScore 等樂譜軟體打開。只會另存新檔，不會改動譜面。" TextWrapping="Wrap" Foreground="#B9C6E8" Margin="0,0,0,10"/>
+  <StackPanel Grid.Row="1" Margin="0,0,0,8">
+   <RadioButton x:Name="ModeReadable" GroupName="XmlMode" IsChecked="True" Foreground="#E9EEFF" Margin="0,2"><TextBlock Text="易讀（建議）：對齊到 1/32 和三連音（1/12、1/24、1/48），樂譜軟體看起來最整齊" TextWrapping="Wrap"/></RadioButton>
+   <RadioButton x:Name="ModeExact" GroupName="XmlMode" Foreground="#E9EEFF" Margin="0,2"><TextBlock Text="精確：每個 Note 照原本位置，需要時用其他連音（例如 5 連音）" TextWrapping="Wrap"/></RadioButton>
+  </StackPanel>
+  <TextBlock Grid.Row="2" x:Name="InfoText" TextWrapping="Wrap" Foreground="#8FA3CF" Margin="0,0,0,8"/>
+  <TextBlock Grid.Row="3" x:Name="RideNotice" TextWrapping="Wrap" Foreground="#F2C46D" Margin="0,0,0,8" Visibility="Collapsed"/>
+  <Expander Grid.Row="4" x:Name="CymExpander" Header="鈸的樂器（選用）" Foreground="#E9EEFF" IsExpanded="False" Margin="0,0,0,10">
+   <StackPanel Margin="18,6,0,0">
+    <TextBlock Text="預設：LC＝Crash 1、CY＝Crash 2、RD＝Ride。某個音效想匯出成別的鈸（Splash、China、Ride bell…）時才需要改。" TextWrapping="Wrap" Foreground="#8FA3CF" Margin="0,0,0,6"/>
+    <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="CymPanel"/></ScrollViewer>
+   </StackPanel>
+  </Expander>
+  <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+   <Button x:Name="ExportBtn" Content="📤 匯出…" Padding="20,7" Margin="0,0,8,0" Background="#22A45D" Foreground="White" FontWeight="Bold" BorderBrush="#7CE0A8"/>
+   <Button x:Name="CancelBtn" Content="取消" Padding="16,7" IsCancel="True"/>
+  </StackPanel>
+ </Grid>
+</Window>
+'@
+ $w=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml));try{$w.Owner=$window}catch{}
+ $ui=@{};foreach($nm in 'ModeReadable','ModeExact','InfoText','RideNotice','CymExpander','CymPanel','ExportBtn','CancelBtn'){$ui[$nm]=$w.FindName($nm)}
+ $ui.InfoText.Text=((T '鼓軌 Note：{0} 個，小節 000～{1:D3}。手（上聲部）和腳（下聲部：BD、LP、LBD）分兩個聲部。') -f $drum.Count,$lastBar)
+ $choices=@(@{K='';L=(T '依軌道')},@{K='LC';L='Crash 1'},@{K='CY';L='Crash 2'},@{K='RD';L='Ride'},@{K='RDB';L='Ride bell'},@{K='SPL';L='Splash'},@{K='CHN';L='China'})
+ $rows=New-Object System.Collections.ArrayList;$notices=@()
+ foreach($cs in (Get-XmlExportCymbalSounds)){
+  $lane=Get-WavLaneLabel ([string]$cs.Ch)
+  $row=New-Object System.Windows.Controls.StackPanel;$row.Orientation='Horizontal';$row.Margin='0,2,0,2'
+  $lbl=New-Object System.Windows.Controls.TextBlock;$lbl.Width=300;$lbl.VerticalAlignment='Center';$lbl.TextTrimming='CharacterEllipsis';$lbl.Text=('WAV{0}  {1}   ({2} ×{3})' -f $cs.Id,$cs.Name,$lane,$cs.Count);$lbl.ToolTip=$lbl.Text
+  $cb=New-Object System.Windows.Controls.ComboBox;$cb.Width=150
+  foreach($c in $choices){[void]$cb.Items.Add($c.L)};$cb.SelectedIndex=0
+  if($cs.RideName){$cb.SelectedIndex=3;$notices+=((T 'WAV{0}（{1}）在 CY 軌，但名稱像 Ride，預設匯出成 Ride。要改請展開「鈸的樂器（選用）」。') -f $cs.Id,$cs.Name)}
+  [void]$row.Children.Add($lbl);[void]$row.Children.Add($cb);[void]$ui.CymPanel.Children.Add($row)
+  [void]$rows.Add([pscustomobject]@{Id=$cs.Id;Ch=$cs.Ch;Box=$cb})
+ }
+ if($rows.Count -eq 0){$ui.CymExpander.Visibility='Collapsed'}
+ if($notices.Count){$ui.RideNotice.Text=($notices -join "`n");$ui.RideNotice.Visibility='Visible'}
+ $ui.CancelBtn.Add_Click({$w.Close()})
+ $ui.ExportBtn.Add_Click({UiSafe {
+  $mode=$(if($ui.ModeExact.IsChecked){'exact'}else{'readable'})
+  # per sound AND lane: a sound used on two cymbal lanes keeps its own choice on each
+  $over=@{};foreach($r in $rows){$k=[string]$choices[[int]$r.Box.SelectedIndex].K;if($k){$over[[string]$r.Id+'|'+[string]$r.Ch]=$k}}
+  $base=[IO.Path]::GetFileNameWithoutExtension([string]$script:file)
+  $path=Confirm-XmlExportSave ($base+'.musicxml') ([IO.Path]::GetDirectoryName([string]$script:file))
+  if(-not $path){return}
+  try{
+   $res=Export-MusicXmlFile $path $mode $over
+  }catch{Prompt ((T '匯出 XML 失敗：')+$_.Exception.Message);Log ('XML_EXPORT_FAILED '+$_.Exception.Message);return}
+  $w.Close()
+  Prompt $res.Message
+ }})
+ [void]$w.ShowDialog()
+}
+# Writes the file (never the chart). $over: 'WAVID|CH' -> instrument key. Returns the plan and a summary message.
+function Export-MusicXmlFile([string]$path,[string]$mode,[hashtable]$over){
+ $map=Get-DtxTempoMap
+ $title='';foreach($l in $script:lines){if($l -match '^\s*#TITLE(?:\s*:\s*|\s+)(.+)$'){$title=$matches[1].Trim();break}}
+ # the plan looks overrides up by sound id; lane-specific choices are applied by giving each event its own key
+ $evs=New-Object System.Collections.ArrayList;$inst=@{}
+ foreach($e in $script:events){
+  $ch=([string]$e.Channel).ToUpperInvariant();$id=[string]$e.Id
+  if($over.ContainsKey($id+'|'+$ch)){$id2=$id+'|'+$ch;$inst[$id2]=$over[$id+'|'+$ch];[void]$evs.Add([pscustomobject]@{Bar=$e.Bar;Channel=$ch;Numer=$e.Numer;Denom=$e.Denom;Id=$id2})}
+  else{[void]$evs.Add($e)}
+ }
+ $plan=Get-MusicXmlExportPlan @($evs) $map.BarBeats @($map.Segments) $mode $inst
+ $xml=ConvertTo-MusicXmlText $plan $title
+ [IO.File]::WriteAllText($path,$xml,(New-Object System.Text.UTF8Encoding($false)))
+ $msg=((T '已匯出 {0} 個 Note、{1} 個小節到 {2}。') -f $plan.Notes,($plan.LastBar+1),[IO.Path]::GetFileName($path))
+ if($plan.Moved -gt 0){
+  if($plan.Mode -eq 'readable'){$msg+="`n`n"+((T '易讀模式：{0} 個 Note 對齊到最近的格子（最多移動 {1} 拍）。要完全照原位置請用「精確」。') -f $plan.Moved,([math]::Round($plan.MaxShift,3)).ToString('0.###',[Globalization.CultureInfo]::InvariantCulture))}
+  else{$msg+="`n`n"+((T '精確模式：{0} 個 Note 的位置太細，已對齊到最接近的 1/192 拍。') -f $plan.Moved)}
+ }
+ foreach($b in $plan.WarnBars){$msg+="`n"+((T '小節 {0} 的長度沒辦法寫成拍號，拍號用最接近的值（Note 位置不受影響）。') -f ([int]$b).ToString('000'))}
+ Log ('XML_EXPORT mode='+$plan.Mode+' notes='+$plan.Notes+' bars='+($plan.LastBar+1)+' moved='+$plan.Moved+' divisions='+$plan.Divisions)
+ try{Write-OperationHistory 'XML_EXPORT' 0 '匯出 XML' 'OK' @{mode=$plan.Mode;notes=$plan.Notes;moved=$plan.Moved}}catch{}
+ return [pscustomobject]@{Plan=$plan;Message=$msg;Path=$path}
 }
 function Get-SoundNameTokens([string]$name) {
     # 'tom_floor.wav' -> tom, floor ; 'HiHatOpen' -> hi, hat, open ; 'crash_left' -> crash, left (never 'ft')
@@ -10550,7 +12802,7 @@ function Show-MusicXmlImportDialog {
         $dlg.Title=(T '選擇 MusicXML 鼓譜')
         $dlg.Filter=(T 'MusicXML (*.musicxml;*.xml;*.mxl)|*.musicxml;*.xml;*.mxl|所有檔案 (*.*)|*.*')
         [void](Set-DialogProjectDir $dlg)
-        if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return}
+        if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return}
         Load-MusicXmlIntoDialog $dlg.FileName
     }})
     $ui.OkBtn.Add_Click({UiSafe {Invoke-MusicXmlImport}})
@@ -10762,6 +13014,9 @@ function Invoke-MusicXmlImport {
         $slot=[int][math]::Round([double]$n.Beat*48.0)
         if($slot -lt 0){$slot=0}
         if($slot -ge $total){$slot=$total-1}
+        # v0.9.5: a file this editor exported in exact mode goes back to the exact positions (no 1/48-beat grid)
+        $mf=0L;if($data.Own -and $data.MeasureFull -and [int]$n.Measure -lt @($data.MeasureFull).Count){$mf=[long]$data.MeasureFull[[int]$n.Measure]}
+        if($mf -gt 0 -and $mf -le 2000000000 -and $null -ne $n.Pos -and [long]$n.Pos -ge 0 -and [long]$n.Pos -lt $mf){$slot=[int]$n.Pos;$total=[int]$mf}
         $g=Gcd $slot $total
         $num=[int]($slot/$g);$den=[int]($total/$g)
         $bar=$startBar+[int]$n.Measure
@@ -11125,7 +13380,7 @@ function Invoke-XmlAlignOffer {
 #     Slots are assigned only from the sound list right-click menu. Stored beside the chart as <name>.quickslots.txt.
 $script:laneReplace=$null
 $script:quickKeys=@('Q','W','E','R','T','A','S','D','F')
-$script:quickLanes=@('LC','HH','LP','SN','BD','HT','MT','FT','CY')
+$script:quickLanes=@('LC','HH','LP','SN','BD','HT','MT','FT','CY','RD')   # v0.9.5: + RD (older files still load)
 $script:quickSlots=@{}
 function Invoke-OverwriteNoteSound($hit) {
  if($null -eq $hit){return}
@@ -11352,6 +13607,8 @@ function Use-QuickSlot([string]$key) {
  $script:selectedWav=$id
  $SelectedSound.Text=((T '目前配置 WAV')+$id+(T '：')+$script:sounds[$id])
  $status.Text=((T '快捷 ')+$key+(T '：左鍵放置 WAV')+$id+(T '（')+[IO.Path]::GetFileName([string]$script:sounds[$id])+(T '）｜')+[string]$slot.Lane+(T ' 軌'))
+ $script:quickActive=[pscustomobject]@{Id=$id;Lane=[string]$slot.Lane}
+ if($script:cyRdMerged -and [string]$slot.Lane -eq 'RD'){$status.Text+=(T '（合併檢視：放在 CY/RD 軌時仍是 RD，Channel 19）')}
  Update-QuickPanel
 }
 function New-QuickAssignMenu([string]$id,[bool]$isBgm) {
@@ -12069,18 +14326,20 @@ function Start-SmoothRender([switch]$DeferStart) {
   [void]$tempoList.Add($t)
  }
  $noteList=New-Object 'System.Collections.Generic.List[DtxVisualNote]'
+ $cyPairs=Get-CyRdPairs
  foreach($n in $script:events){
   $lane=(Get-LaneIndex ([string]$n.Channel))
   if($lane -lt 0){continue}
   $v=[DtxVisualNote]::new()
   $v.Bar=[int]$n.Bar;$v.Fraction=([double]$n.Numer/[double]$n.Denom);$v.Lane=[int]$lane;$v.SoundId=[string]$n.Id
+  $v.Half=Get-CyRdHalf $n $cyPairs;if($script:cyRdMerged -and [string]$n.Channel -eq '19'){$v.Color=$script:rdMergedHex}
   [void]$noteList.Add($v)
  }
  # C# binds NAudio's existing PositionSeconds getter directly.
   # 補丁 22: playback scrolls at most 2× (its pre-rendered strip is ~4 bars tall; 8× would be a huge bitmap)
  $playBarHeight=[math]::Min([double]$script:barHeight,2.0*[double]$script:baseBarHeight)
 $script:smoothRenderer=New-Object DtxSmoothRenderer -ArgumentList @($Chart,$script:playbackEngine,$bars,$tempoList.ToArray(),$noteList.ToArray(),[string[]]$script:noteHex,[double]$playBarHeight,[double]$script:noteHeight)
- for($i=0;$i -lt 11;$i++){$script:smoothRenderer.SetLaneHighlight($i,[bool]$script:laneHighlights[$i])}
+ for($i=0;$i -lt $script:laneCount;$i++){$script:smoothRenderer.SetLaneHighlight($i,[bool]$script:laneHighlights[$i])}
  Sync-RendererMarks
  if($script:waveEnabled -and $script:waveStrip){
   Set-WaveTempo ([pscustomobject]@{BarBeats=$script:activeTimeline.BarBeats;Segments=$script:activeTimeline.Segments})
@@ -12399,6 +14658,9 @@ function Get-DtxPlaybackTimeline {
         $result.Add($ev)
     }
     if($missing.Count -gt 0){Log ('PLAYBACK_MISSING_FILES count='+$missing.Count+' first='+$missing[0])}
+    # v0.9.5: the waveform's reference track (editor playback only, never in the .dtx / game / preview)
+    $refEv=$null;try{$refEv=Get-WaveRefPlaybackEvent $map}catch{Log ('WAVEREF_PLAYBACK_FAILED '+$_.Exception.Message)}
+    if($refEv){$result.Add($refEv);Log ('PLAYBACK_REFERENCE start='+[math]::Round([double]$refEv.Seconds,4)+' file='+[IO.Path]::GetFileName([string]$script:waveRef.Path))}
     $barStart=0.0
     $tb=[double]$script:topBar
     $tbi=[int][math]::Floor($tb)
@@ -12475,7 +14737,7 @@ function Select-BgmCutEvents($timeline) {
     if(-not $bc -or $null -eq $bc.Tail){return}
     $limit=[double](Get-TimelineSecondsAtBar $timeline ([double]((Get-BgmCutKeepBar ([double]$bc.Tail))+1)))-0.000001
     $keep=New-Object 'System.Collections.Generic.List[DtxPlaybackEvent]'
-    foreach($ev in $timeline.Events){if($ev.Bgm -or [double]$ev.Seconds -lt $limit){$keep.Add($ev)}}
+    foreach($ev in $timeline.Events){if($ev.Bgm -or $ev.Reference -or [double]$ev.Seconds -lt $limit){$keep.Add($ev)}}
     $timeline.Events=$keep
 }
 function Get-PlaybackEndPlan($timeline,$engine) {
@@ -12524,7 +14786,10 @@ function Get-PlaybackEndPlan($timeline,$engine) {
     }
     if([double]::IsNaN($endSeconds) -or [double]::IsInfinity($endSeconds) -or $endSeconds -lt 0){throw (T '無效的播放結束時間')}
     if($endSeconds -le [double]$timeline.Start+0.001){
-        throw ((T '播放起點已超過預定結束位置；請選擇較早的小節或從頭播放。結束時間 ')+[math]::Round($endSeconds,2)+(T ' 秒'))
+        # v0.9.5: not an error - shown as a hint in the status bar (see UiSafe), not as a red error box
+        $pe=New-Object System.InvalidOperationException(((T '播放起點已超過預定結束位置；請選擇較早的小節或從頭播放。結束時間 ')+[math]::Round($endSeconds,2)+(T ' 秒')))
+        $pe.Data['DtxPastEnd']=$true
+        throw $pe
     }
     return [pscustomobject]@{Mode=$mode;EndSeconds=[double]$endSeconds;LastBar=[double]$tailBar;AudioEnd=$actualEnd;BgmEnd=$bgmEnd}
 }
@@ -12577,6 +14842,8 @@ function Start-DtxPlayback([bool]$fromBeginning=$false) {
         Log ('PLAYBACK_END_PLAN mode='+$endPlan.Mode+' endSec='+[math]::Round($endPlan.EndSeconds,3)+' endBar='+[math]::Round($endPlan.LastBar,3)+' audioEnd='+[math]::Round($endPlan.AudioEnd,3)+' bgmEnd='+[math]::Round($endPlan.BgmEnd,3))
         Log ('PLAYBACK_AUDIO_READY loadMs='+[math]::Round($audioPrepareWatch.Elapsed.TotalMilliseconds,1)+' streamingBgm='+$engine.StreamingBgmCount+' endSeconds='+[math]::Round($engine.EndSeconds,1))
         $engine.BgmMuted=[bool]$MuteBgmBox.IsChecked
+        if($script:waveRefChart){$engine.BgmGain=[float]$script:waveRefChart.BgmVol}
+        if($script:waveRef){$engine.RefGain=[float]$script:waveRef.Vol;$engine.RefMuted=[bool]$script:waveRef.Mute}
         $script:playbackEngine=$engine
         $script:activeTimeline=$timeline
         $script:playbackEndMode=$endPlan.Mode
@@ -12683,6 +14950,12 @@ function Invoke-WaveBoxToggle([bool]$want){
  Set-WaveformVisible $want
 }
 $WaveBox.Add_Checked({UiSafe {Invoke-WaveBoxToggle $true}})
+if($WaveViewBtn){$WaveViewBtn.Add_Click({UiSafe {Show-WaveViewMenu $WaveViewBtn}})
+$WaveHost.Add_PreviewMouseLeftButtonDown({param($s,$e) UiSafe {if(Start-WaveRefDrag $e){$e.Handled=$true}}})
+$WaveHost.Add_PreviewMouseMove({param($s,$e) if($script:waveRefDrag){UiSafe {Move-WaveRefDrag $e}}})
+$WaveHost.Add_PreviewMouseLeftButtonUp({param($s,$e) if($script:waveRefDrag){UiSafe {Stop-WaveRefDrag};$e.Handled=$true}})
+$WaveHost.Add_LostMouseCapture({param($s,$e) if($script:waveRefDrag){UiSafe {Stop-WaveRefDrag}}})}
+$WaveBox.Add_PreviewMouseRightButtonUp({param($s,$e) $e.Handled=$true;UiSafe {Show-WaveViewMenu $WaveBox}})
 $WaveBox.Add_Unchecked({UiSafe {Invoke-WaveBoxToggle $false}})
 $PlayBtn.Add_Click({UiSafe {Toggle-DtxPlayback 'BUTTON'}})
 $PlayFromStartBtn.Add_Click({UiSafe {Start-DtxPlayback $true}})
@@ -12706,11 +14979,46 @@ $ZoomCombo.Add_SelectionChanged({UiSafe {if(Test-PlaybackEditLocked){return};if(
 $BeatGridBox.Add_Checked({UiSafe {$script:beatGrid=$true;Log 'BEAT_GRID on';Draw-Chart}})
 $BeatGridBox.Add_Unchecked({UiSafe {$script:beatGrid=$false;Log 'BEAT_GRID off';Draw-Chart}})
 $MuteAccompBox.Add_Unchecked({UiSafe {Set-AccompMute $false}})
+# Toolbar: when the playback group does not fit next to the edit group (narrow window, or 參考靜音 shown),
+# it moves to a second row instead of being drawn under the edit group.
+function Update-ToolbarLayout {
+ if(-not $ToolbarGrid -or -not $ToolbarLeft -or -not $ToolbarRight){return}
+ $inf=New-Object System.Windows.Size([double]::PositiveInfinity,[double]::PositiveInfinity)
+ $ToolbarLeft.Measure($inf);$ToolbarRight.Measure($inf)
+ $need=$ToolbarLeft.DesiredSize.Width+$ToolbarRight.DesiredSize.Width+12
+ $two=($ToolbarGrid.ActualWidth -gt 0 -and $need -gt $ToolbarGrid.ActualWidth)
+ $isTwo=([System.Windows.Controls.Grid]::GetRow($ToolbarRight) -eq 1)
+ if($two -eq $isTwo){return}
+ if($two){[System.Windows.Controls.Grid]::SetRow($ToolbarRight,1);[System.Windows.Controls.Grid]::SetColumn($ToolbarRight,0);[System.Windows.Controls.Grid]::SetColumnSpan($ToolbarRight,2);$ToolbarRight.Margin=New-Object System.Windows.Thickness(0,6,0,0)}
+ else{[System.Windows.Controls.Grid]::SetRow($ToolbarRight,0);[System.Windows.Controls.Grid]::SetColumn($ToolbarRight,1);[System.Windows.Controls.Grid]::SetColumnSpan($ToolbarRight,1);$ToolbarRight.Margin=New-Object System.Windows.Thickness(0)}
+ Log ('TOOLBAR_ROWS '+$(if($two){2}else{1})+' need='+[int]$need+' have='+[int]$ToolbarGrid.ActualWidth)
+}
+$ToolbarGrid.Add_SizeChanged({UiSafe {Update-ToolbarLayout}})
+# Title bar: when the window is too narrow for the big title, the file buttons and the right-hand buttons in one row,
+# the big title is hidden (the logo stays) and the file buttons wrap to two rows, instead of lying over the title.
+function Update-HeaderLayout {
+ if(-not $HeaderGrid -or -not $TitleStack -or -not $FileBtnPanel -or -not $HeaderRight){return}
+ $inf=New-Object System.Windows.Size([double]::PositiveInfinity,[double]::PositiveInfinity)
+ if($TitleStack.Visibility -eq 'Visible'){$TitleStack.Measure($inf);$script:headerTitleW=[double]$TitleStack.DesiredSize.Width}
+ $FileBtnPanel.Measure($inf);$HeaderRight.Measure($inf)
+ $need=88.0+[double]$script:headerTitleW+[double]$FileBtnPanel.DesiredSize.Width+[double]$HeaderRight.DesiredSize.Width
+ $hide=($HeaderGrid.ActualWidth -gt 0 -and $need -gt $HeaderGrid.ActualWidth)
+ $want=$(if($hide){'Collapsed'}else{'Visible'})
+ if([string]$TitleStack.Visibility -ne $want){$TitleStack.Visibility=$want;Log ('HEADER_TITLE '+$want+' need='+[int]$need+' have='+[int]$HeaderGrid.ActualWidth)}
+}
+$script:headerTitleW=0.0
+$HeaderGrid.Add_SizeChanged({UiSafe {Update-HeaderLayout}})
+$RefMuteBox.Add_IsVisibleChanged({UiSafe {[void]$window.Dispatcher.BeginInvoke([Action]{UiSafe {Update-ToolbarLayout}},[System.Windows.Threading.DispatcherPriority]::Loaded)}})
+$RefMuteBox.Add_Checked({UiSafe {Set-RefMuteFromToolbar $true}})
+$RefMuteBox.Add_Unchecked({UiSafe {Set-RefMuteFromToolbar $false}})
 # ---------------------------------------------------------------
 
 function UiSafe([scriptblock]$action){
+    if($script:uiWatchOn){try{$a=$action.ToString().Trim();[DtxUiWatch]::Op=$a.Substring(0,[math]::Min(90,$a.Length))}catch{}}
     try{& $action}
     catch {
+        $pex=$_.Exception;while($pex -and -not $pex.Data.Contains('DtxPastEnd')){$pex=$pex.InnerException}
+        if($pex){$status.Text=('▶ '+$pex.Message);Log ('PLAYBACK_PAST_END '+$pex.Message);return}
         $message=$_.Exception.ToString()
         $failedId=if($script:pendingEdit){[long]$script:pendingEdit.OpId}else{[long]0}
         Write-OperationHistory 'ERROR' $failedId '編輯操作例外' 'FAILED' @{message=$_.Exception.Message}
@@ -12720,7 +15028,7 @@ function UiSafe([scriptblock]$action){
 }
 $NewBtn.Add_Click({UiSafe {New-BlankDtx}})
 $DiscordBtn.Add_Click({UiSafe {Open-DiscordLink}})
-$OpenBtn.Add_Click({UiSafe { if(-not (Confirm-DiscardUnsaved)){return}; $dlg=New-Object System.Windows.Forms.OpenFileDialog;$dlg.Filter=(T 'DTX 譜面 (*.dtx)|*.dtx');[void](Set-DialogProjectDir $dlg);if($dlg.ShowDialog() -eq 'OK'){Read-Dtx $dlg.FileName;$InfoName.Text=[IO.Path]::GetFileName($dlg.FileName)} }})
+$OpenBtn.Add_Click({UiSafe { if(-not (Confirm-DiscardUnsaved)){return}; $dlg=New-Object System.Windows.Forms.OpenFileDialog;$dlg.Filter=(T 'DTX 譜面 (*.dtx)|*.dtx');[void](Set-DialogProjectDir $dlg);if($dlg.ShowDialog((Get-FormsOwner)) -eq 'OK'){Read-Dtx $dlg.FileName;$InfoName.Text=[IO.Path]::GetFileName($dlg.FileName)} }})
 $SaveBtn.Add_Click({UiSafe {Save-As}})
 $SaveCurrentBtn.Add_Click({UiSafe {Save-Current}})
 $ProjectBtn.Add_Click({UiSafe {Show-ProjectMenu}})
@@ -12729,9 +15037,16 @@ $ImportBtn.Add_Click({UiSafe {Import-Sound}})
 $AddBgmBtn.Add_Click({UiSafe {Add-BgmSound}})
 $BpmDiagBtn.Add_Click({UiSafe {Show-BpmDiagWindow}})
 $DtxmPlayBtn.Add_Click({UiSafe {Start-DtxmPreview}})
-$SoundFxBtn.Add_Click({UiSafe {Show-SoundFxWindow}})
+$SoundFxBtn.Add_Click({UiSafe {if($script:fxOpen){Close-FxPanel}else{Show-SoundFxWindow}}})
 $DtxmPlayBtn.Add_MouseRightButtonUp({param($s,$e)$e.Handled=$true;UiSafe {Show-DtxmMenu}})
-$ImportXmlBtn.Add_Click({UiSafe {Show-MusicXmlImportDialog}})
+$DtxmPickBtn.Add_Click({UiSafe {Show-DtxmMenu $DtxmPickBtn}})
+# v0.9.5: one button, two items (import / export)
+$ImportXmlBtn.Add_Click({UiSafe {
+ $cm=New-Object System.Windows.Controls.ContextMenu
+ $mi=New-Object System.Windows.Controls.MenuItem;$mi.Header=(T '🥁 匯入 XML…');$mi.Add_Click({UiSafe {Show-MusicXmlImportDialog}});[void]$cm.Items.Add($mi)
+ $me=New-Object System.Windows.Controls.MenuItem;$me.Header=(T '📤 匯出 XML…');$me.Add_Click({UiSafe {Show-MusicXmlExportDialog}});[void]$cm.Items.Add($me)
+ $cm.PlacementTarget=$ImportXmlBtn;$cm.Placement=[System.Windows.Controls.Primitives.PlacementMode]::Bottom;$cm.IsOpen=$true
+}})
 $AnchorBtn.Add_Click({UiSafe {Show-AnchorWindow}})
 $CleanBgmBtn.Add_Click({UiSafe {Clear-DuplicateBgmNotes}})
 $FolderBtn.Add_Click({UiSafe {Browse-OtherSounds}})
@@ -12794,6 +15109,7 @@ $ToolCombo.Add_SelectionChanged({
  $script:toolMode=if($ToolCombo.SelectedIndex -eq 1){'Select'}else{'Place'}
  Clear-Selection;$script:dragPreviewSlots=0;$script:dragPreviewShift=0.0;$script:dragShiftPQ=$null;$script:dragLaneDelta=0;Draw-Chart
  Update-QuickPanel
+ try{Update-ChartLayout;Draw-Chart}catch{Log ('CHART_LAYOUT_FAILED '+$_.Exception.Message)}
  $status.Text=if($script:toolMode -eq 'Select'){(T '框選模式：可即時上下拖曳；游標位置向上貼上，覆蓋同音軌範圍內 Note')}else{(T '直接放置模式：點擊新增、試聽；右鍵刪除')}
  Log ('TOOL_MODE '+$script:toolMode)
 })
@@ -12813,6 +15129,7 @@ $soundList.Add_SelectionChanged({
   } else {
       if($ids -notcontains $script:selectedWav){$script:selectedWav=$ids[0]}
       $SelectedSound.Text=((T '目前配置 WAV')+$script:selectedWav+(T '：')+$script:sounds[$script:selectedWav])
+      if($script:fxOpen){try{Select-FxSound (@([string]$script:selectedWav)+@($ids))}catch{Log ('SOUNDPANEL_SELECT_FAILED '+$_.Exception.Message)}}
   }
   Update-BgmLockUI
   Update-QuickPanel
@@ -12839,6 +15156,7 @@ $soundList.Add_PreviewMouseLeftButtonUp({param($sender,$evt)
         $SelectedSound.Text=((T '目前配置 WAV')+$script:selectedWav+(T '：')+$script:sounds[$script:selectedWav])
         Preview-Sound $script:selectedWav
         Update-QuickPanel
+        if($script:fxOpen){Select-FxSound (@([string]$script:selectedWav)+@($ids))}
         if($script:laneReplace){Confirm-LaneReplace $script:selectedWav}
       } else {
         Preview-LibrarySource (Get-SoundItemSource $node)
@@ -12861,6 +15179,9 @@ $ChartScroll.Add_ValueChanged({param($sender,$evt)
  }
 })
 $Chart.Add_SizeChanged({if(-not $script:smoothRenderer){Draw-Chart}})
+$MidGrid.Add_SizeChanged({UiSafe {Update-ChartLayout}});if($MidGrid.Parent -is [System.Windows.Controls.Grid]){$MidGrid.Parent.Add_SizeChanged({UiSafe {Update-ChartLayout}})}
+$FxResizeThumb.Add_DragDelta({param($s,$e) UiSafe {$script:fxDockWidth=[math]::Max($script:fxDockMin,[math]::Min($script:fxDockMax,[double]$FxDock.Width+[double]$e.HorizontalChange));Update-ChartLayout;$script:fxDockWidth=[math]::Max($script:fxDockMin,[math]::Min($script:fxDockWidth,[double]$FxDock.Width))}})
+$FxResizeThumb.Add_DragCompleted({UiSafe {Save-FxPanelState}})
 # Fine scrolling: wheel = 1/4 bar (4 grid cells), Shift+wheel = 1/16 bar (1 cell), Ctrl+wheel = 1 whole bar.
 $Chart.Add_MouseWheel({param($sender,$evt)
  if(Test-PlaybackEditLocked){$evt.Handled=$true;return}
@@ -12884,7 +15205,7 @@ $Chart.Add_MouseMove({param($sender,$e)
    # Preview tracks the pointer; the dragged Note snaps to the CURRENT grid (Y) and to whole drum lanes (X).
    $pq=Get-SnappedDragShift $script:dragRefNote (([double]$script:dragStartPoint.Y-[double]$p.Y)/[double]$script:barHeight)
    $v=0.0;if($pq){$v=[double]$pq.Value}
-   $ld=Get-DragLaneDelta ([double]$p.X-[double]$script:dragStartPoint.X) (([double]$Chart.ActualWidth-54.0)/11.0) $script:selection
+   $ld=Get-DragLaneDelta ([double]$p.X-[double]$script:dragStartPoint.X) (([double]$Chart.ActualWidth-54.0)/[double]$script:laneCount) $script:selection
    if([math]::Abs($v-[double]$script:dragPreviewShift) -gt 1e-9 -or $ld -ne [int]$script:dragLaneDelta){
     $script:dragPreviewShift=$v;$script:dragShiftPQ=$pq;$script:dragLaneDelta=$ld
     $script:dragPreviewSlots=$(if($pq){1}else{0})
@@ -12927,10 +15248,12 @@ $window.Add_PreviewKeyDown({param($sender,$e)
   $mods=[System.Windows.Input.Keyboard]::Modifiers
   $focusEl=[System.Windows.Input.Keyboard]::FocusedElement
   $typing=($focusEl -is [System.Windows.Controls.Primitives.TextBoxBase]) -or (($focusEl -is [System.Windows.Controls.ComboBox]) -and $focusEl.IsEditable)
+  $inFx=[bool]($script:fxOpen -and $FxDock -and $FxDock.IsKeyboardFocusWithin)
   if($e.Key -eq [System.Windows.Input.Key]::F3){
    if(-not $e.IsRepeat -and $script:file){Toggle-DtxPlayback 'F3'}
    $e.Handled=$true;return
   }
+  if($inFx -and $typing){return}   # typing a value in the 音效調整 panel (also while the chart plays)
   if(-not $typing -and $script:file -and ($e.Key -eq [System.Windows.Input.Key]::G -or $e.Key -eq [System.Windows.Input.Key]::Space) -and
      (($mods -band ([System.Windows.Input.ModifierKeys]::Control -bor [System.Windows.Input.ModifierKeys]::Alt)) -eq 0)){
    if(-not $e.IsRepeat){
@@ -12946,6 +15269,13 @@ $window.Add_PreviewKeyDown({param($sender,$e)
   if($e.Key -eq [System.Windows.Input.Key]::F1){$ToolCombo.SelectedIndex=0;$e.Handled=$true;return}
   if($e.Key -eq [System.Windows.Input.Key]::F2){$ToolCombo.SelectedIndex=1;$e.Handled=$true;return}
   if($e.Key -eq [System.Windows.Input.Key]::Escape -and $script:laneReplace){Stop-LaneReplace (T '已取消整條軌道音效替換。');$e.Handled=$true;return}
+  if($inFx){
+   # Focus is on a panel control (slider, button, list): only undo / redo still go to the chart; other keys stay with the panel.
+   $ctl=([System.Windows.Input.Keyboard]::Modifiers -band [System.Windows.Input.ModifierKeys]::Control) -ne 0
+   if($ctl -and $e.Key -eq [System.Windows.Input.Key]::Z){Undo-LastEdit;$e.Handled=$true}
+   elseif($ctl -and $e.Key -eq [System.Windows.Input.Key]::Y){Redo-LastEdit;$e.Handled=$true}
+   return
+  }
   # Placement quick slots: QWERTASDF without modifiers. Placement mode only; swallowed (no effect) in select mode.
   $qk=Get-QuickKeyName $e.Key
   if($qk -and -not $typing -and $script:file -and $mods -eq [System.Windows.Input.ModifierKeys]::None){
@@ -12959,7 +15289,7 @@ $window.Add_PreviewKeyDown({param($sender,$e)
      ($e.Key -eq [System.Windows.Input.Key]::Z -or $e.Key -eq [System.Windows.Input.Key]::Y)){return}
   if($control -and $e.Key -eq [System.Windows.Input.Key]::Z){Undo-LastEdit;$e.Handled=$true;return}
   if($control -and $e.Key -eq [System.Windows.Input.Key]::Y){Redo-LastEdit;$e.Handled=$true;return}
-  if($script:toolMode -ne 'Select' -or -not $script:file){return}
+  if($script:toolMode -ne 'Select' -or -not $script:file -or $typing){return}   # Delete / Ctrl+C/X/V in a text box edit the text, never the chart
   if($control -and $e.Key -eq [System.Windows.Input.Key]::C){Copy-Selection;$e.Handled=$true}
   elseif($control -and $e.Key -eq [System.Windows.Input.Key]::X){Cut-Selection;$e.Handled=$true}
   elseif($control -and $e.Key -eq [System.Windows.Input.Key]::V){$script:pasteCursor=$null;Paste-Selection;$e.Handled=$true}
@@ -12971,7 +15301,7 @@ $Chart.Add_MouseDown({param($s,$e)
  UiSafe {
   if(-not $script:file){return}
   if($script:laneReplace){Stop-LaneReplace (T '已取消整條軌道音效替換。');$e.Handled=$true;return}
-  $p=$e.GetPosition($Chart);$w=[double]$Chart.ActualWidth;$cw=($w-54)/11.0
+  $p=$e.GetPosition($Chart);$w=[double]$Chart.ActualWidth;$cw=($w-54)/[double]$script:laneCount
   if($script:toolMode -eq 'Select'){
    $target=Get-CellFromPoint $p
    $script:lastTarget=$target
@@ -13010,7 +15340,7 @@ $Chart.Add_MouseDown({param($s,$e)
 
   if($p.X -lt 54 -or $p.Y -lt 0){return}
   $lane=[int][math]::Floor(($p.X-54)/$cw)
-  if($lane -lt 0 -or $lane -ge 11){return}
+  if($lane -lt 0 -or $lane -ge $script:laneCount){return}
   $total=(Get-ViewOriginBar)+((Get-PlaybackJudgeY)-$p.Y)/$script:barHeight;$bar=[int][math]::Floor($total)
   $gsClick=Get-BarGridSlots $bar
   # Snap to the NEAREST grid point: the drawn cells are centred on Note positions (lines half a cell
@@ -13021,7 +15351,11 @@ $Chart.Add_MouseDown({param($s,$e)
   $pos=[math]::Min($gsClick-1,[math]::Max(0,$pos))
   $right=($e.ChangedButton -eq [System.Windows.Input.MouseButton]::Right)
   $ch=$script:channels[$lane]
+  # merged view: a placement shortcut set to RD still places ride (19) in the shared column, and says so
+  $rdQuick=$false
+  if($script:cyRdMerged -and $ch -eq '16' -and $script:quickActive -and [string]$script:quickActive.Lane -eq 'RD' -and [string]$script:quickActive.Id -eq [string]$script:selectedWav){$ch='19';$rdQuick=$true}
   $hit=$null
+  $cyPairs=Get-CyRdPairs
   $fraction=($total-[math]::Floor($total))
   # Match the visible 12px Note marker without changing its timing when clicked.
   foreach($note in $script:events){
@@ -13032,7 +15366,8 @@ $Chart.Add_MouseDown({param($s,$e)
     if($distance -le ($script:noteHeight/2.0 + 0.75)){
       $noteWidth=[math]::Min(($cw-2.0),[math]::Max(17.0,$cw*0.88))
       $localX=$p.X-54-$lane*$cw
-      if($localX -ge (($cw-$noteWidth)/2.0) -and $localX -le (($cw+$noteWidth)/2.0)){$hit=$note;break}
+      $sp=Get-NoteSpan $cw $noteWidth (Get-CyRdHalf $note $cyPairs)
+      if($localX -ge $sp[0] -and $localX -le $sp[1]){$hit=$note;break}
     }
   }
   if($hit -and -not $right){
@@ -13053,6 +15388,7 @@ $Chart.Add_MouseDown({param($s,$e)
     return
   }
   Set-Note $placeBar $ch $pos $right
+  if($rdQuick -and -not $right){$status.Text=(T '合併檢視：這個快捷設定的是 RD 軌，所以放的是 RD（Channel 19），用綠色畫在 CY 軌。')}
   # Only clicking the left sound list explicitly previews a sound.
  }
 })
@@ -13062,21 +15398,93 @@ $Chart.Add_MouseDown({param($s,$e)
 # The DTXMania settings are never changed. The temp chart is removed when the preview closes, on the next preview and on exit.
 $script:dtxmConfig=Join-Path $script:appDir 'DTXMania_Path.txt'
 $script:dtxmProc=$null;$script:dtxmTemp=$null;$script:dtxmTimer=$null
+# v0.9.5: several preview programs. DTXMania_Path.txt keeps ONE line (the program in use, so older versions still read it);
+# DTXMania_Programs.txt remembers the others. A DTXMania NX installed in its usual place (%APPDATA%\DTXManiaNX) is offered
+# by itself. Both files are personal settings (not in the release).
+$script:dtxmListFile=Join-Path $script:appDir 'DTXMania_Programs.txt'
+$script:dtxmKind='';$script:dtxmForeign=$null
+function Get-DtxmKind([string]$exe) {
+ if(-not $exe){return ''}
+ if([IO.Path]::GetFileNameWithoutExtension($exe) -match 'NX'){return 'NX'}
+ try{$v=[Diagnostics.FileVersionInfo]::GetVersionInfo($exe);if(([string]$v.ProductName+'|'+[string]$v.FileDescription+'|'+[string]$v.InternalName+'|'+[string]$v.OriginalFilename) -match 'DTXManiaNX'){return 'NX'}}catch{}
+ return 'DTXM'
+}
+function Get-DtxmCurrentPath {
+ try{if([IO.File]::Exists($script:dtxmConfig)){return ([IO.File]::ReadAllText($script:dtxmConfig) -split "`r?`n" | Where-Object {$_.Trim()} | Select-Object -First 1).Trim()}}catch{}
+ return ''
+}
+function Get-DtxmAutoNx {
+ try{if($env:APPDATA){$p=Join-Path $env:APPDATA 'DTXManiaNX\DTXManiaNX.exe';if([IO.File]::Exists($p)){return $p}}}catch{}
+ return ''
+}
+function Get-DtxmPrograms {
+ $seen=@{};$out=New-Object System.Collections.ArrayList
+ $cands=New-Object System.Collections.ArrayList
+ $cur=Get-DtxmCurrentPath;if($cur){[void]$cands.Add($cur)}
+ try{if([IO.File]::Exists($script:dtxmListFile)){foreach($ln in [IO.File]::ReadAllLines($script:dtxmListFile)){if($ln.Trim()){[void]$cands.Add($ln.Trim())}}}}catch{}
+ $auto=Get-DtxmAutoNx;if($auto){[void]$cands.Add($auto)}
+ foreach($p in $cands){
+  $full=$p;try{$full=[IO.Path]::GetFullPath($p)}catch{}
+  $k=$full.ToUpperInvariant();if($seen.ContainsKey($k)){continue};$seen[$k]=$true
+  $ex=[IO.File]::Exists($full)
+  [void]$out.Add([pscustomobject]@{Path=$full;Kind=$(if($ex){Get-DtxmKind $full}else{''});Exists=$ex;Current=($cur -and $full -ieq $cur);Auto=($auto -and $full -ieq $auto)})
+ }
+ return $out
+}
+function Get-DtxmLabel($prog) {
+ $name=$(if($prog.Kind -eq 'NX'){'DTXMania NX'}else{'DTXMania'})
+ $dir=[IO.Path]::GetFileName([IO.Path]::GetDirectoryName($prog.Path))
+ $s=$name+'  （…\'+$dir+'\'+[IO.Path]::GetFileName($prog.Path)+'）'
+ if(-not $prog.Exists){$s=[IO.Path]::GetFileName($prog.Path)+'  '+(T '（找不到檔案）')}
+ return $s
+}
+function Save-DtxmProgram([string]$exe) {
+ # the program in use goes to DTXMania_Path.txt; every program ever chosen stays in DTXMania_Programs.txt
+ $list=New-Object System.Collections.ArrayList
+ foreach($p in @(Get-DtxmPrograms)){if(-not $p.Auto -or $p.Current){[void]$list.Add($p.Path)}}
+ if(-not ($list | Where-Object {$_ -ieq $exe})){[void]$list.Add($exe)}
+ $enc=New-Object System.Text.UTF8Encoding($false)
+ try{[IO.File]::WriteAllText($script:dtxmConfig,$exe,$enc)}catch{Log ('DTXM_CONFIG_WRITE_FAILED '+$_.Exception.Message)}
+ try{[IO.File]::WriteAllText($script:dtxmListFile,(($list -join "`r`n")+"`r`n"),$enc)}catch{Log ('DTXM_LIST_WRITE_FAILED '+$_.Exception.Message)}
+ Log ('DTXM_SELECTED kind='+(Get-DtxmKind $exe)+' '+$exe)
+}
+function Select-DtxmProgram([string]$exe) {
+ if(-not [IO.File]::Exists($exe)){Prompt ((T '找不到這個程式：{0}') -f $exe);return $false}
+ if($script:dtxmProc -or $script:dtxmForeign){if($script:dtxmExe -and $script:dtxmExe -ine $exe){Stop-DtxmPreview -Quiet}}
+ Save-DtxmProgram $exe
+ if($status){$status.Text=((T '預覽程式：{0}') -f (Get-DtxmLabel ([pscustomobject]@{Path=$exe;Kind=(Get-DtxmKind $exe);Exists=$true})))}
+ return $true
+}
 function Get-DtxManiaExe([switch]$Choose) {
- $old=''
- try{if([IO.File]::Exists($script:dtxmConfig)){$old=([IO.File]::ReadAllText($script:dtxmConfig)).Trim()}}catch{}
- if(-not $Choose -and $old -and [IO.File]::Exists($old)){return $old}
- if(-not $Choose){[void][System.Windows.MessageBox]::Show((T '第一次使用：請選擇 DTXMania 的 dtxmania.exe（只要選一次，之後可在按鈕右鍵更改）。'),(T '🎮 用 DTXMania 播放'),'OK','Information')}
+ $old=Get-DtxmCurrentPath
+ if(-not $Choose){
+  if($old -and [IO.File]::Exists($old)){return $old}
+  $others=@(Get-DtxmPrograms | Where-Object {$_.Exists})
+  if($old){
+   # the program chosen before is gone (moved, uninstalled, drive not connected)
+   $labels=@();foreach($p in $others){$labels+=(Get-DtxmLabel $p)};$labels+=(T '選擇其他程式…');$labels+=(T '取消')
+   $r=Show-ChoiceDialog (T '🎮 用 DTXMania 播放') ((T '找不到上次用的預覽程式：') +"`n"+$old+"`n`n"+(T '要改用哪一個？')) ([string[]]$labels)
+   if($r -ge 0 -and $r -lt $others.Count){if(Select-DtxmProgram $others[$r].Path){return $others[$r].Path};return $null}
+   if($r -ne $others.Count){return $null}
+  }elseif($others.Count -gt 0){
+   # first time, but a DTXMania NX was found in its usual place
+   $p=$others[0]
+   $r=Show-ChoiceDialog (T '🎮 用 DTXMania 播放') ((T '找到 DTXMania NX：')+"`n"+$p.Path+"`n`n"+(T '要用它來預覽嗎？之後可以按 🎮 旁邊的 ▾ 更換。')) ([string[]]@((T '用這個'),(T '選擇其他程式…'),(T '取消')))
+   if($r -eq 0){if(Select-DtxmProgram $p.Path){return $p.Path};return $null}
+   if($r -ne 1){return $null}
+  }else{
+   [void][System.Windows.MessageBox]::Show((T '第一次使用：請選擇 DTXMania 的執行檔（dtxmania.exe 或 DTXManiaNX.exe）。之後可以按 🎮 旁邊的 ▾ 更換。'),(T '🎮 用 DTXMania 播放'),'OK','Information')
+  }
+ }
  $dlg=New-Object System.Windows.Forms.OpenFileDialog
- $dlg.Title=(T '選擇 DTXMania 的 dtxmania.exe')
+ $dlg.Title=(T '選擇 DTXMania 的執行檔（dtxmania.exe 或 DTXManiaNX.exe）')
  $dlg.Filter='DTXMania (*.exe)|*.exe'
  if($old -and [IO.Directory]::Exists([IO.Path]::GetDirectoryName($old))){$dlg.InitialDirectory=[IO.Path]::GetDirectoryName($old)}
- if($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK){return $null}
- try{[IO.File]::WriteAllText($script:dtxmConfig,$dlg.FileName,(New-Object System.Text.UTF8Encoding($false)))}catch{Log ('DTXM_CONFIG_WRITE_FAILED '+$_.Exception.Message)}
- Log ('DTXM_SELECTED '+$dlg.FileName)
+ elseif(Get-DtxmAutoNx){$dlg.InitialDirectory=[IO.Path]::GetDirectoryName((Get-DtxmAutoNx))}
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return $null}
+ if(-not (Select-DtxmProgram $dlg.FileName)){return $null}
  return $dlg.FileName
-}
-function Get-DtxmPreviewPath([string]$chart) {
+}function Get-DtxmPreviewPath([string]$chart) {
  return [IO.Path]::Combine([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($chart)),'._dtx_preview.dtx')
 }
 function Get-DtxmBarArg([int]$bar) {if($bar -le 0){return '-N-1'};return ('-N'+$bar)}
@@ -13084,12 +15492,15 @@ function Remove-DtxmPreviewFile {
  $p=$script:dtxmTemp
  if(-not $p){return $true}
  for($i=0;$i -lt 10;$i++){
-  try{if([IO.File]::Exists($p)){[IO.File]::Delete($p)};$script:dtxmTemp=$null;return $true}catch{Start-Sleep -Milliseconds 200}
+  try{if([IO.File]::Exists($p)){[IO.File]::Delete($p)};try{if([IO.File]::Exists($p+'.score.ini')){[IO.File]::Delete($p+'.score.ini')}}catch{};$script:dtxmTemp=$null;return $true}catch{Start-Sleep -Milliseconds 200}
  }
  Log ('DTXM_TEMP_DELETE_FAILED '+$p);return $false
 }
 function Stop-DtxmPreview([switch]$Quiet) {
  if($script:dtxmTimer){try{$script:dtxmTimer.Stop()}catch{};$script:dtxmTimer=$null}
+ # a DTXMania NX the player opened themself is never closed: only its playback is stopped ("-S")
+ $fp=$script:dtxmForeign;$script:dtxmForeign=$null
+ if($fp){try{$fp.Refresh();if(-not $fp.HasExited -and $script:dtxmExe){$c=Send-DtxmCommand $script:dtxmExe '-S';try{[void]$c.WaitForExit(3000)}catch{};Log ('DTXM_NX_STOP_SENT pid='+$fp.Id)}}catch{Log ('DTXM_STOP_FAILED '+$_.Exception.Message)}}
  $p=$script:dtxmProc;$script:dtxmProc=$null
  if($p){
   try{
@@ -13130,7 +15541,9 @@ function Send-DtxmPlay([string]$file,[int]$bar) {
  if(-not $script:file -or -not [IO.File]::Exists([string]$script:file)){Prompt (T '請先把譜面存檔（需要知道譜面資料夾，音效才找得到）。');return}
  $exe=Get-DtxManiaExe
  if(-not $exe){return}
+ if((Get-DtxmKind $exe) -eq 'NX'){Start-DtxmPreviewNx $exe;return}
  Stop-DtxmPreview -Quiet
+ $script:dtxmKind='DTXM'
  Stop-SoundPreview
  if($script:playbackEngine){try{Stop-DtxPlayback $true}catch{}}
  $plan=Get-DtxSafeSavePlan $script:file
@@ -13151,12 +15564,90 @@ function Send-DtxmPlay([string]$file,[int]$bar) {
  $script:dtxmTimer.Add_Tick({UiSafe {Step-DtxmPreview}})
  $script:dtxmTimer.Start()
 }
-# Timer: send the chart once the window is ready; afterwards notice when the player closes DTXMania and clean up.
+# v0.9.5: DTXMania NX (viewer mode, same commands as DTXCreator: "-N<bar> <file>", -N-1 = from the start, "-S" = stop).
+# NX keeps ONE window: starting DTXManiaNX.exe again hands the command to the window already open (same exe) and exits,
+# and NX reloads the chart because the temp file is newer. So the window is reused for every preview instead of reopened.
+# Viewer mode sets windowed / all lanes auto (drum sounds on) only in memory; NX does not save Config.ini in viewer mode.
+function Get-DtxmNxProcesses([string]$exe) {
+ $out=@()
+ foreach($p in @(Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($exe)) -ErrorAction SilentlyContinue)){
+  $path='';try{$path=[string]$p.Path}catch{}
+  if($path -and $path -ieq $exe){$out+=$p}
+ }
+ return $out
+}
+function Start-DtxmPreviewNx([string]$exe) {
+ # another program (4.19, or another NX folder) was used before: close our preview there first
+ if(($script:dtxmProc -or $script:dtxmForeign) -and $script:dtxmExe -ine $exe){Stop-DtxmPreview -Quiet}
+ Stop-SoundPreview
+ if($script:playbackEngine){try{Stop-DtxPlayback $true}catch{}}
+ $mine=$null;if($script:dtxmProc){try{$script:dtxmProc.Refresh();if(-not $script:dtxmProc.HasExited){$mine=$script:dtxmProc}}catch{}}
+ if($mine){$mine.Refresh();if($mine.MainWindowHandle -eq [IntPtr]::Zero){$status.Text=(T 'DTXMania NX 還在開啟中，請等視窗出現後再按一次。');return}}
+ $target=$mine
+ if(-not $target -and $script:dtxmForeign){try{$script:dtxmForeign.Refresh();if(-not $script:dtxmForeign.HasExited){$target=$script:dtxmForeign}}catch{}}
+ if(-not $target){
+  $script:dtxmForeign=$null
+  $open=@(Get-DtxmNxProcesses $exe)
+  if($open.Count -gt 0){
+   # the player opened NX themself: never take it over (or close it) without asking.
+   # Only an NX already in viewer mode (window title "DTXViewer…", e.g. opened by DTXCreator) can play a preview;
+   # a normal game window takes the command but stays on its screen, and a second NX cannot start next to it.
+   $fp=$open[0];$title='';try{$fp.Refresh();$title=[string]$fp.MainWindowTitle}catch{}
+   if($title -like 'DTXViewer*'){
+    $r=Show-ChoiceDialog (T '🎮 用 DTXMania 播放') ((T 'DTXMania NX 已經開著（不是編輯器開的）。') +"`n"+(T '預覽會在那個視窗播放，取代它現在的畫面；編輯器不會把它關掉。要繼續嗎？')) ([string[]]@((T '在那個視窗播放'),(T '取消')))
+    if($r -ne 0){Log 'DTXM_NX_FOREIGN_DECLINED';return}
+    $target=$fp;$script:dtxmForeign=$target;Log ('DTXM_NX_FOREIGN_USED pid='+$target.Id)
+   }else{
+    $r=Show-ChoiceDialog (T '🎮 用 DTXMania 播放') ((T 'DTXMania NX 正以一般遊戲模式開著，無法在裡面播放預覽，也不能同時再開一個。') +"`n"+(T '要關掉它，改開預覽視窗嗎？（關掉前請先確認遊戲裡沒有進行中的東西）')) ([string[]]@((T '關掉它並預覽'),(T '取消')))
+    if($r -ne 0){Log 'DTXM_NX_GAME_OPEN_DECLINED';$status.Text=(T 'DTXMania NX 正開著，預覽已取消。');return}
+    Log ('DTXM_NX_GAME_CLOSING pid='+$fp.Id)
+    try{[void]$fp.CloseMainWindow()}catch{}
+    if(-not $fp.WaitForExit(10000)){$status.Text=(T 'DTXMania NX 沒有關閉，預覽已取消。');Log 'DTXM_NX_GAME_NOT_CLOSED';return}
+   }
+  }
+ }
+ $plan=Get-DtxSafeSavePlan $script:file
+ $temp=Get-DtxmPreviewPath $script:file
+ if($script:dtxmTemp -and $script:dtxmTemp -ine $temp){[void](Remove-DtxmPreviewFile)}
+ [IO.File]::WriteAllBytes($temp,[byte[]]$plan.Bytes)
+ # NX reloads only when the file time is newer than the last load: make sure it is, even within the same second
+ try{[IO.File]::SetLastWriteTime($temp,[DateTime]::Now.AddSeconds(1))}catch{}
+ $script:dtxmTemp=$temp
+ $notHere=@($plan.Assets | Where-Object {$_.Action -eq 'copy'}).Count
+ $bar=[math]::Max(0,[int][math]::Floor([double]$script:topBar))
+ $argText=(Get-DtxmBarArg $bar)+' "'+$temp+'"'
+ $script:dtxmExe=$exe;$script:dtxmKind='NX';$script:dtxmBar=$bar;$script:dtxmSent=$true
+ if($target){
+  try{$c=Send-DtxmCommand $exe $argText;try{[void]$c.WaitForExit(5000)}catch{}}catch{throw ((T '無法啟動 DTXMania：{0}') -f $_.Exception.Message)}
+  Log ('DTXM_NX_SENT pid='+$target.Id+' bar='+$bar)
+  $msg=((T 'DTXMania NX 預覽：從小節 {0:D3} 開始播放（用已經開著的視窗）。') -f $bar)
+ }else{
+  try{$script:dtxmProc=Send-DtxmCommand $exe $argText}catch{[void](Remove-DtxmPreviewFile);throw ((T '無法啟動 DTXMania：{0}') -f $_.Exception.Message)}
+  Log ('DTXM_NX_START pid='+$script:dtxmProc.Id+' bar='+$bar)
+  $msg=((T 'DTXMania NX 預覽：從小節 {0:D3} 開始播放（第一次開啟要等幾秒）。') -f $bar)
+  $script:dtxmHadWindow=$false;$script:dtxmWatch=[System.Diagnostics.Stopwatch]::StartNew()
+ }
+ if($notHere -gt 0){$msg+=' '+((T '有 {0} 個音效還不在譜面資料夾，預覽時不會有聲音（存檔後會複製進來）。') -f $notHere)}
+ $status.Text=$msg
+ if($script:dtxmProc -and -not $script:dtxmTimer){
+  $script:dtxmTimer=New-Object System.Windows.Threading.DispatcherTimer
+  $script:dtxmTimer.Interval=[TimeSpan]::FromMilliseconds(250)
+  $script:dtxmTimer.Add_Tick({UiSafe {Step-DtxmPreview}})
+  $script:dtxmTimer.Start()
+ }
+}# Timer: send the chart once the window is ready; afterwards notice when the player closes DTXMania and clean up.
 function Step-DtxmPreview {
  $p=$script:dtxmProc
  if(-not $p){if($script:dtxmTimer){$script:dtxmTimer.Stop();$script:dtxmTimer=$null};return}
  $p.Refresh()
- if($p.HasExited){Log 'DTXM_CLOSED_BY_USER';Stop-DtxmPreview;return}
+ if($p.HasExited){
+  if($script:dtxmKind -eq 'NX' -and -not $script:dtxmHadWindow -and $script:dtxmWatch.ElapsedMilliseconds -lt 15000){
+   Log ('DTXM_NX_EXITED_EARLY code='+$(try{$p.ExitCode}catch{'?'}));Stop-DtxmPreview -Quiet
+   $status.Text=(T 'DTXMania NX 沒有開啟視窗就結束了（可能另一個 DTXMania 正在執行）。請先關掉其他 DTXMania 再試一次。');return
+  }
+  Log 'DTXM_CLOSED_BY_USER';Stop-DtxmPreview;return
+ }
+ if($p.MainWindowHandle -ne [IntPtr]::Zero){$script:dtxmHadWindow=$true}
  if($script:dtxmSent){return}
  $ms=$script:dtxmWatch.ElapsedMilliseconds
  if(($p.MainWindowHandle -ne [IntPtr]::Zero -and $ms -ge 1500) -or $ms -ge 8000){
@@ -13167,30 +15658,73 @@ function Step-DtxmPreview {
    catch{Log ('DTXM_SEND_FAILED '+$_.Exception.Message);Stop-DtxmPreview -Quiet;$status.Text=(T 'DTXMania 沒有回應，預覽已取消。')}}
  }
 }
-function Show-DtxmMenu {
+function Show-DtxmMenu($target=$null) {
  $m=New-Object System.Windows.Controls.ContextMenu
- $a=New-Object System.Windows.Controls.MenuItem;$a.Header=(T '⏹ 停止並關閉 DTXMania 預覽');$a.IsEnabled=[bool]$script:dtxmProc
- $a.Add_Click({UiSafe {Stop-DtxmPreview}});[void]$m.Items.Add($a)
- $b=New-Object System.Windows.Controls.MenuItem;$b.Header=(T '選擇 dtxmania.exe 位置…')
+ $progs=@(Get-DtxmPrograms)
+ foreach($p in $progs){
+  $it=New-Object System.Windows.Controls.MenuItem;$it.Header=(Get-DtxmLabel $p);$it.IsCheckable=$false;$it.IsChecked=[bool]$p.Current;$it.IsEnabled=[bool]$p.Exists;$it.Tag=$p.Path;$it.ToolTip=$p.Path
+  $it.Add_Click({param($s,$e) UiSafe {[void](Select-DtxmProgram ([string]$s.Tag))}});[void]$m.Items.Add($it)
+ }
+ if($progs.Count -gt 0){[void]$m.Items.Add((New-Object System.Windows.Controls.Separator))}
+ $b=New-Object System.Windows.Controls.MenuItem;$b.Header=(T '新增或更換程式…')
  $b.Add_Click({UiSafe {$x=Get-DtxManiaExe -Choose;if($x){$status.Text=((T '已選擇：')+$x)}}});[void]$m.Items.Add($b)
- $m.PlacementTarget=$DtxmPlayBtn;$m.Placement=[System.Windows.Controls.Primitives.PlacementMode]::Bottom;$m.IsOpen=$true
-}
-$window.Add_Closing({param($s,$e)
+ [void]$m.Items.Add((New-Object System.Windows.Controls.Separator))
+ $a=New-Object System.Windows.Controls.MenuItem;$a.Header=$(if($script:dtxmForeign -and -not $script:dtxmProc){T '⏹ 停止 DTXMania NX 的預覽播放'}else{T '⏹ 停止並關閉 DTXMania 預覽'});$a.IsEnabled=[bool]($script:dtxmProc -or $script:dtxmForeign)
+ $a.Add_Click({UiSafe {Stop-DtxmPreview}});[void]$m.Items.Add($a)
+ if(-not $target){$target=$DtxmPlayBtn}
+ $m.PlacementTarget=$target;$m.Placement=[System.Windows.Controls.Primitives.PlacementMode]::Bottom;$m.IsOpen=$true
+}$window.Add_Closing({param($s,$e)
  Stop-SoundPreview
  if($script:dirty){if(-not (Confirm-SaveBeforeLeave (T '關閉編輯器'))){$e.Cancel=$true}}
+ if(-not $e.Cancel){try{Save-FxPanelState;if($script:fxFloat){$script:fxMoving=$true;$script:fxFloat.Close()}}catch{}}
  if(-not $e.Cancel){
     Write-OperationHistory 'SESSION_END' 0 '關閉編輯器' 'OK' @{unsaved=[bool]$script:dirty}
     Stop-DtxPlayback $false
     try{Stop-DtxmPreview -Quiet}catch{}
  }
 })
-$window.Add_Loaded({Log 'WPF_WINDOW_LOADED';Draw-Lanes;Initialize-LaneHighlightButtons;Draw-Chart;Update-EditHistoryUI;try{Update-QuickPanel}catch{Log ('QUICKPANEL_INIT_FAILED '+$_.Exception.Message)}})
+# v0.9.5: the sound panel's preview files and this editor's backup session go when the window has really closed
+# (Close-FxPanel is not called when the editor closes with the panel open).
+$window.Add_Closed({
+ try{Stop-SoundPreview}catch{}
+ try{Remove-FxPreviewFiles}catch{Log ('SOUNDFX_PREVIEW_CLEANUP_FAILED '+$_.Exception.Message)}
+ try{Close-AutoBackupSession}catch{Log ('AUTOBACKUP_CLOSE_FAILED '+$_.Exception.Message)}
+})
+# v0.9.5 (after a freeze that left no trace): a watchdog thread, so a future freeze leaves evidence.
+# - the UI thread does not answer for 5 s           -> Logs\UiWatch.log: UI_STALL (what was running), later UI_STALL_END (how long)
+# - the main window stays disabled for 15 s       -> Logs\UiWatch.log: UI_BLOCKED (a dialog is open) with every window of the editor:
+#   title, place, on screen or not, owner; later UI_BLOCKED_END. It writes only its own file, never the session log.
+# Get-FormsOwner: file / folder dialogs always belong to the editor window in front (restored if minimised), so they cannot
+# end up behind other windows or on another screen while the editor is locked.
+if(-not ('DtxUiWatch' -as [type])){try{Add-Type -Path (Join-Path $script:appDir 'Modules/DtxUiWatch.cs') -ReferencedAssemblies WindowsBase,System.Windows.Forms,System.Drawing -ErrorAction Stop}catch{Log ('UI_WATCH_COMPILE_FAILED '+$_.Exception.Message)}}
+$script:uiWatchOn=$false
+function Start-UiWatch {
+ try{
+  $h=(New-Object System.Windows.Interop.WindowInteropHelper($window)).Handle
+  [DtxUiWatch]::Start($window.Dispatcher,(Join-Path $script:logDir 'UiWatch.log'),$h);$script:uiWatchOn=$true;Log 'UI_WATCH_ON'
+ }catch{Log ('UI_WATCH_FAILED '+$_.Exception.Message)}
+}
+function Get-FormsOwner {
+ try{
+  if(-not $window -or -not ('DtxWin32Owner' -as [type])){return $null}
+  $w=$window
+  foreach($o in @($window.OwnedWindows)){if($o.IsVisible -and $o.IsActive){$w=$o}}
+  if($w -eq $window -and $window.WindowState -eq 'Minimized'){$window.WindowState='Normal'}
+  $h=(New-Object System.Windows.Interop.WindowInteropHelper($w)).Handle
+  if($h -eq [IntPtr]::Zero){return $null}
+  $o=New-Object DtxWin32Owner;$o.Handle=$h;return $o
+ }catch{return $null}
+}
+$window.Add_Loaded({Log 'WPF_WINDOW_LOADED';Start-UiWatch;Draw-Lanes;Initialize-LaneHighlightButtons;try{Update-ChartLayout}catch{Log ('CHART_LAYOUT_FAILED '+$_.Exception.Message)};Draw-Chart;Update-EditHistoryUI;try{Update-QuickPanel}catch{Log ('QUICKPANEL_INIT_FAILED '+$_.Exception.Message)}})
 $window.Add_ContentRendered({Log 'WPF_CONTENT_RENDERED'
  try{[void]$window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Background,[Action]{UiSafe {Invoke-StartupReopen}})}catch{Log ('STARTUP_REOPEN_FAILED '+$_.Exception.Message)}
+ try{Read-FxPanelState;if($script:fxWantOpen){[void]$window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::ApplicationIdle,[Action]{UiSafe {Open-FxPanel -Restore}})}}catch{Log ('SOUNDPANEL_RESTORE_FAILED '+$_.Exception.Message)}
+ try{[void]$window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::ApplicationIdle,[Action]{Start-PreviewCacheCleanup})}catch{}
 })
 Initialize-ConsoleGuard
-Write-OperationHistory 'SESSION_START' 0 '開始工作階段' 'OK' @{version='0.9.2';uiLang=$script:uiLang;maxUndo=10;bgmLock='CURRENT_BGM_WAV + Channel01'}
-Log ('Application started; WPF v0.9.2; lang='+$script:uiLang+'; pid='+$PID)
+Initialize-AutoBackup
+Write-OperationHistory 'SESSION_START' 0 '開始工作階段' 'OK' @{version='0.9.5';uiLang=$script:uiLang;maxUndo=10;bgmLock='CURRENT_BGM_WAV + Channel01'}
+Log ('Application started; WPF v0.9.5; lang='+$script:uiLang+'; pid='+$PID)
 try { $null=$window.ShowDialog();Log 'WPF_WINDOW_CLOSED' }
 catch { $msg=$_.Exception.ToString();Log ('WPF_FATAL '+$msg);try{[DtxConsoleGuard]::Restore()}catch{};[System.Windows.MessageBox]::Show($msg,(T 'DTX Editor 啟動失敗'))|Out-Null }
 # v0.9: restart after a UI language change (only when the window really closed).

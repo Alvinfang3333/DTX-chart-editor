@@ -1,4 +1,4 @@
-# Runtime logs (may contain local paths)
+﻿# Runtime logs (may contain local paths)
 Logs/
 *.log
 *.jsonl
@@ -21,6 +21,7 @@ Recovery/
 ffmpeg.exe
 ffprobe.exe
 Lib/*.dll
+!Lib/NAudio.dll
 
 # Chart side files and backups the editor creates next to charts
 *.bak

@@ -12,7 +12,7 @@ DTXMania（4.19／NX）用的 DTX 鼓譜編輯器（Windows 10/11、Windows Powe
 |---|---|---|
 | Windows 10／11 | 必要 | 不支援 macOS、Linux |
 | Windows PowerShell 5.1、.NET Framework 4.x | 必要 | Windows 10／11 內建，**不用另外安裝**。PowerShell 7 不能取代 5.1，兩個可以並存 |
-| **NAudio 1.10** | 播放需要，**要自己下載** | 第一次啟動時按「是」會自動下載，見下方 |
+| **NAudio 1.10** | 播放需要，**已隨 ZIP 附帶** | 放在 `Lib\NAudio.dll`，不用另外下載，見下方 |
 | **FFmpeg（`ffmpeg.exe`）** | OGG／MP3 等格式和「🎚 音效調整」需要，**要自己下載** | 本專案不附帶，也不會自動下載，見下方 |
 | DTXMania 4.19 或 DTXMania NX | 選用 | 編輯器不需要它；要用「🎮 用 DTXMania 播放」預覽，或在遊戲裡試玩譜面才需要 |
 
@@ -25,12 +25,11 @@ DTXMania（4.19／NX）用的 DTX 鼓譜編輯器（Windows 10/11、Windows Powe
 2. **解除封鎖**：對 ZIP 按右鍵 →「內容」→ 勾選「解除封鎖」→「確定」。沒有這個選項就跳過。
 3. 解壓縮到**新資料夾**，不要覆蓋舊版，也不要直接在 ZIP 裡面執行。
 4. 雙擊 `Start_Editor.cmd`。編輯器開好後，黑色視窗會自動隱藏。
-5. 詢問是否下載 NAudio 時按「**是**」（需要網路）。
-6. 要用 OGG 或 MP3，請照下面放好 `ffmpeg.exe`。
+5. 要用 OGG 或 MP3，請照下面放好 `ffmpeg.exe`。
 
 ### NAudio（播放用）
-- **自動**：第一次啟動時按「是」，或之後雙擊 `Install_NAudio.cmd`。會從 NuGet 官方網站下載 1.10 版，放進 `Lib\NAudio.dll`。
-- **手動**：從 https://www.nuget.org/packages/NAudio/1.10.0 下載套件，副檔名改成 `.zip` 後解壓縮，把 `lib\net35\NAudio.dll` 放進 `Lib\`。**只能用 1.10 版**。
+- ZIP 已附 NAudio 1.10.0 的 `Lib\NAudio.dll`（NuGet 官方套件 `lib\net35` 裡的原檔，未修改），不用另外安裝，編輯器也不會上網下載。授權見 `Docs\THIRD-PARTY-NOTICES.md`。
+- 如果不見了：把下載的 ZIP 重新完整解壓縮到新資料夾。**只能用 1.10 版**。
 - 沒有 NAudio 仍可編輯和存檔，但不能播放譜面；「✂ 音檔剪裁」也需要它。
 
 ### FFmpeg（OGG、MP3 用）
@@ -58,14 +57,36 @@ Get-ChildItem -Recurse | Unblock-File
 
 - **PowerShell 執行原則不用改**：`.cmd` 啟動檔已經用 `-ExecutionPolicy Bypass` 啟動，只對那一次有效，不會改系統設定。請不要為了這個編輯器把系統改成 `Unrestricted`。
 - **公司或學校的電腦**如果由管理員用群組原則限制 PowerShell，就無法執行，需要請管理員處理。可以用 `Get-ExecutionPolicy -List` 查看，`MachinePolicy` 或 `UserPolicy` 不是 `Undefined` 就是有限制。
-- **網路**：編輯器只有在你同意下載 NAudio 時才會連線。💬 DC 連結是用瀏覽器開啟。
+- **網路**：編輯器本身不會連線，也不會下載任何東西。💬 DC 連結是用瀏覽器開啟。
 
+## 關於防毒軟體的警告
+
+有些防毒軟體（例如火絨 Huorong，標示 `TrojanDownloader/PS.Netloader`）可能會把這個編輯器標成可疑。以下是我們的判斷和你可以自己確認的方法。
+
+**可能的原因（我們的判斷）**
+- `Start_Editor.cmd` 用 `-ExecutionPolicy Bypass` 啟動 PowerShell，並在編輯器開好後隱藏黑色主控台視窗；程式啟動時也會把 `Modules\` 裡的 C# 原始碼（`.cs`）在你的電腦上編譯並載入。惡意腳本常用同樣的手法，而防毒軟體的啟發式偵測是看「寫法像不像」，不是看實際做了什麼。
+- 為什麼要用 `Bypass`：Windows 預設會擋下從網路下載的腳本。`Bypass` 只對這一次啟動有效，不會改系統設定。
+
+**這個程式是什麼**
+- 全部是 PowerShell 和 C# 的原始碼文字檔，可以直接打開閱讀。
+- 唯一的二進位檔是 `Lib\NAudio.dll`：NAudio 1.10.0 官方原檔，未修改，SHA256 `BC4BACC3B8B28D898F1671B79F216CCA439F95EB60CD32D3E3ECAFBECAC42780`，可以和 NuGet 官方套件 NAudio 1.10.0 裡的 `lib\net35\NAudio.dll` 比對（授權見 `Docs\THIRD-PARTY-NOTICES.md`）。
+
+**它不會做的事**
+- 不會下載或上傳任何東西，程式裡沒有網路連線的程式碼；讀 MusicXML 時也不會連到外部網址。「💬 DC」按鈕只是用你的瀏覽器開啟 Discord 頁面。
+- 不需要系統管理員權限，不改登錄檔，不會設定開機自動執行，不記錄鍵盤輸入。
+- 只會寫入這些地方：編輯器自己的資料夾（設定、`Logs\`、`Recovery\`）、你開啟的譜面所在資料夾（DTX、`set.def`、`_editor\`）、`%LOCALAPPDATA%\DTXChartEditor`（試聽暫存與自動備份），以及使用 FFmpeg 轉檔時的系統暫存資料夾。另外只會啟動你指定的 `ffmpeg.exe`、DTXMania，以及切換語言時重新啟動的 PowerShell。
+
+**怎麼自己確認**
+- 只從本專案的 GitHub Release 頁面下載。
+- 比對 SHA256：在 ZIP 所在資料夾開啟 PowerShell，執行 `Get-FileHash .\DTXChartEditor-v0.9.5.zip`，結果要和 Release 頁面上寫的一樣。
+- 可以把 ZIP 上傳到 VirusTotal 檢查，也可以直接閱讀原始碼。
+- 如果還是不放心，就不要執行。請不要為了這個編輯器關閉防毒軟體或加入排除清單。
 ## 常見問題
 
 | 狀況 | 處理方式 |
 |---|---|
-| 不能播放，提示找不到 `NAudio.dll` | 雙擊 `Install_NAudio.cmd`，再重新啟動編輯器 |
-| 手動放了 `NAudio.dll` 還是不能播放 | 確認是 1.10 版，並對這個檔案「解除封鎖」 |
+| 不能播放，提示找不到 `NAudio.dll` | 把下載的 ZIP 重新完整解壓縮到新資料夾，再啟動編輯器 |
+| 有 `NAudio.dll` 還是不能播放 | 確認是 1.10 版；解壓縮前對 ZIP「解除封鎖」 |
 | OGG 沒有聲音，或要求選擇 `ffmpeg.exe` | 照上面放好 `ffmpeg.exe`，再重新啟動編輯器 |
 | 雙擊後沒有反應，或黑色視窗顯示錯誤 | 看 `Logs\Launcher.log`，裡面有原因 |
 | 黑色視窗不見了 | 正常，編輯器開好後會自動隱藏 |
@@ -85,12 +106,11 @@ Get-ChildItem -Recurse | Unblock-File
 ## 資料夾
 | 位置 | 內容 |
 |---|---|
-| 最上層 | 啟動檔 `Start_Editor.cmd`、`Install_NAudio.cmd`，以及 `README.md`、`LICENSE` |
+| 最上層 | 啟動檔 `Start_Editor.cmd`，以及 `README.md`、`LICENSE` |
 | `App\` | 主程式：`DTXChartEditor.ps1`、`Start-Editor.ps1` |
-| `Modules\` | 輔助模組：`DtxResourceSafety.ps1`、`DtxPlaybackEngine.cs`、`DtxSmoothRenderer.cs`、`DtxBpmDiag.cs`、`DtxArrange.cs`、`DtxUiWatch.cs`（卡住偵測）、`Install-NAudio.ps1`、`Check-Modules.ps1` |
-| `Tests\` | 自動測試；`Verify_Editor.cmd` 一次跑全部 |
+| `Modules\` | 輔助模組：`DtxResourceSafety.ps1`、`DtxPlaybackEngine.cs`、`DtxSmoothRenderer.cs`、`DtxBpmDiag.cs`、`DtxArrange.cs`、`DtxUiWatch.cs`（卡住偵測）、`Check-Modules.ps1` |
 | `Docs\` | `BPM校正說明.md`、`README.en.md`（英文說明）、`THIRD-PARTY-NOTICES.md`（第三方授權） |
-| `Lib\` | 放 `NAudio.dll`（不隨附，第一次啟動時下載） |
+| `Lib\` | `NAudio.dll`（NAudio 1.10.0，隨附，未修改） |
 | `Logs\` | 執行紀錄（執行時自動產生，不會上傳到 GitHub）；`UiWatch.log` 只在編輯器卡住時才會寫 |
 | 最上層的個人設定 | 執行時自動產生：`UiLanguage.txt`、`FFmpeg_Path.txt`、`DTXMania_Path.txt`、`DTXMania_Programs.txt`、`ProjectFolder.txt`、`SoundPanel.txt`、`Waveform.txt`、`WaveformRefs.txt`、`LaneLayout.txt`、`BGM_BPM_Tags.txt`。只對這台電腦有效，分享編輯器時不用附上 |
 | `%LOCALAPPDATA%\DTXChartEditor\` | 解碼暫存檔（`PreviewCache`，自動清理）與自動備份（`AutoBackup`） |
@@ -266,9 +286,6 @@ Get-ChildItem -Recurse | Unblock-File
 - 大量變速或 BPM > 240：信心度最高只到「中」。
 - 可信度中／低的結果只是建議，請播放確認後再決定。
 - 多鈸等額外通道、時間伸縮：目前不支援。
-
-## 測試
-雙擊 `Tests\Verify_Editor.cmd` 全部應為 PASS（每組各跑一次，約 10 分鐘）。
 
 ## 授權
 MIT 授權＋署名條款，詳見 `LICENSE`。可自由使用、修改、再發布，但畫面上的作者署名「一條海參」必須保留，不得刪除或修改。

@@ -217,6 +217,8 @@ function Get-DtxSafeSavePlan([string]$destination) {
     # Generate the final note streams without mutating live editor state.
     $out=New-Object System.Collections.ArrayList
     $completed=@{}
+    # v0.9.5: notes grouped once (see New-EventLineIndex); without it Build-EventLines filters all notes per bar
+    $evIndex=$null;if(Get-Command New-EventLineIndex -CommandType Function -ErrorAction SilentlyContinue){$evIndex=New-EventLineIndex}
     foreach($line in $script:lines){
         $w=$script:regexWav.Match([string]$line)
         if($w.Success){
@@ -233,14 +235,14 @@ function Get-DtxSafeSavePlan([string]$destination) {
         if(-not $script:edited.ContainsKey($key)){[void]$out.Add([string]$line);continue}
         if($completed.ContainsKey($key)){continue}
         $completed[$key]=$true
-        foreach($replacement in @(Build-EventLines $bar $ch)){if($replacement){[void]$out.Add([string]$replacement)}}
+        foreach($replacement in @(Build-EventLines $bar $ch $evIndex)){if($replacement){[void]$out.Add([string]$replacement)}}
     }
     # New event lines (bar/channel had no line before) are inserted in bar order, not appended at the end.
     $newLines=New-Object System.Collections.ArrayList
     foreach($key in @($script:edited.Keys | Sort-Object)){
         if($completed.ContainsKey($key)){continue}
         $parts=$key.Split('_')
-        foreach($replacement in @(Build-EventLines ([int]$parts[0]) $parts[1])){if($replacement){[void]$newLines.Add([pscustomobject]@{Bar=[int]$parts[0];Text=[string]$replacement})}}
+        foreach($replacement in @(Build-EventLines ([int]$parts[0]) $parts[1] $evIndex)){if($replacement){[void]$newLines.Add([pscustomobject]@{Bar=[int]$parts[0];Text=[string]$replacement})}}
     }
     foreach($nl in $newLines){
         $at=$out.Count

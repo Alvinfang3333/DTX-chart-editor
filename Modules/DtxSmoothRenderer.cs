@@ -14,6 +14,8 @@ public sealed class DtxVisualNote {
     public double Fraction { get; set; }
     public int Lane { get; set; }
     public string SoundId { get; set; }
+    public int Half { get; set; }       // 0 whole lane, 1 left half, 2 right half (CY + RD at one place in the merged view)
+    public string Color { get; set; }   // null = the lane colour
 }
 // Narrow waveform column beside the chart. It only reads data and draws; it never touches the DTX.
 public sealed class DtxWaveStrip : FrameworkElement {
@@ -70,6 +72,101 @@ public sealed class DtxWaveStrip : FrameworkElement {
         InvalidateVisual();
     }
     public void SetLaneStatus(string text) { lanes = true; Status = text ?? ""; InvalidateVisual(); }
+    // ---- v0.9.5: the waveform (low band / full band) in the left lane, from DtxWaveLevels (see the audio module).
+    private float[][] wLowMin, wLowMax, wFullMin, wFullMax; private double wFs = 2000.0;
+    public int View = 0;                       // 0 = low band, 1 = full band, 2 = low band over a faint full band
+    public string LabelLow = "BASS", LabelFull = "FULL", LabelBoth = "BASS+FULL";
+    public bool HasWave { get { return wLowMin != null && wLowMin.Length > 0 && wLowMin[0].Length > 0; } }
+    public void SetWave(float[][] lowMin, float[][] lowMax, float[][] fullMin, float[][] fullMax, double fs) {
+        wLowMin = lowMin; wLowMax = lowMax; wFullMin = fullMin; wFullMax = fullMax; wFs = fs > 1 ? fs : 2000.0; InvalidateVisual();
+    }
+    public void SetView(int view) { View = view < 0 || view > 2 ? 0 : view; InvalidateVisual(); }
+    // ---- v0.9.5: a MusicXML bass part instead of a waveform: one bar per note, pitch = across (low left),
+    // start / end = the chart times (seconds, offset already included), note name when there is room.
+    private double[] nStart, nEnd; private int[] nMidi; private string[] nName; private int nLo, nHi;
+    public string LabelNotes = "BASS (XML)";
+    public string SourceName = "";             // shown under the lane title: which file is drawn
+    public bool HasNotes { get { return nStart != null; } }
+    public int NoteCount { get { return nStart == null ? 0 : nStart.Length; } }
+    public void SetNotes(double[] startSec, double[] endSec, int[] midi, string[] names) {
+        if (startSec == null || endSec == null || midi == null || startSec.Length != endSec.Length || midi.Length != startSec.Length) { nStart = null; nEnd = null; nMidi = null; nName = null; InvalidateVisual(); return; }
+        nStart = startSec; nEnd = endSec; nMidi = midi; nName = names != null && names.Length == midi.Length ? names : null;
+        nLo = int.MaxValue; nHi = int.MinValue; foreach (int m in midi) { if (m < nLo) nLo = m; if (m > nHi) nHi = m; }
+        if (midi.Length == 0) { nLo = 28; nHi = 52; }
+        while (nHi - nLo < 11) { nLo--; if (nHi - nLo < 11) nHi++; }
+        InvalidateVisual();
+    }
+    // y (px from the top) of a chart time, the same mapping the lane uses (for tests and the editor)
+    public double YAtSeconds(double sec, double height) { double judgeY = Math.Max(12.0, height - 24.0); return judgeY + (origin - BarAtChartSec(sec)) * BarHeight; }
+    public double NoteX(int midi, double laneWidth) { int span = nHi - nLo + 1; double cw = (laneWidth - 6.0) / span; return 3.0 + (midi - nLo) * cw; }
+    private static readonly Brush noteFill = B(0xD8, 0x3F, 0xD0, 0xF0), noteHead = B(0xFF, 0xD8, 0xFA, 0xFF), noteText = B(0xFF, 0xE8, 0xF6, 0xFF), beatLine = B(0xFF, 0x16, 0x22, 0x3A);
+    private void DrawNotes(DrawingContext dc, double laneW, double h, double judgeY, double ppd) {
+        if (nStart == null) return;
+        int span = nHi - nLo + 1; double cw = (laneW - 6.0) / span, bw = Math.Max(2.0, cw - 1.0);
+        for (int i = 0; i < nStart.Length; i++) {
+            double y0 = judgeY + (origin - BarAtChartSec(nStart[i])) * BarHeight, y1 = judgeY + (origin - BarAtChartSec(nEnd[i])) * BarHeight;
+            if (y0 < -2 || y1 > h + 2) continue;
+            double full = Math.Abs(y0 - y1), x = NoteX(nMidi[i], laneW), len = Math.Max(2.0, full - Math.Min(3.0, full * 0.15));   // small gap: repeated notes stay apart
+            dc.DrawRectangle(noteFill, null, new Rect(x, y0 - len, bw, len));
+            dc.DrawRectangle(noteHead, null, new Rect(x - 1, y0 - 2, bw + 2, 2));
+            if (nName != null && len >= 13) {
+                double tx = x + bw + 1; if (tx > laneW - 16) tx = x - 16; if (tx < 1) tx = 1;
+                Text(dc, nName[i], tx, y0 - 12, 8.5, noteText, ppd);
+            }
+        }
+    }
+    private static float Interp(float[] a, double u) {
+        if (u <= 0) return a[0]; int i = (int)u; if (i >= a.Length - 1) return a[a.Length - 1];
+        double f = u - i; return (float)(a[i] * (1 - f) + a[i + 1] * f);
+    }
+    // min / max of the signal between two times (in level-0 values). Short spans: the samples themselves, linearly
+    // interpolated at both ends (so a close zoom draws the oscillation as one continuous line); longer spans: the
+    // coarsest level whose values are at most a quarter of the span.
+    public static void RangeMinMax(float[][] mins, float[][] maxs, double u0, double u1, out float lo, out float hi) {
+        lo = 0f; hi = 0f;
+        if (mins == null || mins.Length == 0) return;
+        int n0 = mins[0].Length; if (n0 == 0) return;
+        if (u1 < u0) { double t = u0; u0 = u1; u1 = t; }
+        if (u1 < 0 || u0 > n0 - 1) return;
+        double span = u1 - u0;
+        if (span < 8) {
+            float a = Interp(mins[0], u0), b = Interp(maxs[0], u0), c = Interp(mins[0], u1), d = Interp(maxs[0], u1);
+            lo = Math.Min(a, c); hi = Math.Max(b, d);
+            for (int i = Math.Max(0, (int)Math.Ceiling(u0)); i <= Math.Min(n0 - 1, (int)Math.Floor(u1)); i++) { if (mins[0][i] < lo) lo = mins[0][i]; if (maxs[0][i] > hi) hi = maxs[0][i]; }
+            return;
+        }
+        int lv = 0; double size = 1;
+        while (lv + 1 < mins.Length && size * 4 <= span / 4) { lv++; size *= 4; }
+        float[] mn = mins[lv], mx = maxs[lv];
+        int i0 = Math.Max(0, (int)Math.Floor(Math.Max(0, u0) / size)), i1 = Math.Min(mn.Length - 1, (int)Math.Floor(Math.Min(n0 - 1, u1) / size));
+        lo = float.MaxValue; hi = float.MinValue;
+        for (int i = i0; i <= i1; i++) { if (mn[i] < lo) lo = mn[i]; if (mx[i] > hi) hi = mx[i]; }
+        if (lo > hi) { lo = 0f; hi = 0f; }
+    }
+    private static readonly Brush lowFill = B(0xF0, 0x3F, 0xD0, 0xF0), fullFill = B(0xE0, 0x9A, 0xA8, 0xC8), fullFaint = B(0x48, 0xB0, 0xB8, 0xD0), centreBrush = B(0x30, 0xFF, 0xFF, 0xFF);
+    private void DrawWave(DrawingContext dc, double x0, double width, double h, double judgeY, float[][] mins, float[][] maxs, Brush brush) {
+        int rows = (int)Math.Ceiling(h);
+        if (rows < 2 || mins == null) return;
+        double cx = x0 + width / 2.0, half = Math.Max(2.0, width / 2.0 - 2.0);
+        var left = new List<Point>(rows + 2); var right = new List<Point>(rows + 2);
+        double prevU = (SecAtBar(origin + judgeY / BarHeight) - offsetSec) * wFs;   // time at y = 0
+        for (int y = 0; y <= rows; y++) {
+            double u = (SecAtBar(origin + (judgeY - (y + 1)) / BarHeight) - offsetSec) * wFs;   // time at the bottom of this row
+            float lo, hi; RangeMinMax(mins, maxs, u, prevU, out lo, out hi); prevU = u;
+            double xl = cx + lo * half, xr = cx + hi * half;
+            if (xr - xl < 1.0) { double m = (xl + xr) / 2.0; xl = m - 0.5; xr = m + 0.5; }
+            left.Add(new Point(xl, y)); right.Add(new Point(xr, y));
+        }
+        var geo = new StreamGeometry();
+        using (StreamGeometryContext ctx = geo.Open()) {
+            ctx.BeginFigure(left[0], true, true);
+            ctx.PolyLineTo(left, true, false);
+            right.Reverse();
+            ctx.PolyLineTo(right, true, false);
+        }
+        geo.Freeze();
+        dc.DrawGeometry(brush, null, geo);
+    }
     // Bars where a suspected tempo change starts (same rule as the orange "?"), for the status bar.
     public double[] SuspectBars() {
         int n = Math.Min(tSec.Length, Math.Min(tBpm.Length, tConf.Length));
@@ -134,18 +231,33 @@ public sealed class DtxWaveStrip : FrameworkElement {
     }
     private void RenderLanes(DrawingContext dc, double w, double h, double judgeY) {
         double ppd = 1.0; try { ppd = VisualTreeHelper.GetDpi(this).PixelsPerDip; } catch { }
-        double bassW = Math.Round(w * 0.42), x0 = bassW + 1, tw = w - x0;
+        double bassW = Math.Round(w * (HasWave || HasNotes ? 0.6 : 0.42)), x0 = bassW + 1, tw = w - x0;
         dc.DrawRectangle(laneBack2, null, new Rect(x0, 0, tw, h));
         dc.DrawRectangle(divider, null, new Rect(bassW, 0, 1, h));
         int firstBar = (int)Math.Floor(origin - (h - judgeY) / BarHeight) - 1;
         int lastBar = (int)Math.Ceiling(origin + judgeY / BarHeight) + 1;
+        // v0.9.5: beat lines (the bar's own length in beats), as in the chart, when they are at least 8 px apart
+        for (int b = Math.Max(0, firstBar); b <= Math.Min(lastBar, barBeats.Length - 2); b++) {
+            double beats = barBeats[b + 1] - barBeats[b]; int nb = (int)Math.Ceiling(beats - 1e-6);
+            if (nb < 2 || BarHeight / beats < 8) continue;
+            for (int k = 1; k < nb; k++) { double y = judgeY + (origin - b - k / beats) * BarHeight; if (y >= 0 && y <= h) dc.DrawRectangle(beatLine, null, new Rect(0, y, w, 1)); }
+        }
         for (int b = Math.Max(0, firstBar); b <= lastBar; b++) {
             double y = judgeY + (origin - b) * BarHeight;
             if (y >= 0 && y <= h) dc.DrawRectangle(barLine, null, new Rect(0, y, w, 1));
         }
-        // left: low-end accents, one tick per accent, longer and brighter = stronger
+        // left: the waveform (v0.9.5); without one, the low-end accents, one tick per accent, longer and brighter = stronger
         double cx = bassW / 2.0, maxW = Math.Max(4.0, bassW - 6.0);
-        for (int i = 0; i < accSec.Length; i++) {
+        if (HasNotes) DrawNotes(dc, bassW, h, judgeY, ppd);
+        else if (HasWave) {
+            dc.DrawRectangle(centreBrush, null, new Rect(Math.Round(cx), 0, 1, h));
+            if (View == 1) DrawWave(dc, 0, bassW, h, judgeY, wFullMin, wFullMax, fullFill);
+            else {
+                if (View == 2) DrawWave(dc, 0, bassW, h, judgeY, wFullMin, wFullMax, fullFaint);
+                DrawWave(dc, 0, bassW, h, judgeY, wLowMin, wLowMax, lowFill);
+            }
+        }
+        for (int i = 0; i < (HasWave || HasNotes ? 0 : accSec.Length); i++) {
             double cs = accSec[i] + offsetSec;
             double y = judgeY + (origin - BarAtChartSec(cs)) * BarHeight;
             if (y < -4 || y > h + 4) continue;
@@ -197,7 +309,8 @@ public sealed class DtxWaveStrip : FrameworkElement {
                 Text(dc, fv[best].ToString("0.0", CultureInfo.InvariantCulture), x0 + 2, y - 12, 9.5, br, ppd);
             }
         }
-        Text(dc, "BASS", 3, 2, 9, headBrush, ppd);
+        Text(dc, HasNotes ? LabelNotes : (HasWave ? (View == 1 ? LabelFull : (View == 2 ? LabelBoth : LabelLow)) : "BASS"), 3, 2, 9, headBrush, ppd);
+        if (!string.IsNullOrEmpty(SourceName)) { dc.DrawRectangle(laneBack2, null, new Rect(0, 13, bassW, 12)); Text(dc, SourceName.Length > 14 ? SourceName.Substring(0, 13) + "…" : SourceName, 3, 13, 8.5, susBrush, ppd); }
         Text(dc, "BPM", x0 + 3, 2, 9, headBrush, ppd);
         if (!string.IsNullOrEmpty(Status)) Text(dc, Status, x0 + 3, 13, 9, headBrush, ppd);
     }
@@ -290,9 +403,10 @@ public sealed class DtxSmoothRenderer : IDisposable {
         anchorBar = Double.NaN;
         if (!running) Rebuild(GetBar(audioPosition()));
     }
+    private readonly int laneCount;   // every lane incl. BGM + accompaniment (the last two)
     private readonly Brush[] laneBrushes;
     private readonly Brush[] laneHighlightBrushes;
-    private readonly bool[] laneHighlights = new bool[11];
+    private readonly bool[] laneHighlights;
     public void SetLaneHighlight(int lane, bool enabled) {
         if (lane < 0 || lane >= laneHighlights.Length) throw new ArgumentOutOfRangeException("lane");
         if (disposed) return;
@@ -353,8 +467,11 @@ public sealed class DtxSmoothRenderer : IDisposable {
         noteTextBrush = GetBrush("#FFFFFF");
         noteTypeface = new Typeface(new FontFamily("Consolas"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
         if (barHeight <= 0 || noteHeight <= 0) throw new ArgumentException("Invalid chart dimensions");
-        laneBrushes = new Brush[11];
-        laneHighlightBrushes = new Brush[11];
+        if (laneColors == null || laneColors.Length < 3) throw new ArgumentException("Playback renderer requires lane colours");
+        laneCount = laneColors.Length;
+        laneBrushes = new Brush[laneCount];
+        laneHighlightBrushes = new Brush[laneCount];
+        laneHighlights = new bool[laneCount];
         for (int i = 0; i < laneBrushes.Length; i++) {
             laneBrushes[i] = GetBrush(laneColors[i]);
             Color color = ((SolidColorBrush)laneBrushes[i]).Color;
@@ -438,7 +555,7 @@ public sealed class DtxSmoothRenderer : IDisposable {
         judge.Width=w; Canvas.SetLeft(judge,0); Canvas.SetTop(judge,judgeY);
         // Draw roughly two full viewports of future/previous measures around anchor.
         double pad=Math.Max(4.0*barHeight,h*1.7);
-        double cw=(w-Left)/11.0;
+        double cw=(w-Left)/laneCount;
         double cellHeight=barHeight/16.0;
         double pixelsPerDip=VisualTreeHelper.GetDpi(chart).PixelsPerDip;
         double lowY=-pad, highY=h+pad;
@@ -446,9 +563,9 @@ public sealed class DtxSmoothRenderer : IDisposable {
         int last=Math.Min(barBeats.Length-1,(int)Math.Ceiling(bar+(judgeY-lowY)/barHeight)+2);
         DrawingGroup group=new DrawingGroup();
         using (DrawingContext dc=group.Open()) {
-            for (int lane=0;lane<11;lane++) {
+            for (int lane=0;lane<laneCount;lane++) {
                 double x=Left+lane*cw;
-                dc.DrawRectangle(GetBrush(lane>=9?"#202543":(lane%2==0?"#141F35":"#101B30")),null,new Rect(x,lowY,cw,highY-lowY));
+                dc.DrawRectangle(GetBrush(lane>=laneCount-2?"#202543":(lane%2==0?"#141F35":"#101B30")),null,new Rect(x,lowY,cw,highY-lowY));
                 if (laneHighlights[lane]) dc.DrawRectangle(laneHighlightBrushes[lane],null,new Rect(x,lowY,cw,highY-lowY));
                 dc.DrawRectangle(GetBrush("#334265"),null,new Rect(x,lowY,2,highY-lowY));
                 dc.DrawRectangle(laneBrushes[lane],null,new Rect(x+1,lowY,cw-2,4));
@@ -469,13 +586,14 @@ public sealed class DtxSmoothRenderer : IDisposable {
                 }
             }
             foreach (DtxVisualNote n in notes) {
-                if (n.Bar<first || n.Bar>last || n.Lane<0 || n.Lane>=11) continue;
+                if (n.Bar<first || n.Bar>last || n.Lane<0 || n.Lane>=laneCount) continue;
                 double y=judgeY+(bar-(n.Bar+n.Fraction))*barHeight-noteHeight/2.0;
                 if (y<lowY-noteHeight || y>highY) continue;
                 double nw=Math.Min(cw-2.0,Math.Max(19.0,cw*0.94));
                 double x=Left+n.Lane*cw+(cw-nw)/2.0;
+                if (n.Half==1) { nw=nw/2.0-0.5; } else if (n.Half==2) { nw=nw/2.0-0.5; x=x+nw+1.0; }
                 Rect noteBounds=new Rect(x,y,nw,noteHeight);
-                dc.DrawRoundedRectangle(laneBrushes[n.Lane],new Pen(GetBrush("#071321"),0.7),noteBounds,2,2);
+                dc.DrawRoundedRectangle(String.IsNullOrEmpty(n.Color)?laneBrushes[n.Lane]:GetBrush(n.Color),new Pen(GetBrush("#071321"),0.7),noteBounds,2,2);
                 string soundId=n.SoundId;
                 if (!String.IsNullOrEmpty(soundId)) {
                     FormattedText label=new FormattedText(soundId.ToUpperInvariant(),CultureInfo.InvariantCulture,

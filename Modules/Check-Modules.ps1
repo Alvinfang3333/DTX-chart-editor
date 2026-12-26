@@ -30,6 +30,10 @@ try {
   Add-Type -Path (Join-Path $root 'Modules/DtxPlaybackEngine.cs') -ReferencedAssemblies ([string[]](@($refs.ToArray()) + @($naudio))) -ErrorAction Stop
   if(-not ('DtxPlaybackEngine' -as [type])){throw 'DtxPlaybackEngine 類別未載入'}
   Log 'AUDIO_COMPILE_OK'
+  Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+  Add-Type -Path (Join-Path $root 'Modules/DtxUiWatch.cs') -ReferencedAssemblies WindowsBase,System.Windows.Forms,System.Drawing -ErrorAction Stop
+  if(-not ('DtxUiWatch' -as [type]) -or -not ('DtxWin32Owner' -as [type])){throw 'DtxUiWatch 類別未載入'}
+  Log 'UIWATCH_COMPILE_OK'
   Log 'MODULE_CHECK_PASSED'
   exit 0
 } catch {

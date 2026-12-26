@@ -47,6 +47,9 @@ public sealed class DtxPlaybackEvent {
     public string Path { get; set; }
     public float Gain { get; set; }
     public bool Bgm { get; set; }
+    // v0.9.5: the waveform's reference track (a file the user picked). Streamed like a BGM, may start before 0 s,
+    // has its own mute / volume and never takes the BGM cut. Editor playback only: it is never in the .dtx.
+    public bool Reference { get; set; }
 }
 public sealed class DtxPlaybackEngine : IDisposable {
     private WaveOutEvent output;
@@ -57,6 +60,11 @@ public sealed class DtxPlaybackEngine : IDisposable {
     private volatile string playbackError = "";
     private readonly object positionGate = new object();
     public bool BgmMuted { get { return source != null && source.BgmMuted; } set { if (source != null) source.BgmMuted=value; } }
+    // v0.9.5: live, editor playback only
+    public bool RefMuted { get { return source != null && source.RefMuted; } set { if (source != null) source.RefMuted=value; } }
+    public float RefGain { get { return source == null ? 1f : source.RefGain; } set { if (source != null) source.RefGain=value; } }
+    public float BgmGain { get { return source == null ? 1f : source.BgmGain; } set { if (source != null) source.BgmGain=value; } }
+    public int ReferenceCount { get { return source == null ? 0 : source.ReferenceCount; } }
     // Use the OUTPUT DEVICE cursor, not samples already rendered into the ahead-of-time buffer.
     // WaveOutEvent.GetPosition() returns the device-reported byte position for this playback stream.
     public double PositionSeconds {
@@ -179,6 +187,11 @@ internal sealed class DtxTimelineSource : ISampleProvider, IDisposable {
     private volatile bool muted;
     private bool disposed;
     internal bool BgmMuted { get {return muted;} set {muted=value;} }
+    private volatile bool refMuted; private float refGain=1f, bgmGain=1f;
+    internal bool RefMuted { get {return refMuted;} set {refMuted=value;} }
+    internal float RefGain { get {return refGain;} set {refGain=Math.Max(0f,Math.Min(2f,value));} }
+    internal float BgmGain { get {return bgmGain;} set {bgmGain=Math.Max(0f,Math.Min(2f,value));} }
+    internal int ReferenceCount { get { int n=0; foreach(var b in bgmVoices) if(b.IsRef) n++; return n; } }
     internal double PositionSeconds { get { return Interlocked.Read(ref publishedFrame)/(double)Rate; } }
     internal double EndSeconds { get { return Interlocked.Read(ref lastFrame)/(double)Rate; } }
     internal double BgmEndSeconds { get { return bgmEndFrame/(double)Rate; } }
@@ -216,12 +229,14 @@ internal sealed class DtxTimelineSource : ISampleProvider, IDisposable {
     private sealed class BgmVoice : IDisposable {
         internal readonly long StartFrame, EndFrame;
         internal readonly float Gain;
+        internal readonly bool IsRef;
         internal readonly AudioFileReader Reader;
         internal readonly ISampleProvider Provider;
         internal readonly float[] Buffer = new float[16384];
         internal bool Ended;
-        internal BgmVoice(string path, long startFrame, float gain, long currentFrame) {
+        internal BgmVoice(string path, long startFrame, float gain, long currentFrame, bool isRef) {
             Reader=new AudioFileReader(path);
+            IsRef=isRef;
             try {
                 double seconds=Reader.TotalTime.TotalSeconds;
                 if(double.IsNaN(seconds) || double.IsInfinity(seconds) || seconds<=0 || seconds>21600)
@@ -253,14 +268,14 @@ internal sealed class DtxTimelineSource : ISampleProvider, IDisposable {
         try {
             foreach(var ev in events) {
                 if(ev==null || String.IsNullOrWhiteSpace(ev.Path) || double.IsNaN(ev.Seconds) ||
-                   double.IsInfinity(ev.Seconds) || ev.Seconds<0) continue;
+                   double.IsInfinity(ev.Seconds) || (ev.Seconds<0 && !ev.Reference) || ev.Seconds<-21600) continue;
                 if(!File.Exists(ev.Path)) continue;
                 long start=(long)Math.Round(ev.Seconds*Rate);
                 float gain=Math.Max(0,Math.Min(2,ev.Gain));
-                if(ev.Bgm) {
-                    var bgm=new BgmVoice(ev.Path,start,gain,frame);
+                if(ev.Bgm || ev.Reference) {
+                    var bgm=new BgmVoice(ev.Path,start,gain,frame,ev.Reference);
                     lastFrame=Math.Max(lastFrame,bgm.EndFrame);
-                    bgmEndFrame=Math.Max(bgmEndFrame,bgm.EndFrame);
+                    if(!ev.Reference) bgmEndFrame=Math.Max(bgmEndFrame,bgm.EndFrame);
                     if(bgm.EndFrame<=frame) bgm.Dispose();
                     else bgmVoices.Add(bgm);
                     continue;
@@ -358,11 +373,12 @@ internal sealed class DtxTimelineSource : ISampleProvider, IDisposable {
                     if(read<=0) { bgm.Ended=true; break; }
                     read-=read%2;
                     if(read<=0) { bgm.Ended=true; break; }
-                    if(!muted) {
-                        if(!envOn) for(int i=0;i<read;i++) buffer[destination+i]+=bgm.Buffer[i]*bgm.Gain;
+                    if(!(bgm.IsRef ? refMuted : muted)) {
+                        float vg=bgm.Gain*(bgm.IsRef ? refGain : bgmGain);
+                        if(!envOn || bgm.IsRef) for(int i=0;i<read;i++) buffer[destination+i]+=bgm.Buffer[i]*vg;
                         else {
                             long fr0=first+(destination-baseDest)/2;
-                            for(int i=0;i<read;i++) buffer[destination+i]+=bgm.Buffer[i]*bgm.Gain*EnvGain(fr0+i/2);
+                            for(int i=0;i<read;i++) buffer[destination+i]+=bgm.Buffer[i]*vg*EnvGain(fr0+i/2);
                         }
                     }
                     destination+=read; remaining-=read;
@@ -414,6 +430,7 @@ public sealed class DtxBassResult {
     public double[] TempoConf = new double[0];
     public float[] Flux = new float[0];   // full-band onset (for tempo + XML alignment)
     public double FluxDt = 0.005;
+    public DtxWaveLevels Wave;   // v0.9.5: waveform of the low band (and the full band) for the side strip; null = not kept
 }
 public sealed class DtxBassJob {
     public volatile bool Done;
@@ -422,11 +439,193 @@ public sealed class DtxBassJob {
     public string Key = "";
     public DtxBassResult Result;
 }
+// ---- v0.9.5: waveform for the side strip, drawn from the samples (not an envelope).
+// Low band = 30..200 Hz, filtered forward AND backward (zero phase: a kick's attack stays where it is).
+// Both bands are kept at about 2000 values per second (low band: the filtered samples themselves, so a
+// close zoom shows the real oscillation; full band: min / max per 0.5 ms), plus coarser min / max levels
+// (each 4x coarser) so a zoomed-out view reads only a few values per pixel row. About 10 MB for 5 minutes.
+// Contrast: a gain per 0.25 s block that brings each passage (loudest within +-1 s) to the full width,
+// at most 3x (about +10 dB), so a quiet passage stays readable and silence stays flat.
+public sealed class DtxWaveLevels {
+    public double Fs;            // values per second of level 0
+    public double Seconds;
+    public float[][] LowMin, LowMax, FullMin, FullMax;   // [level][index], level k = 4^k values of level 0
+    public double MaxBoost = 3.0;
+    public long Bytes {
+        get { long b = 0; foreach (var a in new[] { LowMin, LowMax, FullMin, FullMax }) if (a != null) for (int i = 0; i < a.Length; i++) if (a[i] != null && !(a == LowMax && LowMin != null && i < LowMin.Length && ReferenceEquals(a[i], LowMin[i]))) b += a[i].Length * 4L; return b; }
+    }
+    private static void Biquad(float[] x, double fs, double f0, double q, bool high, bool backward) {
+        double w0 = 2.0 * Math.PI * f0 / fs, cw = Math.Cos(w0), alpha = Math.Sin(w0) / (2.0 * q), a0 = 1.0 + alpha;
+        double b0, b1, b2;
+        if (high) { b0 = (1.0 + cw) / 2.0 / a0; b1 = -(1.0 + cw) / a0; b2 = b0; }
+        else { b0 = (1.0 - cw) / 2.0 / a0; b1 = (1.0 - cw) / a0; b2 = b0; }
+        double a1 = -2.0 * cw / a0, a2 = (1.0 - alpha) / a0;
+        double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+        int n = x.Length;
+        for (int k = 0; k < n; k++) {
+            int i = backward ? n - 1 - k : k;
+            double xi = x[i];
+            double y = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+            x2 = x1; x1 = xi; y2 = y1; y1 = y;
+            x[i] = (float)y;
+        }
+    }
+    public const double LowHz = 30.0, HighHz = 200.0;
+    // Zero-phase band pass in place: 2nd-order high pass 30 Hz + 4th-order low pass 200 Hz, run forward then backward.
+    public static void ZeroPhaseBand(float[] x, double fs) {
+        for (int pass = 0; pass < 2; pass++) {
+            bool back = pass == 1;
+            Biquad(x, fs, LowHz, 0.70711, true, back);
+            Biquad(x, fs, HighHz, 0.5412, false, back);
+            Biquad(x, fs, HighHz, 1.3066, false, back);
+        }
+    }
+    public static DtxWaveLevels Build(float[] mono, int rate) {
+        var w = new DtxWaveLevels();
+        int dec = Math.Max(1, (int)Math.Round(rate / 2000.0));
+        w.Fs = rate / (double)dec;
+        w.Seconds = mono.Length / (double)rate;
+        int nb = (mono.Length + dec - 1) / dec;
+        float[] fmin = new float[nb], fmax = new float[nb];
+        for (int b = 0; b < nb; b++) {
+            int a = b * dec, z = Math.Min(mono.Length, a + dec);
+            float lo = mono[a], hi = mono[a];
+            for (int i = a + 1; i < z; i++) { float v = mono[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
+            fmin[b] = lo; fmax[b] = hi;
+        }
+        float[] x = (float[])mono.Clone();
+        ZeroPhaseBand(x, rate);
+        float[] low = new float[nb];
+        for (int b = 0; b < nb; b++) low[b] = x[b * dec];   // band-limited to 200 Hz: every dec-th sample is exact
+        x = null;
+        ApplyContrast(low, low, w.Fs, w.MaxBoost);
+        ApplyContrast(fmin, fmax, w.Fs, w.MaxBoost);
+        w.LowMin = Pyramid(low, true, low); w.LowMax = Pyramid(low, false, low);
+        w.FullMin = Pyramid(fmin, true, null); w.FullMax = Pyramid(fmax, false, null);
+        return w;
+    }
+    // level 0 = the given array; the low band shares it between min and max
+    private static float[][] Pyramid(float[] l0, bool isMin, float[] shared) {
+        var levels = new List<float[]>(); levels.Add(l0);
+        float[] cur = l0;
+        while (cur.Length > 8) {
+            int n = (cur.Length + 3) / 4; float[] nx = new float[n];
+            for (int i = 0; i < n; i++) {
+                int a = i * 4, z = Math.Min(cur.Length, a + 4); float v = cur[a];
+                for (int k = a + 1; k < z; k++) { if (isMin ? cur[k] < v : cur[k] > v) v = cur[k]; }
+                nx[i] = v;
+            }
+            levels.Add(nx); cur = nx;
+        }
+        return levels.ToArray();
+    }
+    // lo / hi: the same array (low band) or the min / max of the full band. Scales both in place.
+    public static void ApplyContrast(float[] lo, float[] hi, double fs, double maxBoost) {
+        int n = lo.Length; if (n == 0) return;
+        int blk = Math.Max(1, (int)Math.Round(fs * 0.25));
+        int nbk = (n + blk - 1) / blk;
+        double[] pk = new double[nbk];
+        for (int b = 0; b < nbk; b++) {
+            int a = b * blk, z = Math.Min(n, a + blk); double m = 0;
+            for (int i = a; i < z; i++) { double v = Math.Max(Math.Abs(lo[i]), Math.Abs(hi[i])); if (v > m) m = v; }
+            pk[b] = m;
+        }
+        var loud = new List<double>(); foreach (double v in pk) if (v > 1e-4) loud.Add(v);
+        if (loud.Count == 0) return;
+        loud.Sort();
+        double g = loud[Math.Min(loud.Count - 1, (int)(loud.Count * 0.98))];   // loud passages of the song
+        if (g <= 1e-9) return;
+        double floor = g / maxBoost;
+        double[] gain = new double[nbk];
+        for (int b = 0; b < nbk; b++) {
+            double m = 0; for (int k = Math.Max(0, b - 4); k <= Math.Min(nbk - 1, b + 4); k++) if (pk[k] > m) m = pk[k];
+            gain[b] = 0.95 / Math.Max(m, floor);
+        }
+        for (int i = 0; i < n; i++) {
+            double pos = (i + 0.5) / blk - 0.5; int b0 = (int)Math.Floor(pos); double f = pos - b0;
+            int ba = Math.Max(0, Math.Min(nbk - 1, b0)), bb = Math.Max(0, Math.Min(nbk - 1, b0 + 1));
+            double gg = gain[ba] * (1 - f) + gain[bb] * f;
+            lo[i] = (float)Math.Max(-1.0, Math.Min(1.0, lo[i] * gg));
+            if (!ReferenceEquals(lo, hi)) hi[i] = (float)Math.Max(-1.0, Math.Min(1.0, hi[i] * gg));
+        }
+    }
+}
+// v0.9.5: lines a reference file up with the BGM. Both are reduced to an onset curve (rise of the log level of the
+// full band, 200 per second, then 1000 per second around the best match) and cross-correlated. Lag = how much later
+// (seconds) the reference has to start than the BGM so the same sounds meet; Reliable only with a clear single peak.
+public sealed class DtxRefAlignResult {
+    public double Lag; public double Score; public double Ratio; public bool Reliable; public string Reason = "";
+}
+public static class DtxWaveAlign {
+    public static double MinScore = 0.2, MinRatio = 1.12, MaxCompareSeconds = 150.0;
+    public static double[] Onsets(DtxWaveLevels w, double rate, double fromSec, double toSec) {
+        if (w == null || w.FullMax == null || w.FullMax.Length == 0) return new double[0];
+        float[] mx = w.FullMax[0], mn = w.FullMin[0];
+        int n = (int)Math.Max(0, Math.Floor((toSec - fromSec) * rate));
+        var env = new double[n];
+        for (int k = 0; k < n; k++) {
+            int a = (int)Math.Floor((fromSec + k / rate) * w.Fs), z = (int)Math.Floor((fromSec + (k + 1) / rate) * w.Fs);
+            if (z <= a) z = a + 1;
+            float hi = 0f, lo = 0f;
+            for (int i = Math.Max(0, a); i < Math.Min(mx.Length, z); i++) { if (mx[i] > hi) hi = mx[i]; if (mn[i] < lo) lo = mn[i]; }
+            env[k] = Math.Log(1.0 + 30.0 * (hi - lo));
+        }
+        var o = new double[n];
+        for (int k = 1; k < n; k++) { double d = env[k] - env[k - 1]; o[k] = d > 0 ? d : 0; }
+        return o;   // not mean-removed: silence must add nothing (two silent stretches would otherwise "match")
+    }
+    // normalised correlation (cosine) of r[i+d] with g[i] over their overlap; at least minOverlap values must overlap
+    private static double Corr(double[] r, double[] g, int d, int minOverlap) {
+        double s = 0, sr = 0, sg = 0;
+        int i0 = Math.Max(0, -d), i1 = Math.Min(g.Length, r.Length - d);
+        if (i1 - i0 < minOverlap) return 0;
+        for (int i = i0; i < i1; i++) { double a = r[i + d], b = g[i]; s += a * b; sr += a * a; sg += b * b; }
+        if (sr <= 1e-12 || sg <= 1e-12) return 0;
+        return s / Math.Sqrt(sr * sg);
+    }
+    public static System.Threading.Tasks.Task<DtxRefAlignResult> AlignAsync(DtxWaveLevels reference, DtxWaveLevels bgm, double maxLagSec) {
+        return System.Threading.Tasks.Task.Run(() => Align(reference, bgm, maxLagSec));
+    }
+    public static DtxRefAlignResult Align(DtxWaveLevels reference, DtxWaveLevels bgm, double maxLagSec) {
+        var res = new DtxRefAlignResult();
+        if (reference == null || bgm == null) { res.Reason = "no-wave"; return res; }
+        double cmp = Math.Min(MaxCompareSeconds, bgm.Seconds);
+        const double R1 = 200.0;
+        double[] g = Onsets(bgm, R1, 0, cmp), r = Onsets(reference, R1, 0, reference.Seconds);
+        int maxLag = (int)Math.Round(maxLagSec * R1);
+        double best = double.MinValue; int bestD = 0;
+        var c = new double[2 * maxLag + 1];
+        int minOv = (int)Math.Max(5 * R1, 0.4 * Math.Min(r.Length, g.Length));
+        for (int d = -maxLag; d <= maxLag; d++) { double v = Corr(r, g, d, minOv); c[d + maxLag] = v; if (v > best) { best = v; bestD = d; } }
+        double second = 0; int guard = (int)(0.06 * R1);
+        for (int d = -maxLag; d <= maxLag; d++) if (Math.Abs(d - bestD) > guard && c[d + maxLag] > second) second = c[d + maxLag];
+        // fine: 1000 per second within +-15 ms of the coarse peak, the parts of both files around it
+        const double R2 = 1000.0;
+        double coarse = bestD / R1;
+        double g0 = 0, g1 = cmp, r0 = Math.Max(0, g0 + coarse - 0.05), r1 = Math.Min(reference.Seconds, g1 + coarse + 0.05);
+        double[] g2 = Onsets(bgm, R2, g0, g1), r2 = Onsets(reference, R2, r0, r1);
+        int baseD = (int)Math.Round((coarse - (r0 - g0)) * R2);
+        double fb = double.MinValue; int fd = baseD; var fc = new double[31];
+        for (int k = -15; k <= 15; k++) { double v = Corr(r2, g2, baseD + k, (int)(0.3 * Math.Min(r2.Length, g2.Length))); fc[k + 15] = v; if (v > fb) { fb = v; fd = baseD + k; } }
+        double sub = 0; int fi = fd - baseD + 15;
+        if (fi > 0 && fi < 30) { double a = fc[fi - 1], b = fc[fi], cc = fc[fi + 1], den = a - 2 * b + cc; if (Math.Abs(den) > 1e-12) sub = Math.Max(-0.5, Math.Min(0.5, 0.5 * (a - cc) / den)); }
+        double delay = (fd + sub) / R2 + (r0 - g0);   // reference file time - BGM file time of the same sound
+        res.Lag = -delay;
+        res.Score = best; res.Ratio = second > 1e-9 ? best / second : 99.0;
+        if (best < MinScore) res.Reason = "weak";
+        else if (res.Ratio < MinRatio) res.Reason = "ambiguous";
+        else if (Math.Abs(bestD) >= maxLag) res.Reason = "edge";
+        else res.Reliable = true;
+        return res;
+    }
+}
 public static class DtxBassAnalysis {
     public const double LowPassHz = 150.0;
     public const double FrameRate = 200.0;
     public static double WindowSec = 10.0, HopSec = 1.0;
     private static readonly Dictionary<string, DtxBassResult> cache = new Dictionary<string, DtxBassResult>();
+    private static readonly List<string> waveOrder = new List<string>();
+    public static int MaxWaves = 3;   // v0.9.5: waveforms kept (BGM + reference + one more) (about 10 MB each for 5 minutes); older ones are rebuilt when needed
 
     // Same file (path + size + modified time) = same analysis; computed once per editor session.
     public static string CacheKey(string path) {
@@ -443,10 +642,15 @@ public static class DtxBassAnalysis {
         var th = new Thread(delegate() {
             try {
                 DtxBassResult r = Analyse(path, job);
-                lock (cache) { cache[job.Key] = r; }
+                lock (cache) {
+                    cache[job.Key] = r;
+                    waveOrder.Remove(job.Key); waveOrder.Add(job.Key);
+                    while (waveOrder.Count > MaxWaves) { DtxBassResult old; if (cache.TryGetValue(waveOrder[0], out old)) old.Wave = null; waveOrder.RemoveAt(0); }
+                }
                 job.Result = r;
             } catch (Exception ex) { job.Error = ex.Message; }
             job.Done = true;
+            try { GC.Collect(2, GCCollectionMode.Forced, false); } catch { }   // the decoded song (tens of MB) is garbage now; background collection, the window does not wait
         });
         th.IsBackground = true;
         th.Priority = ThreadPriority.BelowNormal;
@@ -459,19 +663,30 @@ public static class DtxBassAnalysis {
         using (var reader = new AudioFileReader(path)) {
             int ch = reader.WaveFormat.Channels; rate = reader.WaveFormat.SampleRate;
             if (ch < 1 || rate < 8000) throw new InvalidDataException("Unsupported audio format: " + path);
-            var list = new List<float>(rate * 240);
+            // v0.9.5: one array of the expected size (was a growing list + a copy: about 3x the memory)
+            long expect = 0; try { expect = reader.Length / (4L * ch); } catch { expect = 0; }
+            if (expect > (long)rate * 3600) throw new InvalidDataException("Audio longer than one hour: " + path);
+            float[] arr = new float[Math.Max(rate, (int)Math.Min(int.MaxValue / 2, expect + rate))];
+            int count = 0;
             var buf = new float[rate * ch];
             int read;
             while ((read = reader.Read(buf, 0, buf.Length)) > 0) {
                 for (int i = 0; i + ch <= read; i += ch) {
                     float s = 0f; for (int c = 0; c < ch; c++) s += buf[i + c];
-                    list.Add(s / ch);
+                    if (count == arr.Length) Array.Resize(ref arr, arr.Length + arr.Length / 2 + rate);
+                    arr[count++] = s / ch;
                 }
-                if (list.Count > (long)rate * 3600) throw new InvalidDataException("Audio longer than one hour: " + path);
+                if (count > (long)rate * 3600) throw new InvalidDataException("Audio longer than one hour: " + path);
             }
-            mono = list.ToArray();
+            if (count != arr.Length) Array.Resize(ref arr, count);
+            mono = arr;
         }
-        return AnalyseSamples(mono, rate, job);
+        if (job != null) job.Progress = "wave";
+        DtxWaveLevels wave = null;
+        try { wave = DtxWaveLevels.Build(mono, rate); } catch (OutOfMemoryException) { wave = null; }
+        DtxBassResult r = AnalyseSamples(mono, rate, job);
+        r.Wave = wave;
+        return r;
     }
 
     private static void Biquad(float[] x, double fs, double f0, double q) {
@@ -500,14 +715,15 @@ public static class DtxBassAnalysis {
         int n = x.Length / hop;
         if (n < 400) return r;   // < 2 s: nothing to show
         // RMS over a 25 ms window (longer than one period of a 40 Hz tone, so the envelope does not ripple)
-        double[] sq = new double[x.Length + 1];
-        for (int i = 0; i < x.Length; i++) sq[i + 1] = sq[i] + (double)x[i] * x[i];
+        // v0.9.5: summed per frame (the old prefix-sum array took 8 bytes per sample)
         int half = Math.Max(1, (int)(0.0125 * rate));
         double[] e = new double[n];
         for (int f = 0; f < n; f++) {
             int c = f * hop + hop / 2, a = Math.Max(0, c - half), z = Math.Min(x.Length, c + half);
-            e[f] = Math.Log(1.0 + 1000.0 * Math.Sqrt((sq[z] - sq[a]) / Math.Max(1, z - a)));
+            double acc = 0; for (int i = a; i < z; i++) acc += (double)x[i] * x[i];
+            e[f] = Math.Log(1.0 + 1000.0 * Math.Sqrt(acc / Math.Max(1, z - a)));
         }
+        x = null;
         // onset = rise of the envelope over 15 ms, minus a 0.4 s moving average
         double[] d = new double[n];
         for (int i = 3; i < n; i++) { double v = e[i] - e[i - 3]; d[i] = v > 0 ? v : 0; }

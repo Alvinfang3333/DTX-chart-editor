@@ -16,23 +16,8 @@ try {
         if(-not (Test-Path -LiteralPath (Join-Path $root $filename))){throw ('缺少主程式必要檔案：'+$filename)}
     }
     $naudio=Join-Path $root 'Lib\NAudio.dll'
-    if(-not (Test-Path -LiteralPath $naudio)) {
-        $reply=[System.Windows.MessageBox]::Show(
-           '目前找不到 Lib\NAudio.dll（NAudio 1.10）。'+"`n`n"+
-           '完整編輯器仍可啟動、編輯 Note、管理引用及儲存 DTX，但播放功能需要 NAudio。'+"`n`n"+
-           '是否現在從 NuGet 官方來源下載並安裝 NAudio 1.10？（選否可先測試編輯功能）',
-           'DTX Chart Editor v0.9.5 — 播放元件', 'YesNo','Question')
-        if($reply -eq [System.Windows.MessageBoxResult]::Yes) {
-            try {
-                & (Join-Path $root 'Modules/Install-NAudio.ps1')
-                if(-not (Test-Path -LiteralPath $naudio)){throw '安裝程式未產生 Lib\NAudio.dll'}
-                [System.Windows.MessageBox]::Show('NAudio 安裝完成，可以測試鼓譜播放。','安裝成功','OK','Information')|Out-Null
-            } catch {
-                Write-LauncherLog ('NAUDIO_INSTALL_FAILED '+$_.Exception.ToString())
-                [System.Windows.MessageBox]::Show(('NAudio 安裝未完成：'+$_.Exception.Message+"`n"+'仍可繼續測試非播放功能。'),'音訊元件安裝失敗','OK','Warning')|Out-Null
-            }
-        }
-    }
+    # NAudio.dll ships in Lib\ (nothing is downloaded). If it is missing, the editor still starts; playback explains how to restore it.
+    if(-not (Test-Path -LiteralPath $naudio)){Write-LauncherLog 'NAUDIO_MISSING Lib\NAudio.dll'}
     Write-LauncherLog 'FULL_EDITOR_START v0.9.5'
     & (Join-Path $root 'App/DTXChartEditor.ps1')
     Write-LauncherLog 'FULL_EDITOR_CLOSED'

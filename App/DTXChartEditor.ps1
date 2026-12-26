@@ -1232,7 +1232,7 @@ A1 之前沿用第一段的比例，最後一個錨點之後沿用最後一段�
 」量的，目前 BGM 是「	", the current BGM is "	」で測ったもので、現在の BGM は「	" 기준으로 잰 것이고, 현재 BGM은 "
 」。開頭不同的話秒數要重量。	". If they start differently, the seconds need to be measured again.	」です。冒頭が違う場合は秒数を測り直す必要があります。	"입니다. 시작이 다르면 초를 다시 재야 합니다.
 播放中不能套用，請先暫停（F3）	Cannot apply during playback; pause first (F3)	再生中は適用できません。先に一時停止してください（F3）	재생 중에는 적용할 수 없습니다. 먼저 일시 정지하세요(F3)
-找不到 Lib\\NAudio.dll（NAudio 1.10）。請雙擊編輯器資料夾裡的 Install_NAudio.cmd 下載，再重新啟動編輯器。	Lib\\NAudio.dll (NAudio 1.10) not found. Double-click Install_NAudio.cmd in the editor folder to download it, then restart the editor.	Lib\\NAudio.dll（NAudio 1.10）が見つかりません。エディターのフォルダーにある Install_NAudio.cmd をダブルクリックしてダウンロードし、エディターを再起動してください。	Lib\\NAudio.dll(NAudio 1.10)을 찾을 수 없습니다. 편집기 폴더의 Install_NAudio.cmd를 두 번 클릭해 다운로드한 뒤 편집기를 다시 시작하세요.
+找不到 Lib\\NAudio.dll（NAudio 1.10），無法播放。這個檔案隨 ZIP 附帶：請把下載的 ZIP 重新完整解壓縮到新資料夾，再重新啟動編輯器。	Lib\\NAudio.dll (NAudio 1.10) not found, so playback is unavailable. It comes with the ZIP: extract the downloaded ZIP again, completely, into a new folder and restart the editor.	Lib\\NAudio.dll（NAudio 1.10）が見つからないため再生できません。このファイルは ZIP に同梱されています。ダウンロードした ZIP を新しいフォルダーにもう一度すべて展開し、エディターを再起動してください。	Lib\\NAudio.dll(NAudio 1.10)을 찾을 수 없어 재생할 수 없습니다. 이 파일은 ZIP에 포함되어 있습니다. 내려받은 ZIP을 새 폴더에 다시 전부 압축 해제한 뒤 편집기를 다시 시작하세요.
 缺少 DtxPlaybackEngine.cs	DtxPlaybackEngine.cs is missing	DtxPlaybackEngine.cs がありません	DtxPlaybackEngine.cs가 없습니다
 ⏸ 暫停	⏸ Pause	⏸ 一時停止	⏸ 일시 정지
 ▶ 播放	▶ Play	▶ 再生	▶ 재생
@@ -14419,7 +14419,7 @@ function Initialize-DtxAudio {
     if($script:naudioReady){return}
     $dll=Join-Path $script:appDir 'Lib\NAudio.dll'
     if(-not (Test-Path -LiteralPath $dll)){
-        throw (T '找不到 Lib\NAudio.dll（NAudio 1.10）。請雙擊編輯器資料夾裡的 Install_NAudio.cmd 下載，再重新啟動編輯器。')
+        throw (T '找不到 Lib\NAudio.dll（NAudio 1.10），無法播放。這個檔案隨 ZIP 附帶：請把下載的 ZIP 重新完整解壓縮到新資料夾，再重新啟動編輯器。')
     }
     Add-Type -Path $dll -ErrorAction Stop
     $source=Join-Path $script:appDir 'Modules/DtxPlaybackEngine.cs'

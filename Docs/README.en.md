@@ -1,8 +1,8 @@
-﻿# DTX Chart Editor v0.9.2
+﻿# DTX Chart Editor v0.9.5
 
 [繁體中文](../README.md)
 
-A drum chart (DTX) editor for DTXMania 4.19, written in Windows PowerShell 5.1 + WPF
+A drum chart (DTX) editor for DTXMania (4.19 / NX), written in Windows PowerShell 5.1 + WPF
 (Windows 10/11). **BETA: always edit a copy of your chart.**
 
 Author: **一條海參** (the author mark in the main window must be kept, see `LICENSE`).
@@ -15,7 +15,7 @@ Author: **一條海參** (the author mark in the main window must be kept, see `
 | Windows PowerShell 5.1, .NET Framework 4.x | required | built into Windows 10 / 11, **nothing to install**. PowerShell 7 does not replace 5.1; both can be installed |
 | **NAudio 1.10** | for playback, **download it yourself** | answer "Yes" on the first start and it is downloaded for you, see below |
 | **FFmpeg (`ffmpeg.exe`)** | for OGG / MP3 and others and for "🎚 Sound adjust", **download it yourself** | not included and never downloaded automatically, see below |
-| DTXMania | optional | only for the "🎮 Play in DTXMania" preview or to play the chart in the game |
+| DTXMania 4.19 or DTXMania NX | optional | only for the "🎮 Play in DTXMania" preview or to play the chart in the game |
 
 - **No** administrator rights and **no** PowerShell modules or plug-ins are needed.
 - Use a folder you can write to (Desktop, Documents), **not `C:\Program Files`**: settings and logs are stored in the editor's own folder.
@@ -71,32 +71,50 @@ Get-ChildItem -Recurse | Unblock-File
 | Nothing happens, or the console shows an error | see `Logs\Launcher.log` |
 | The console window disappeared | normal, it hides once the editor is open |
 | The editor offers to restore something on start | it was not closed normally; unsaved work is in `Recovery\unsaved.json`. After "Yes", save the chart yourself |
+| "Automatic backup: restore unsaved changes" on start | the editor was closed by force or lost power and there is a backup newer than the chart. "Restore backup" opens that chart with the backup (nothing is written to the DTX until you save); "No thanks" stops asking; "Later" asks next time |
+| The editor does not react at all | press `Alt+Tab` to look for a hidden small window (an open / save dialog). When reporting it, attach `Logs\UiWatch.log`: it records what the editor was doing when it got stuck |
 | Another UI language | drop-down at the top right, effective after a restart |
-| Remove it completely | delete the editor folder; decoded temporary files are in `%LOCALAPPDATA%\DTXChartEditor` |
+| Remove it completely | delete the editor folder; decoded temporary files and automatic backups are in `%LOCALAPPDATA%\DTXChartEditor` |
 ## Folders
 | Path | Contents |
 |---|---|
 | top level | launcher `Start_Editor.cmd`, `Install_NAudio.cmd`, plus `README.md`, `LICENSE` |
 | `App\` | main scripts: `DTXChartEditor.ps1`, `Start-Editor.ps1` |
-| `Modules\` | helper modules (resource safety, playback engine, renderer, BPM diagnosis, NAudio installer) |
+| `Modules\` | helper modules (resource safety, playback engine, renderer, BPM diagnosis, arrange, UI watchdog, NAudio installer) |
 | `Tests\` | self-tests; `Verify_Editor.cmd` runs them all |
 | `Docs\` | `BPM校正說明.md` (BPM calibration guide, Chinese), this file, `THIRD-PARTY-NOTICES.md` |
 | `Lib\` | `NAudio.dll` goes here (downloaded, not committed) |
-| `Logs\` | runtime logs (created on first run, not committed) |
+| `Logs\` | runtime logs (created on first run, not committed); `UiWatch.log` is only written when the editor gets stuck |
+| personal settings at the top level | created when used: `UiLanguage.txt`, `FFmpeg_Path.txt`, `DTXMania_Path.txt`, `DTXMania_Programs.txt`, `ProjectFolder.txt`, `SoundPanel.txt`, `Waveform.txt`, `WaveformRefs.txt`, `LaneLayout.txt`, `BGM_BPM_Tags.txt`. They only make sense on your PC; leave them out when you pass the editor on |
+| `%LOCALAPPDATA%\DTXChartEditor\` | decoded temporary files (`PreviewCache`, cleaned up automatically) and automatic backups (`AutoBackup`) |
 | `_editor\` in a song folder | the editor's own small files: the save backup `<chart>.dtx.bak` (newest one only), marks, anchors, BGM cut lines, quick slots. DTXMania ignores it; deleting it does not change the chart |
 
-## New in v0.9.2
-- **🎚 Sound adjust** (top right, or right-click a sound in the left list → "🎚 Sound adjust…", which opens it with that sound chosen; the BGM is not listed; needs FFmpeg). **Volume** is the DTX volume setting (`#VOLUME`, 0–100) and does not touch the file. **Advanced**: pitch (±12 semitones), low / mid / high, gain (±12 dB, changes the file itself), **shorten the tail** (decay speed: the sound's own echo and ring die away faster without touching the hit; tail length: keep only the first N ms, then a smooth fade), and **reverb** (amount and length). Listen with "▶ Play adjusted", then **a.** save as a new sound with its own reference, **b.** the same and switch every Note of the original to it, or **c.** the same and switch only the Notes selected before opening the window. The original file stays unchanged unless you pick "⚠ Overwrite original" (cannot be undone). Slider settings can be saved and loaded as small preset files. When you save the chart, adjusted sounds that no Note uses any more are listed so you can tick the ones to delete (nothing is deleted unless you tick it).
+## New in v0.9.5
+- **RD (ride) lane and the CY / RD switch**: there are 10 drum lanes now, as in DTXMania NX: LC, HH, LP, SN, BD, HT, MT, FT, CY and **RD** (channel 19, right of CY), plus the BGM and accompaniment lanes. Placing a note in RD writes channel 19; the DTX format is unchanged and older charts open as before. A button above the "Hlight" buttons of CY and RD switches the view: **"Merge CY+RD"** draws both in one lane (the 9-lane DTXMania layout), **"Split"** shows two lanes (the 10-lane NX layout, default). **It only changes the view**: note channels, Ctrl+Z history, the unsaved mark and the saved file stay the same. In the merged lane RD notes are green; a CY and an RD note at the same place are drawn side by side and can be clicked and deleted separately; new notes in that lane are CY (16), and a quick slot set to RD still places RD. Not while playing. The choice is kept in `LaneLayout.txt`. Right-click a sound in the left list to move all of its notes between CY and RD.
+- **Wider, centred lanes** (up to 57 px) when the window has room; on narrow windows (1280 / 1366 / 1536) the lanes shrink a little so the quick-slot panel stays visible. The toolbar and the title bar wrap to two rows instead of overlapping, so "💾 Save as" is never hidden.
+- **🎚 Sound adjust docks** in the free space right of the chart; on a narrow window it opens as a separate window.
+- **〰 Waveform from the low band** (about 30–200 Hz: kick and bass), so every beat is easy to see; the **▾** next to 〰 switches to "full" or "low band + full".
+- **Choose what the waveform shows** (▾ next to 〰, or right-click 〰): the **BGM** (default), **any audio file** (a drum stem, the full song; WAV, MP3, OGG, FLAC, M4A…) or the bass part of a **MusicXML** (one bar per note, low on the left; drawn only, no notes are added). An audio file can be imported as a **reference track** that plays along with the chart **in the editor only**: saving, Save as, automatic backups, XML export and the DTXMania preview never include it and never copy the file, and the game never plays it (it is not the accompaniment lane, channel 66). "Alignment and volume…" sets the offset, **aligns it to the BGM automatically** (it asks first, and only when one position clearly fits best), and sets the reference and BGM volume; `Alt`+drag on the waveform moves it too. A **"Ref mute"** box appears on the toolbar while a reference track is loaded and works during playback. "Set this file as the BGM…" swaps it in only when you ask (WAV or OGG, confirmed, Ctrl+Z works). Settings per chart are kept in `WaveformRefs.txt`.
+- **🥁 Ex/Import XML**: the button opens a menu with import and **📤 Export XML…**, which saves the chart as a MusicXML drum score for MuseScore and other score programs. **Readable** (recommended) snaps to 1/32 and triplets (1/12, 1/24, 1/48); **Exact** keeps every note where it is and uses other tuplets (e.g. quintuplets) when needed. An exact XML exported by this editor imports back to the same positions and lanes. The chart itself is not changed.
+- **🎮 Preview in DTXMania 4.19 or DTXMania NX**: the **▾** next to 🎮 (or right-click) lists the preview programs; switch, add or change one, or stop the preview. NX installed in `%APPDATA%\DTXManiaNX` is listed automatically; other programs are kept in `DTXMania_Programs.txt`. NX reloads the chart in the same preview window; an NX you started yourself is never closed without asking.
+- **Automatic backup**: every 3 minutes while there are changes (later while dragging or while a dialog is open), stored in `%LOCALAPPDATA%\DTXChartEditor\AutoBackup`; **the .dtx is never overwritten**. 10 backups per chart, deleted after 30 days; new charts that were never saved are backed up too. After a forced close or a power cut the editor asks "Restore backup / No thanks / Later" and shows the chart, time and note count; a restored chart is unsaved until you save it. Put `AutoBackup.txt` with a number of minutes next to the editor to change the interval (`0` = off).
+- **Temporary files are cleaned up**: preview files of Sound adjust are deleted on close; on start, files in `PreviewCache` unused for 7 days are removed in the background, oldest first when it grows over 500 MB. Only the editor's own files are touched.
+- **Faster**: Ctrl+Z / Ctrl+Y no longer rebuild the sound list when the sounds did not change (about 5.6 s → 0.4 s on a large chart); opening charts is quicker too.
+- **Dialogs and freezes**: every open / save / folder dialog belongs to the editor window (a minimised editor is restored first), so it cannot end up behind other windows or on another screen. If the editor stops responding for 5 s, or a dialog keeps it locked for 15 s, the operation and the window positions are written to `Logs\UiWatch.log`.
+- **Small fixes**: pressing Play after the end of the chart shows a status-bar hint instead of an error window; overwriting a read-only or locked sound file explains why and leaves the file unchanged.
+
+## Earlier highlights
+### v0.9.2- **🎚 Sound adjust** (top right, or right-click a sound in the left list → "🎚 Sound adjust…", which opens it with that sound chosen; the BGM is not listed; needs FFmpeg). **Volume** is the DTX volume setting (`#VOLUME`, 0–100) and does not touch the file. **Advanced**: pitch (±12 semitones), low / mid / high, gain (±12 dB, changes the file itself), **shorten the tail** (decay speed: the sound's own echo and ring die away faster without touching the hit; tail length: keep only the first N ms, then a smooth fade), and **reverb** (amount and length). Listen with "▶ Play adjusted", then **a.** save as a new sound with its own reference, **b.** the same and switch every Note of the original to it, or **c.** the same and switch only the Notes selected before opening the window. The original file stays unchanged unless you pick "⚠ Overwrite original" (cannot be undone). Slider settings can be saved and loaded as small preset files. When you save the chart, adjusted sounds that no Note uses any more are listed so you can tick the ones to delete (nothing is deleted unless you tick it).
 - **🎮 Play in DTXMania**: plays the chart as it is now (unsaved edits included) in DTXMania's game screen from the current bar, with the game's own volume and display settings; DTXMania's settings are not changed. Choose `dtxmania.exe` once (stored in `DTXMania_Path.txt`); right-click the button to stop or choose again. The temporary file `._dtx_preview.dtx` in the chart folder is deleted when DTXMania closes, on the next preview or when the editor closes.
 - **🥁 Import XML** (was "Import drums"): MusicXML (`.musicxml` / `.xml` / `.mxl`) from Moises, MuseScore, Guitar Pro and others.
 - **Whole-bar copy / paste** (select mode, right-click) uses the bar under the mouse, highlighted while the menu is open. "📋 Copy / paste a bar range…" takes a source range and a target bar, several bars at once; exact positions (1/32, triplets) are kept and the BGM lane is not copied. Pasted Notes are no longer left selected, so a click right after the paste cannot drag them away.
-- **Dragging a selection**: up / down moves only after one whole grid cell (less is a click); left / right moves into another drum lane after one whole lane width. The selection keeps its layout and stops at LC / CY; it never enters the BGM or accompaniment lanes. Notes that change lane become notes of that lane (open hi-hat dragged to SN becomes snare). One Ctrl+Z undoes it.
+- **Dragging a selection**: up / down moves only after one whole grid cell (less is a click); left / right moves into another drum lane after one whole lane width. The selection keeps its layout and stops at LC / RD; it never enters the BGM or accompaniment lanes. Notes that change lane become notes of that lane (open hi-hat dragged to SN becomes snare). One Ctrl+Z undoes it.
 - **The current BGM** is marked in the left sound list with a yellow frame and a small "BGM" tag.
 - **Tidier song folders**: one save backup only, `_editor\<chart>.dtx.bak`, overwritten on each save. Marks, anchors, BGM cut lines and quick slots are stored in `_editor\` too; files of older versions next to the chart are moved there when the chart is opened. Old `.previous_*.bak` files can be moved to the Recycle Bin with 📁 Project → "Clean up old .bak backups…".
 
-## Earlier highlights
+### Before v0.9.2
 - **Tempo change markers**: a thin red line on the exact beat of every real BPM change, with the new BPM written under it; the red "!" next to the bar number still shows "beat: old → new" on hover. With 3 or more anchors, an orange "?" marks an anchor where the chart-to-BGM speed ratio changes abruptly (≥ 2 %) — a suspected tempo change. All of these stay visible **while playing** too (hover tooltips need a pause).
-- **〰 Waveform = two lanes**: **BASS** (left) shows the BGM's low-end accents below 150 Hz (kick, bass; longer/brighter = stronger). **BPM** (right) is the song's tempo curve: red centre line = chart BPM, thin lines = ±2 %, orange + "?" = suspected tempo change, grey = unclear beat (breaks, fade-outs). Computed on 10 s windows, so a "?" is accurate to about ±5 s. Runs in the background (~1 s), cached per file; WAV works as is, OGG needs FFmpeg.
+- **〰 Waveform = two lanes**: the waveform (left, see v0.9.5 above) and **BPM** (right), which is the song's tempo curve: red centre line = chart BPM, thin lines = ±2 %, orange + "?" = suspected tempo change, grey = unclear beat (breaks, fade-outs). Computed on 10 s windows, so a "?" is accurate to about ±5 s. Runs in the background (~1 s), cached per file; WAV works as is, OGG needs FFmpeg.
 - **MusicXML import aligns the BGM start automatically**: the imported drum notes are matched against the drum hits of the drum stem in the chart folder (file name containing "drum", same length as the BGM) or of the BGM itself. You see the shift, the kick error before → after and a match score first; "Yes" places the BGM Note on the last 1/16 cell before the start and writes the rest to `#BGMADJUST` (never negative) as one separate Ctrl+Z step. When the match is weak, nothing changes and the BPM-diagnosis offer opens instead. The same alignment runs when you add or swap the BGM later while the chart already has drum notes (import first, BGM afterwards).
 - **MusicXML import window does it all**: 📂 choose the MusicXML (the BPM box is filled with the score's tempo; with tempo changes only the first one is used and a warning is shown) → **🔊 Import sound files** (one or more files) or **📁 Import sound folder** (a whole folder, subfolders included) — the same functions as the left-side buttons; references are created and the lanes are matched → **♫ Add BGM** (same as the left-side button; if a BGM already exists you are asked whether to keep it) → **✔ Import XML into chart**. With a BGM, the BGM start is aligned right after the import. Closing the window without importing asks whether to keep or remove the BGM / sounds added there.
 - **Import sound matching by whole words**: `tom_floor` → floor tom, `crash_left` → crash (no more "ft" inside "left"); drums and cymbals never swap, and separated stems / whole songs are never offered as a drum hit.
@@ -118,7 +136,7 @@ Logs in `Logs\` help with bug reports, but **they can contain folder paths and f
 your PC**. Check and redact them before attaching them to a public issue.
 
 ## Tests
-Double-click `Tests\Verify_Editor.cmd`; every suite should report PASS.
+Double-click `Tests\Verify_Editor.cmd`; every suite should report PASS (about 10 minutes).
 
 ## License
 MIT License with an attribution requirement: the author name "一條海參" shown in the window must

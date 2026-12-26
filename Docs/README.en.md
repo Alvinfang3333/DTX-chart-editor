@@ -13,7 +13,7 @@ Author: **一條海參** (the author mark in the main window must be kept, see `
 |---|---|---|
 | Windows 10 / 11 | required | macOS and Linux are not supported |
 | Windows PowerShell 5.1, .NET Framework 4.x | required | built into Windows 10 / 11, **nothing to install**. PowerShell 7 does not replace 5.1; both can be installed |
-| **NAudio 1.10** | for playback, **download it yourself** | answer "Yes" on the first start and it is downloaded for you, see below |
+| **NAudio 1.10** | for playback, **included in the ZIP** | it is `Lib\NAudio.dll`; nothing to download, see below |
 | **FFmpeg (`ffmpeg.exe`)** | for OGG / MP3 and others and for "🎚 Sound adjust", **download it yourself** | not included and never downloaded automatically, see below |
 | DTXMania 4.19 or DTXMania NX | optional | only for the "🎮 Play in DTXMania" preview or to play the chart in the game |
 
@@ -26,12 +26,11 @@ Author: **一條海參** (the author mark in the main window must be kept, see `
 2. **Unblock it**: right-click the ZIP → Properties → tick "Unblock" → OK. Skip this if the option is not there.
 3. Extract into a **new folder**. Do not overwrite an older version and do not run it from inside the ZIP.
 4. Double-click `Start_Editor.cmd`. The black console hides itself once the editor is open.
-5. Answer "**Yes**" when asked to download NAudio (needs internet).
-6. For OGG or MP3, add `ffmpeg.exe` as described below.
+5. For OGG or MP3, add `ffmpeg.exe` as described below.
 
 ### NAudio (playback)
-- **Automatic**: answer "Yes" on the first start, or run `Install_NAudio.cmd` later. Version 1.10 is downloaded from the official NuGet site to `Lib\NAudio.dll`.
-- **Manual**: download the package from https://www.nuget.org/packages/NAudio/1.10.0, rename it to `.zip`, extract it and copy `lib\net35\NAudio.dll` into `Lib\`. **Only version 1.10 works.**
+- The ZIP includes NAudio 1.10.0 as `Lib\NAudio.dll` (the unmodified file from `lib\net35` of the official NuGet package). Nothing to install, and the editor never downloads it. Licence: `Docs\THIRD-PARTY-NOTICES.md`.
+- If it is missing, extract the downloaded ZIP again, completely, into a new folder. **Only version 1.10 works.**
 - Without NAudio you can still edit and save, but not play the chart; "✂ Audio trim" needs it too.
 
 ### FFmpeg (OGG, MP3)
@@ -59,14 +58,36 @@ Get-ChildItem -Recurse | Unblock-File
 
 - **Do not change the PowerShell execution policy**: the `.cmd` files already start with `-ExecutionPolicy Bypass`, which counts for that one run and changes no system setting. Please do not set the system to `Unrestricted` for this editor.
 - **Company or school PCs** that restrict PowerShell by Group Policy cannot run it; ask the administrator. `Get-ExecutionPolicy -List` shows it: `MachinePolicy` or `UserPolicy` is not `Undefined`.
-- **Network**: the editor only goes online when you agree to download NAudio. The 💬 DC link opens in your browser.
+- **Network**: the editor itself never goes online and downloads nothing. The 💬 DC link opens in your browser.
 
+## About antivirus warnings
+
+Some antivirus products (for example Huorong, with the label `TrojanDownloader/PS.Netloader`) may flag this editor as suspicious. Here is our assessment and how you can check it yourself.
+
+**Likely reason (our assessment)**
+- `Start_Editor.cmd` starts PowerShell with `-ExecutionPolicy Bypass` and hides the black console window once the editor is open, and at start the program compiles and loads the C# source files (`.cs`) in `Modules\` on your PC. Malicious scripts often use the same techniques, and heuristic detection judges by how code looks, not by what it actually does.
+- Why `Bypass` is used: Windows blocks scripts downloaded from the internet by default. `Bypass` applies only to this one start and does not change any system setting.
+
+**What the program is**
+- Everything is PowerShell and C# source code in plain text files that you can open and read.
+- The only binary is `Lib\NAudio.dll`: the official NAudio 1.10.0 file, unmodified, SHA256 `BC4BACC3B8B28D898F1671B79F216CCA439F95EB60CD32D3E3ECAFBECAC42780`; compare it with `lib\net35\NAudio.dll` in the official NuGet package NAudio 1.10.0 (licence: `Docs\THIRD-PARTY-NOTICES.md`).
+
+**What it does not do**
+- It downloads and uploads nothing; there is no networking code, and reading MusicXML never fetches external addresses. The "💬 DC" button only opens the Discord page in your browser.
+- It needs no administrator rights, changes no registry settings, adds nothing to start-up and records no keystrokes.
+- It only writes to: its own folder (settings, `Logs\`, `Recovery\`), the folder of the chart you open (DTX, `set.def`, `_editor\`), `%LOCALAPPDATA%\DTXChartEditor` (preview cache and automatic backups), and the system temp folder while FFmpeg converts audio. The only programs it starts are the `ffmpeg.exe` and DTXMania you choose, and PowerShell itself when restarting after a language change.
+
+**How to check it yourself**
+- Download only from this project's GitHub release page.
+- Compare the SHA256: open PowerShell in the folder with the ZIP and run `Get-FileHash .\DTXChartEditor-v0.9.5.zip`; the result must match the one on the release page.
+- You can scan the ZIP on VirusTotal, or read the source code.
+- If you are still not comfortable, do not run it. Please do not turn off your antivirus or add exclusions for this editor.
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| No playback, `NAudio.dll` not found | run `Install_NAudio.cmd`, then restart the editor |
-| `NAudio.dll` copied by hand, still no playback | check that it is version 1.10 and unblock the file |
+| No playback, `NAudio.dll` not found | extract the downloaded ZIP again, completely, into a new folder and start the editor |
+| `NAudio.dll` is there, still no playback | check that it is version 1.10; unblock the ZIP before extracting |
 | OGG is silent, or `ffmpeg.exe` is asked for | add `ffmpeg.exe` as above and restart the editor |
 | Nothing happens, or the console shows an error | see `Logs\Launcher.log` |
 | The console window disappeared | normal, it hides once the editor is open |
@@ -78,12 +99,11 @@ Get-ChildItem -Recurse | Unblock-File
 ## Folders
 | Path | Contents |
 |---|---|
-| top level | launcher `Start_Editor.cmd`, `Install_NAudio.cmd`, plus `README.md`, `LICENSE` |
+| top level | launcher `Start_Editor.cmd`, plus `README.md`, `LICENSE` |
 | `App\` | main scripts: `DTXChartEditor.ps1`, `Start-Editor.ps1` |
-| `Modules\` | helper modules (resource safety, playback engine, renderer, BPM diagnosis, arrange, UI watchdog, NAudio installer) |
-| `Tests\` | self-tests; `Verify_Editor.cmd` runs them all |
+| `Modules\` | helper modules (resource safety, playback engine, renderer, BPM diagnosis, arrange, UI watchdog, module check) |
 | `Docs\` | `BPM校正說明.md` (BPM calibration guide, Chinese), this file, `THIRD-PARTY-NOTICES.md` |
-| `Lib\` | `NAudio.dll` goes here (downloaded, not committed) |
+| `Lib\` | `NAudio.dll` (NAudio 1.10.0, included, unmodified) |
 | `Logs\` | runtime logs (created on first run, not committed); `UiWatch.log` is only written when the editor gets stuck |
 | personal settings at the top level | created when used: `UiLanguage.txt`, `FFmpeg_Path.txt`, `DTXMania_Path.txt`, `DTXMania_Programs.txt`, `ProjectFolder.txt`, `SoundPanel.txt`, `Waveform.txt`, `WaveformRefs.txt`, `LaneLayout.txt`, `BGM_BPM_Tags.txt`. They only make sense on your PC; leave them out when you pass the editor on |
 | `%LOCALAPPDATA%\DTXChartEditor\` | decoded temporary files (`PreviewCache`, cleaned up automatically) and automatic backups (`AutoBackup`) |
@@ -134,9 +154,6 @@ Get-ChildItem -Recurse | Unblock-File
 ## Reporting problems
 Logs in `Logs\` help with bug reports, but **they can contain folder paths and file names from
 your PC**. Check and redact them before attaching them to a public issue.
-
-## Tests
-Double-click `Tests\Verify_Editor.cmd`; every suite should report PASS (about 10 minutes).
 
 ## License
 MIT License with an attribution requirement: the author name "一條海參" shown in the window must

@@ -5,7 +5,7 @@
 A drum chart (DTX) editor for DTXMania (4.19 / NX), written in Windows PowerShell 5.1 + WPF
 (Windows 10/11). **BETA: always edit a copy of your chart.**
 
-Author: **一條海參** (the author mark in the main window must be kept, see `LICENSE`).
+Author: **一條海參** (the author mark in the main window must be kept, see `LICENSE`). Made with the help of Claude (Anthropic's AI).
 
 ## Requirements
 

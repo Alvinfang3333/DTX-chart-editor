@@ -582,6 +582,12 @@ b. 另存新音效，所有用到它的 Note 都換成新音效（{0} 個）	b. 
 已把 WAV{0} 的音量設為 {1}（可 Ctrl+Z）。	Volume of WAV{0} set to {1} (Ctrl+Z to undo).	WAV{0} の音量を {1} にしました（Ctrl+Z で元に戻せます）。	WAV{0} 음량을 {1}(으)로 설정했습니다(Ctrl+Z로 되돌리기).
 正在播放原音 WAV{0}（最多 3 秒）	Playing original WAV{0} (up to 3 s)	元の音 WAV{0} を再生中（最大 3 秒）	원음 WAV{0} 재생 중 (최대 3초)
 正在試聽調整後的 WAV{0}（最多 3 秒）	Playing adjusted WAV{0} (up to 3 s)	調整後の WAV{0} を試聴中（最大 3 秒）	조정된 WAV{0} 미리 듣기 (최대 3초)
+這個譜面有 {0} 個音效找不到檔案，共 {1} 個 Note 播放時會沒有聲音：	This chart has {0} sound(s) whose file cannot be found; {1} Note(s) will be silent when played:	この譜面には見つからないサウンドが {0} 個あり、{1} 個の Note が再生時に無音になります：	이 채보에는 파일을 찾을 수 없는 사운드가 {0}개 있어 Note {1}개가 재생 시 소리가 나지 않습니다:
+…另外 {0} 個	… and {0} more	…ほか {0} 個	… 외 {0}개
+可以按右側「🔊 音效音量／缺檔」重新連結到正確的檔案（可 Ctrl+Z 復原）。	Use "🔊 Volume / missing" on the right to re-link them to the right files (Ctrl+Z can undo it).	右側の「🔊 サウンド音量／ファイルなし」で正しいファイルに再リンクできます（Ctrl+Z で元に戻せます）。	오른쪽 "🔊 사운드 볼륨/없는 파일"에서 올바른 파일로 다시 연결할 수 있습니다(Ctrl+Z로 되돌릴 수 있음).
+正在產生試聽…（WAV{0}）	Preparing the preview… (WAV{0})	試聴を準備中…（WAV{0}）	미리 듣기 준비 중… (WAV{0})
+（音量太大，已自動限制最大聲，避免破音）	(too loud: the peaks were limited automatically so it does not distort)	（音が大きすぎるため、自動でピークを抑えて音割れを防ぎました）	(너무 커서 최대 음량을 자동으로 제한해 깨지지 않게 했습니다)
+缺少 Modules\\DtxSoundFx.cs	Modules\\DtxSoundFx.cs is missing	Modules\\DtxSoundFx.cs がありません	Modules\\DtxSoundFx.cs가 없습니다
 已覆蓋原檔 {0}；滑桿已歸零（避免重複套用）。	Original {0} overwritten; sliders reset (so it is not applied twice).	元ファイル {0} を上書きしました。二重にかからないようスライダーをリセットしました。	원본 {0}을(를) 덮어썼습니다. 중복 적용을 막기 위해 슬라이더를 초기화했습니다.
 正在產生新音效…	Creating the new sound…	新しいサウンドを作成中…	새 사운드 만드는 중…
 已建立 {0}，引用 WAV{1}。	Created {0} as reference WAV{1}.	{0} を作成し、WAV{1} として参照しました。	{0}을(를) 만들고 WAV{1}(으)로 참조했습니다.
@@ -603,11 +609,11 @@ b. 另存新音效，所有用到它的 Note 都換成新音效（{0} 個）	b. 
 高音（亮）dB	High (bright) dB	高音（明るさ）dB	고음 (밝기) dB
 約 4000 Hz 以上。加大＝更亮更清脆，減少＝更悶。	Above about 4000 Hz. More = brighter and crisper, less = duller.	約 4000 Hz 以上。上げると明るく、下げるとこもります。	약 4000 Hz 이상. 올리면 밝고 선명하게, 내리면 먹먹하게.
 增益 dB	Gain dB	ゲイン dB	게인 dB
-直接改變音效檔本身的大小聲（上面的「音量」只是 DTX 的設定）。加太大會破音。	Changes the loudness of the sound file itself (the "Volume" above is only a DTX setting). Too much will distort.	サウンドファイル自体の音量を変えます（上の「音量」は DTX の設定だけ）。上げすぎると音割れします。	사운드 파일 자체의 크기를 바꿉니다(위의 "음량"은 DTX 설정일 뿐). 너무 올리면 깨집니다.
+直接改變音效檔本身的大小聲（上面的「音量」只是 DTX 的設定）。加太大時會自動限制最大聲，避免破音。	Changes the loudness of the sound file itself (the "Volume" above is only a DTX setting). If it gets too loud, the peaks are limited automatically so it does not distort.	サウンドファイル自体の音量を変えます（上の「音量」は DTX の設定だけ）。上げすぎたときは自動でピークを抑え、音割れを防ぎます。	사운드 파일 자체의 크기를 바꿉니다(위의 "음량"은 DTX 설정일 뿐). 너무 커지면 최대 음량을 자동으로 제한해 깨지지 않게 합니다.
 殘響量 %	Reverb amount %	リバーブ量 %	리버브 양 %
-0 = 沒有殘響。	0 = no reverb.	0 = リバーブなし。	0 = 리버브 없음.
+在原音之外再加上空間殘響，原本的聲音大小不變。0 = 沒有殘響。	Adds a room reverb on top of the original; the original keeps its level. 0 = no reverb.	元の音はそのままの大きさで、空間のリバーブを足します。0 = リバーブなし。	원래 소리 크기는 그대로 두고 공간 리버브를 더합니다. 0 = 리버브 없음.
 殘響長度 ms	Reverb length ms	リバーブの長さ ms	리버브 길이 ms
-殘響尾巴最長多久；超過的部分會淡出切掉，避免音效拖太長。	Longest reverb tail; anything past it fades out and is cut, so the sound does not drag on.	リバーブの余韻の最大長。超えた部分はフェードアウトして切り、音が長引かないようにします。	리버브 꼬리의 최대 길이. 넘는 부분은 페이드아웃 후 잘라 소리가 너무 길어지지 않게 합니다.
+殘響變小到聽不見（約 -60 dB）要多久；音效也會變長這麼多。	How long the reverb takes to fade away (about -60 dB); the sound gets this much longer.	リバーブが聞こえなくなる（約 -60 dB）までの時間。音もその分長くなります。	리버브가 들리지 않을 만큼(약 -60 dB) 작아지는 데 걸리는 시간. 소리도 그만큼 길어집니다.
 選一個音效來調整（BGM 不列入）。上面的「音量」就是原本的 DTX 音量設定；按「進階」可以調音高、音色和殘響，調好後另存成新音效，不會動到原本的檔案（除非選最下面的覆蓋原檔）。	Pick a sound to adjust (the BGM is not listed). "Volume" is the usual DTX volume setting. "Advanced" adjusts pitch, tone and reverb and saves the result as a new sound; the original file is not changed (unless you choose Overwrite original at the bottom).	調整するサウンドを選びます（BGM は含みません）。「音量」は通常の DTX 音量設定です。「詳細」ではピッチ・音色・リバーブを調整し、新しいサウンドとして保存します。元のファイルは変わりません（一番下の上書きを選んだ場合を除く）。	조정할 사운드를 고르세요(BGM 제외). "음량"은 원래의 DTX 음량 설정입니다. "고급"에서 피치, 음색, 리버브를 조정해 새 사운드로 저장하며 원본 파일은 바뀌지 않습니다(맨 아래 덮어쓰기를 고른 경우 제외).
 音效	Sound	サウンド	사운드
 ▶ 原音	▶ Original	▶ 元の音	▶ 원음
@@ -641,7 +647,7 @@ a. 另存新音效並建立引用	a. Save as new sound and add a reference	a. �
 （只被沒有 Note 的 WAV{0} 引用；上面也勾選它才會刪）	(only used by WAV{0}, which has no Notes; tick it above too to delete)	（Note のない WAV{0} からだけ参照。上でもチェックすると削除されます）	(Note가 없는 WAV{0}만 참조; 위에서도 체크해야 삭제됨)
 存檔前移除沒有 Note 的引用 {0} 個	Remove {0} references without Notes before saving	保存前に Note のない参照を {0} 個削除	저장 전 Note 없는 참조 {0}개 삭제
 收尾速度 %	Tail decay speed %	減衰の速さ %	잔향 감쇠 속도 %
-讓原本的回音、餘音消失得更快；開頭的打擊聲不受影響。0 = 不變，越大尾巴越短。	Makes the sound's own echo and ring die away faster; the attack is untouched. 0 = unchanged; higher = shorter tail.	元の響きや余韻を早く消します。アタックはそのままです。0 = 変更なし、大きいほど短くなります。	원래의 울림과 여운이 더 빨리 사라지게 합니다. 어택은 그대로입니다. 0 = 그대로, 클수록 꼬리가 짧아집니다.
+讓原本的回音、餘音消失得更快。最大聲之後約 60 ms 的鼓身完整保留，之後才平順變短。0 = 不變，越大尾巴越短。	Makes the sound's own echo and ring die away faster. About 60 ms of drum body after the loudest hit is kept whole, then it gets shorter smoothly. 0 = unchanged; higher = shorter tail.	元の響きや余韻を早く消します。いちばん大きい音の後の約 60 ms（胴鳴り）はそのまま残し、そこからなめらかに短くします。0 = 変更なし、大きいほど短くなります。	원래의 울림과 여운이 더 빨리 사라지게 합니다. 가장 큰 소리 뒤 약 60 ms의 몸통 소리는 그대로 두고, 그 뒤부터 부드럽게 짧아집니다. 0 = 그대로, 클수록 꼬리가 짧아집니다.
 尾音長度 ms（0＝不剪）	Sound length ms (0 = no cut)	音の長さ ms（0＝カットなし）	소리 길이 ms (0 = 자르지 않음)
 從音效開頭算起只保留這麼長，後面平順淡出切掉。0 = 保持原本長度。	Keeps only this much from the start of the sound and fades the rest out smoothly. 0 = keep the full length.	音の先頭からこの長さだけ残し、その先は滑らかにフェードアウトして切ります。0 = 元の長さのまま。	소리 시작부터 이 길이만 남기고 나머지는 부드럽게 페이드아웃해 자릅니다. 0 = 원래 길이 유지.
 音高與音色	Pitch and tone	ピッチと音色	피치와 음색
@@ -1556,6 +1562,13 @@ BGM 已匯入，但還沒有放到譜面上（需要 BGM Note）。	The BGM is i
 音量點吸附	Snap points to	音量点の吸着	음량 점 맞춤
 ✂ 刪除此段	✂ Cut out	✂ この区間を削除	✂ 이 구간 삭제
 🔁 重複此段	🔁 Repeat	🔁 この区間を繰り返す	🔁 이 구간 반복
+💾 儲存此段…	💾 Save part…	💾 この区間を保存…	💾 이 구간 저장…
+把框選的範圍另存成新音檔。原檔和譜面都不會改變。	Saves the selected range as a new audio file. The original file and the chart are not changed.	選択した範囲を新しい音声ファイルとして保存します。元のファイルと譜面は変わりません。	선택한 범위를 새 음원 파일로 저장합니다. 원본 파일과 채보는 바뀌지 않습니다.
+儲存此段（新音檔）	Save part (new audio file)	この区間を保存（新しい音声ファイル）	이 구간 저장(새 음원 파일)
+不能覆蓋原本的音檔，請換一個檔名。	The original audio file cannot be overwritten. Please choose another name.	元の音声ファイルは上書きできません。別の名前にしてください。	원본 음원 파일은 덮어쓸 수 없습니다. 다른 이름을 쓰세요.
+儲存失敗：	Save failed: 	保存に失敗しました：	저장 실패:
+已儲存此段：{0}（{1} 秒）	Part saved: {0} ({1} s)	区間を保存しました：{0}（{1} 秒）	구간 저장: {0}({1}초)
+（原檔和譜面都沒有改動）	 (original file and chart not changed)	（元のファイルと譜面は変更なし）	(원본 파일과 채보는 그대로)
 ↶ 上一步	↶ Step back	↶ 一つ戻す	↶ 한 단계 뒤로
 只退回這個視窗裡的上一個動作（Ctrl+Z）	Takes back the last action in this window only (Ctrl+Z)	このウィンドウでの直前の操作だけを取り消します（Ctrl+Z）	이 창에서의 마지막 동작만 되돌립니다(Ctrl+Z)
 ↺ 全部還原	↺ Reset all	↺ すべて元に戻す	↺ 모두 되돌리기
@@ -2237,14 +2250,18 @@ function Get-PreviewFFmpeg {
     }
     return $null
 }
-function Convert-ToPreviewWav([string]$source) {
-    $exe=Get-PreviewFFmpeg
-    if(-not $exe){return $null}
+# Where the decoded copy of a sound lives in the preview cache (name = file path + size + time, so a changed file gets a new copy).
+function Get-PreviewWavTarget([string]$source) {
     $fi=Get-Item -LiteralPath $source -ErrorAction Stop
     $identity=$fi.FullName+'|'+$fi.Length+'|'+$fi.LastWriteTimeUtc.Ticks
     $sha=[System.Security.Cryptography.SHA256]::Create()
     try{$hash=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($identity)))).Replace('-','').Substring(0,24)}finally{$sha.Dispose()}
-    $target=Join-Path $script:cacheDir ($hash+'.wav')
+    return (Join-Path $script:cacheDir ($hash+'.wav'))
+}
+function Convert-ToPreviewWav([string]$source) {
+    $exe=Get-PreviewFFmpeg
+    if(-not $exe){return $null}
+    $target=Get-PreviewWavTarget $source
     if((Test-Path -LiteralPath $target) -and (Get-Item -LiteralPath $target).Length -gt 44){
         # mark it as used, so the start-up clean-up removes the least recently used files first
         try{[IO.File]::SetLastAccessTimeUtc($target,[DateTime]::UtcNow)}catch{}
@@ -2612,7 +2629,9 @@ function Save-UndoState([string]$reason) {
 function Complete-UndoState {
     if($null -eq $script:pendingEdit){return}
     $before=$script:pendingEdit
-    $after=Get-EditorSnapshot ([string]$before.Reason)
+    # v0.9.6: the state after the edit is only checked and compared, never stored, so it is read in place
+    # (copying all Notes again took ~15 ms of every edit). The undo step ($before) is a full copy as before.
+    $after=[pscustomobject]@{Events=$script:events;Sounds=$script:sounds;SourcePaths=$script:sourcePaths;AudioLibrary=$script:audioLibrary}
     Assert-EditorSnapshotValid $after
     Assert-BgmHistoryCandidateSafe $before (T '提交編輯')
     $delta=Get-OperationChangeSummary $before $after
@@ -3359,7 +3378,7 @@ function Read-Dtx([string]$path) {
     $loadedBgmIds=[string[]]@(Get-BgmNoteIds $script:events)
     $script:pendingBgmId=if($loadedBgmIds.Length -eq 1){$loadedBgmIds[0]}else{$null}
     if($ReplaceBtn){$ReplaceBtn.IsEnabled=$true}
-    $script:trimPending=$null;$script:bgmCut=$null;$script:songMeta=$null;$script:adjBakeDeclined=$false;$script:selectedRefId=$null;$script:fxParamsById=@{};$script:fxVolPending=@{};$script:fxCurId=$null;$script:file=$path;$script:topBar=0;$script:edited=@{};$script:dirty=$false;$script:undoStack.Clear();$script:redoStack.Clear();$script:pendingEdit=$null;$script:sourcePaths=@{};$script:pendingSoundCopies=@{};$script:clipboard=@();$script:barClipboard=$null;Clear-Selection
+    $script:trimPending=$null;$script:bgmCut=$null;$script:songMeta=$null;$script:adjBakeDeclined=$false;$script:selectedRefId=$null;$script:fxParamsById=@{};$script:fxVolPending=@{};$script:fxCurId=$null;$script:fxSrcCache=@{};$script:fxRowsSig=$null;$script:file=$path;$script:topBar=0;$script:edited=@{};$script:dirty=$false;$script:undoStack.Clear();$script:redoStack.Clear();$script:pendingEdit=$null;$script:sourcePaths=@{};$script:pendingSoundCopies=@{};$script:clipboard=@();$script:barClipboard=$null;Clear-Selection
     Move-EditorSidecars
     Load-Marks
     Load-Anchors
@@ -3392,6 +3411,35 @@ function Read-Dtx([string]$path) {
         $cleanupHint=if(Test-DuplicateBgmNotes){"`n`n"+(T '偵測到重複的 BGM Note：可按左側「🧹 清理重複BGM」一鍵清理（會先讓你確認，並可 Ctrl+Z 復原）。')}else{''}
         Prompt ((T '此譜面既有 BGM 軌道不符合單一 BGM Note 規則：')+$bgmWarning+"`n"+(T '程式不會自動刪除舊 Note；請先修正再播放或儲存。')+$cleanupHint)
     }
+    try{Show-MissingSoundsOnOpen}catch{Log ('OPEN_MISSING_CHECK_FAILED '+$_.Exception.Message)}
+}
+# v0.9.6: Notes whose sound file cannot be found are silent. Say so once when the chart is opened (which files, how many
+# Notes) and point to the existing re-link window. References that no Note uses are not mentioned.
+$script:missingPrompted=New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+function Get-MissingSoundUse {
+    $count=@{}
+    foreach($n in $script:events){
+        if(([string]$n.Channel).ToUpperInvariant() -notmatch $script:wavChannelRegex){continue}
+        $id=([string]$n.Id).ToUpperInvariant();$count[$id]=1+[int]$count[$id]
+    }
+    $out=New-Object System.Collections.ArrayList
+    foreach($id in @($count.Keys | Sort-Object)){
+        if(-not $script:sounds.ContainsKey($id)){continue}
+        $src=$null;try{$src=Resolve-ReferenceSource $id}catch{}
+        if(-not $src){[void]$out.Add([pscustomobject]@{Id=$id;File=[string]$script:sounds[$id];Notes=[int]$count[$id]})}
+    }
+    return @($out.ToArray())
+}
+function Show-MissingSoundsOnOpen {
+    $miss=@(Get-MissingSoundUse)
+    if($miss.Count -eq 0){return}
+    $notes=0;foreach($m in $miss){$notes+=[int]$m.Notes}
+    $sig=[string]$script:file+'|'+(@($miss | ForEach-Object {$_.Id+'='+$_.File}) -join ';')
+    Log ('OPEN_MISSING_SOUNDS files='+$miss.Count+' notes='+$notes+' '+(@($miss | ForEach-Object {'WAV'+$_.Id+'='+$_.File+'('+$_.Notes+')'}) -join ' '))
+    if(-not $script:missingPrompted.Add($sig)){return}
+    $list=@($miss | Select-Object -First 12 | ForEach-Object {('WAV{0}  {1}　' -f $_.Id,$_.File)+((T '（{0} 個 Note）') -f $_.Notes)})
+    if($miss.Count -gt 12){$list+=((T '…另外 {0} 個') -f ($miss.Count-12))}
+    Prompt (((T '這個譜面有 {0} 個音效找不到檔案，共 {1} 個 Note 播放時會沒有聲音：') -f $miss.Count,$notes)+"`n`n"+($list -join "`n")+"`n`n"+(T '可以按右側「🔊 音效音量／缺檔」重新連結到正確的檔案（可 Ctrl+Z 復原）。'))
 }
 # Left library and right #WAVxx references are independent. Matching changes a reference,
 # never removes other imported audio files from the left panel.
@@ -3678,6 +3726,9 @@ function Remove-SelectedLibrarySounds {
 function Stop-SoundPreview {
     $script:previewTimer.Stop()
     try{$script:previewPlayer.Stop();$script:previewPlayer.Close()}catch{}
+    # v0.9.6: the sound panel's quick player and a preview render that is still running stop too
+    if('DtxFxPlayer' -as [type]){try{[DtxFxPlayer]::Stop()}catch{}}
+    if($script:fxJob){try{Stop-FxPreviewJob}catch{}}
     if($script:previewWavPlayer){
         try{$script:previewWavPlayer.Stop();$script:previewWavPlayer.Dispose()}catch{}
         $script:previewWavPlayer=$null
@@ -3690,7 +3741,7 @@ function Get-SoundFilePath([string]$relative) {
     if($relative.IndexOfAny([IO.Path]::GetInvalidPathChars()) -ge 0){return $null}   # no such file can exist; IsPathRooted would throw
     if([IO.Path]::IsPathRooted($relative)){$candidate=$relative}
     else {$candidate=Join-Path ([IO.Path]::GetDirectoryName($script:file)) $relative}
-    if([IO.File]::Exists($candidate)){return [IO.Path]::GetFullPath($candidate)}
+    if([IO.File]::Exists($candidate)){if($script:absentLogged -and $script:absentLogged.Remove([string]$candidate)){Log ('SOUND_FILE_FOUND_AGAIN '+$candidate)};return [IO.Path]::GetFullPath($candidate)}
     # Windows paths usually ignore case; also accommodate distributions with mismatched extensions.
     $folder=[IO.Path]::GetDirectoryName($candidate)
     $name=[IO.Path]::GetFileName($candidate)
@@ -3710,9 +3761,12 @@ function Get-SoundFilePath([string]$relative) {
             }
         }
     }
-    Log ('SOUND_FILE_ABSENT '+$candidate)
+    # v0.9.6: one line per missing file (the same file was written 114 times in one evening); again only after it was found
+    if(-not $script:absentLogged){$script:absentLogged=New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)}
+    if($script:absentLogged.Add([string]$candidate)){Log ('SOUND_FILE_ABSENT '+$candidate)}
     return $null
 }
+$script:absentLogged=New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
 
 # Preview using cached PCM conversion. Original files are never changed.
 function Preview-Sound([string]$id) {
@@ -3861,6 +3915,19 @@ function Refresh-References {
         $RefHint.Text=((T '引用：{0} 筆。選擇引用修改；新增 ID 會自動避開已使用的 Note ID。') -f $script:sounds.Count)
     } finally {$script:refreshingRefs=$false}
     try{Request-FxSync}catch{Log ('SOUNDPANEL_SYNC_FAILED '+$_.Exception.Message)}
+}
+# v0.9.6: one reference's volume changed -> update only its line (same text as Refresh-References writes).
+function Update-RefListVolume([string]$id) {
+    if(-not $RefList){return}
+    $volMap=Get-WavVolumeMap
+    foreach($item in $RefList.Items){
+        if([string]$item.Tag -ne $id){continue}
+        $c=('WAV{0}  {1}' -f $id,$script:sounds[$id])
+        if($volMap.ContainsKey($id) -and [int]$volMap[$id] -lt 100){$c=($c+'  🔊'+[int]$volMap[$id])}
+        $item.Content=$c
+        return
+    }
+    Refresh-References
 }
 function Sync-WavReferenceLines([string]$id,[string]$newPath,[string]$oldId) {
     $tmp=New-Object System.Collections.ArrayList
@@ -4272,10 +4339,8 @@ function Preview-SoundAtVolume([string]$id,[int]$vol) {
   if(-not $pcm){Set-VolStatus (T '這個格式試聽需要 FFmpeg（ffmpeg.exe）');return}
   $play=$pcm
  }
- $script:previewPlayer.Open((New-Object System.Uri($play)))
- $script:previewPlayer.Volume=[double][math]::Max(0.0,[math]::Min(1.0,$vol/100.0))
- $script:previewPlayer.Play()
- $script:previewTimer.Start()
+ Start-FxPlay $play $vol   # v0.9.6: starts at once (quick player, MediaPlayer as fallback); the slider changes it while it plays
+ $script:volPreviewId=$id
  Set-VolStatus ((T '正在試聽 WAV')+$id+(T '，音量 ')+$vol+(T '（最多 3 秒）'))
  Log ('VOLUME_PREVIEW id='+$id+' vol='+$vol)
 }
@@ -4386,6 +4451,7 @@ function Set-VolPending([string]$id,[int]$v,[string]$from) {
  }finally{$script:volSync=$false}
  Update-VolRowLook $id
  Update-VolSummary
+ if($script:volPreviewId -eq $id){Set-FxPlayingVolume $v}
 }
 function Update-VolRowLook([string]$id) {
  $ui=$script:volUi.Rows[$id];if(-not $ui){return}
@@ -4484,9 +4550,16 @@ function Invoke-VolumeApply {
  $script:dirty=$true
  Complete-UndoState
  Log ('VOLUME_APPLY n='+$ids.Count+' '+(@($ids | ForEach-Object {$_+'='+$script:volPending[$_]}) -join ','))
+ $applied=$script:volPending
  $script:volPending=@{}
- Refresh-References
- Build-VolRows $false
+ # v0.9.6: only the volumes changed: update those rows and reference lines (no rebuild, no disk search)
+ foreach($id in $ids){
+  Update-RefListVolume $id
+  $ui=$null;if($script:volUi -and $script:volUi.Rows){$ui=$script:volUi.Rows[$id]}
+  if($ui){$ui.Row.Volume=[int]$applied[$id];Update-VolRowLook $id}
+ }
+ Update-VolSummary
+ if($script:fxSyncTimer){$script:fxSyncTimer.Stop()}
  Set-VolStatus ((T '已套用 ')+$ids.Count+(T ' 個音效的音量；存檔後才會寫進 DTX。可 Ctrl+Z 復原。'))
  $status.Text=((T '已調整 ')+$ids.Count+(T ' 個音效的音量（存檔後寫入 DTX）'))
  return $true
@@ -4744,11 +4817,11 @@ $script:fxDefs=@(
  [pscustomobject]@{Group='tone';Key='Low';Label='低音（厚／悶）dB';Min=-15.0;Max=15.0;Step=0.5;Def=0.0;Tip='約 120 Hz 以下。加大＝更厚更悶，減少＝更薄。'},
  [pscustomobject]@{Group='tone';Key='Mid';Label='中音 dB';Min=-15.0;Max=15.0;Step=0.5;Def=0.0;Tip='約 1000 Hz 附近。'},
  [pscustomobject]@{Group='tone';Key='High';Label='高音（亮）dB';Min=-15.0;Max=15.0;Step=0.5;Def=0.0;Tip='約 4000 Hz 以上。加大＝更亮更清脆，減少＝更悶。'},
- [pscustomobject]@{Group='tone';Key='Gain';Label='增益 dB';Min=-12.0;Max=12.0;Step=0.5;Def=0.0;Tip='直接改變音效檔本身的大小聲（上面的「音量」只是 DTX 的設定）。加太大會破音。'},
- [pscustomobject]@{Group='tail';Key='Decay';Label='收尾速度 %';Min=0.0;Max=100.0;Step=1.0;Def=0.0;Tip='讓原本的回音、餘音消失得更快；開頭的打擊聲不受影響。0 = 不變，越大尾巴越短。'},
+ [pscustomobject]@{Group='tone';Key='Gain';Label='增益 dB';Min=-12.0;Max=12.0;Step=0.5;Def=0.0;Tip='直接改變音效檔本身的大小聲（上面的「音量」只是 DTX 的設定）。加太大時會自動限制最大聲，避免破音。'},
+ [pscustomobject]@{Group='tail';Key='Decay';Label='收尾速度 %';Min=0.0;Max=100.0;Step=1.0;Def=0.0;Tip='讓原本的回音、餘音消失得更快。最大聲之後約 60 ms 的鼓身完整保留，之後才平順變短。0 = 不變，越大尾巴越短。'},
  [pscustomobject]@{Group='tail';Key='Cut';Label='尾音長度 ms（0＝不剪）';Min=0.0;Max=3000.0;Step=10.0;Def=0.0;Tip='從音效開頭算起只保留這麼長，後面平順淡出切掉。0 = 保持原本長度。'},
- [pscustomobject]@{Group='reverb';Key='Reverb';Label='殘響量 %';Min=0.0;Max=100.0;Step=1.0;Def=0.0;Tip='0 = 沒有殘響。'},
- [pscustomobject]@{Group='reverb';Key='Tail';Label='殘響長度 ms';Min=50.0;Max=1500.0;Step=10.0;Def=400.0;Tip='殘響尾巴最長多久；超過的部分會淡出切掉，避免音效拖太長。'}
+ [pscustomobject]@{Group='reverb';Key='Reverb';Label='殘響量 %';Min=0.0;Max=100.0;Step=1.0;Def=0.0;Tip='在原音之外再加上空間殘響，原本的聲音大小不變。0 = 沒有殘響。'},
+ [pscustomobject]@{Group='reverb';Key='Tail';Label='殘響長度 ms';Min=50.0;Max=1500.0;Step=10.0;Def=400.0;Tip='殘響變小到聽不見（約 -60 dB）要多久；音效也會變長這麼多。'}
 )
 $script:fxGroupTitles=@{tone='音高與音色';tail='縮短尾音（減少原本的回音、餘音）';reverb='加殘響（讓聲音更有空間感，尾巴會變長）'}
 function Get-FxDefaultParams {
@@ -4770,57 +4843,39 @@ function Test-FxIsNeutral($p) {
  foreach($k in 'Pitch','Low','Mid','High','Gain','Decay','Cut','Reverb'){if([math]::Abs([double]$p[$k]) -gt 0.0001){return $false}}
  return $true
 }
-# FFmpeg filter chain for one sound. $durSec = length of the decoded 44.1 kHz source, $peakSec = where its loudest hit is.
-function Get-FxFilterChain($p,[double]$durSec,[double]$peakSec=0) {
+# v0.9.6: FFmpeg only does what it is good at here: pitch and the 3-band EQ (and decoding / OGG encoding).
+# Tail shortening, reverb, gain and the peak guard are done by Modules\DtxSoundFx.cs (see the notes there):
+# the old aecho reverb made the drum itself quieter and left comb-filter holes, and the old fade started 20 ms after the hit.
+# '' = nothing for FFmpeg to do (the step is skipped). $durSec / $peakSec are no longer needed and only kept for old callers.
+function Get-FxFilterChain($p,[double]$durSec=0,[double]$peakSec=0) {
  $f=New-Object System.Collections.Generic.List[string]
- $f.Add('aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo')
- $st=[double]$p['Pitch'];$len=$durSec
+ $st=[double]$p['Pitch']
  if([math]::Abs($st) -ge 0.01){
   $r=[math]::Pow(2.0,$st/12.0)
   $f.Add('asetrate='+(Format-FxNum ([math]::Round(44100*$r,2))))
   $f.Add('aresample=44100')
-  $len=$durSec/$r
-  $peakSec=$peakSec/$r
- }
- # Shorten the sound's OWN tail (its recorded ring / room echo). Decay: an exponential fade (-100 dB over the fade)
- # that starts 20 ms after the loudest hit, so the attack is untouched and only what follows dies faster.
- $decay=[double]$p['Decay']
- if($decay -gt 0){
-  $st=[math]::Round([math]::Max(0.0,$peakSec)+0.02,4)
-  $dd=[math]::Round(100.0/(1.2*$decay),4)
-  $f.Add('afade=t=out:st='+(Format-FxNum $st)+':d='+(Format-FxNum $dd)+':curve=exp')
-  if($st+$dd -lt $len){$len=[math]::Round($st+$dd,4);$f.Add('atrim=end='+(Format-FxNum $len))}
- }
- # Cut: keep only the first N ms, with a short smooth fade-out at the end.
- $cut=[double]$p['Cut']/1000.0
- if($cut -gt 0 -and $cut -lt $len){
-  $fd=[math]::Round([math]::Max(0.01,[math]::Min(0.15,$cut*0.25)),4)
-  $f.Add('atrim=end='+(Format-FxNum $cut))
-  $f.Add('afade=t=out:st='+(Format-FxNum ([math]::Round($cut-$fd,4)))+':d='+(Format-FxNum $fd))
-  $len=$cut
  }
  if([double]$p['Low'] -ne 0){$f.Add('bass=g='+(Format-FxNum $p['Low'])+':f=120')}
  if([double]$p['Mid'] -ne 0){$f.Add('equalizer=f=1000:t=o:w=1.2:g='+(Format-FxNum $p['Mid']))}
  if([double]$p['High'] -ne 0){$f.Add('treble=g='+(Format-FxNum $p['High'])+':f=4000')}
- $amount=[double]$p['Reverb']/100.0
- $tail=0.0
- if($amount -gt 0){
-  $tail=[double]$p['Tail']/1000.0
-  # Several echoes spread over the tail length: a short, room-like reverb that DTXMania plays like any other sound.
-  $taps=@(0.06,0.11,0.17,0.24,0.32,0.42,0.54,0.68,0.84)
-  $delays=@($taps | ForEach-Object {Format-FxNum ([math]::Max(1,[math]::Round($_*$tail*1000)))}) -join '|'
-  $decays=@(0..($taps.Count-1) | ForEach-Object {Format-FxNum ([math]::Max(0.001,[math]::Round($amount*0.55*[math]::Pow(0.74,$_),4)))}) -join '|'
-  $f.Add('apad=pad_dur='+(Format-FxNum $tail))
-  $f.Add('aecho=1:'+(Format-FxNum ([math]::Round(1.0/(1.0+$amount*0.9),4)))+':'+$delays+':'+$decays)
- }
- if([double]$p['Gain'] -ne 0){$f.Add('volume='+(Format-FxNum $p['Gain'])+'dB')}
- if($tail -gt 0){
-  $end=[math]::Round($len+$tail,4)
-  $fade=[math]::Round([math]::Min($tail,0.3),4)
-  $f.Add('atrim=end='+(Format-FxNum $end))
-  $f.Add('afade=t=out:st='+(Format-FxNum ([math]::Max(0.0,$end-$fade)))+':d='+(Format-FxNum $fade))
- }
+ if($f.Count -eq 0){return ''}
+ $f.Insert(0,'aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo')
  return ($f -join ',')
+}
+function Get-FxDspSettings($p) {
+ $s=New-Object DtxFxSettings
+ $s.Decay=[double]$p['Decay'];$s.CutMs=[double]$p['Cut'];$s.Reverb=[double]$p['Reverb'];$s.TailMs=[double]$p['Tail'];$s.GainDb=[double]$p['Gain']
+ return $s
+}
+function Initialize-FxDsp {
+ if('DtxFxJob' -as [type]){return}
+ $dll=Join-Path $script:appDir 'Lib\NAudio.dll'
+ if(-not [IO.File]::Exists($dll)){throw (T '找不到 Lib\NAudio.dll（NAudio 1.10），無法播放。這個檔案隨 ZIP 附帶：請把下載的 ZIP 重新完整解壓縮到新資料夾，再重新啟動編輯器。')}
+ if(-not ('NAudio.Wave.WaveOutEvent' -as [type])){Add-Type -Path $dll -ErrorAction Stop}
+ $f=Join-Path $script:appDir 'Modules/DtxSoundFx.cs'
+ if(-not [IO.File]::Exists($f)){throw (T '缺少 Modules\DtxSoundFx.cs')}
+ Add-Type -Path $f -ReferencedAssemblies @($dll,'System.dll','System.Core.dll') -ErrorAction Stop
+ Log 'SOUNDFX_DSP_READY'
 }
 # Length in seconds of a 44.1 kHz / stereo / 16-bit WAV (the preview cache format).
 function Get-FxPcmDuration([string]$wav) {
@@ -4836,20 +4891,10 @@ function Get-FxPcmDuration([string]$wav) {
   return [double]([math]::Max(0,$fs.Length-44))/176400.0
  } finally {$fs.Dispose()}
 }
-# Time (s) of the loudest sample in a 44.1 kHz / stereo / 16-bit WAV.
+# Time (s) of the loudest sample. v0.9.6: one pass in C# (it copied and sorted the whole sound before).
 function Get-FxPeakTime([string]$wav) {
- $b=[IO.File]::ReadAllBytes($wav)
- $start=44;$size=[long]$b.Length-44;$pos=12
- while($pos+8 -le $b.Length){
-  $id=[Text.Encoding]::ASCII.GetString($b,$pos,4);$sz=[long][BitConverter]::ToUInt32($b,$pos+4)
-  if($id -eq 'data'){$start=$pos+8;$size=[math]::Min($sz,[long]$b.Length-$start);break}
-  $pos+=8+$sz+($sz%2)
- }
- $n=[int][math]::Floor($size/2);if($n -le 0){return 0.0}
- $s=New-Object 'int16[]' $n;[Buffer]::BlockCopy($b,$start,$s,0,$n*2)
- $c=[int16[]]$s.Clone();[Array]::Sort($c)
- $target=if([int]$c[$n-1] -ge -[int]$c[0]){$c[$n-1]}else{$c[0]}
- return [double][math]::Floor([Array]::IndexOf($s,$target)/2)/44100.0
+ Initialize-FxDsp
+ return [double][DtxSoundFx]::PeakTime($wav)
 }
 function Invoke-FxFFmpeg([string]$exe,[string]$arguments) {
  $psi=New-Object System.Diagnostics.ProcessStartInfo
@@ -4860,20 +4905,40 @@ function Invoke-FxFFmpeg([string]$exe,[string]$arguments) {
  if(-not $process.WaitForExit(120000)){try{$process.Kill()}catch{};throw (T '產生音效超時（120 秒）')}
  if($process.ExitCode -ne 0){throw ((T 'FFmpeg 產生音效失敗：')+$stderr.Trim())}
 }
+# One render job (Modules\DtxSoundFx.cs): decode into the preview cache if needed -> FFmpeg pitch / EQ -> tail, reverb, gain, guard.
+function New-FxJob([string]$exe,[string]$source,$p,[string]$out) {
+ Initialize-FxDsp
+ $j=New-Object DtxFxJob
+ $j.FFmpeg=$exe;$j.Source=$source;$j.PcmPath=(Get-PreviewWavTarget $source);$j.Chain=(Get-FxFilterChain $p);$j.OutPath=$out;$j.Settings=(Get-FxDspSettings $p)
+ return $j
+}
+function Get-FxJobErrorText($j) {
+ switch([string]$j.ErrorKind){
+  'timeout'{return (T '產生音效超時（120 秒）')}
+  'ffmpeg'{return ((T 'FFmpeg 產生音效失敗：')+[string]$j.Error)}
+  'nooutput'{return (T 'FFmpeg 沒有產生音效檔。')}
+ }
+ return [string]$j.Error
+}
+function Write-FxRenderLog($j) {
+ if($j.Decoded){Log ('DECODE_OK '+[IO.Path]::GetFileName([string]$j.Source)+' -> '+[IO.Path]::GetFileName([string]$j.PcmPath))}
+ Log ('SOUNDFX_RENDER '+[IO.Path]::GetFileName([string]$j.Source)+' -> '+[IO.Path]::GetFileName([string]$j.OutPath)+' af='+$(if($j.Chain){[string]$j.Chain}else{'-'})+' '+$j.Settings.ToString()+' ms='+$j.Ms+$(if($j.Limited){' limited='+([math]::Round([double]$j.LimitDb,1)).ToString([Globalization.CultureInfo]::InvariantCulture)+'dB'}else{''}))
+}
+# Renders and waits (save as new / overwrite / tests). The job is kept in $script:fxLastRender (limited or not).
 function Invoke-FxRender([string]$source,$p,[string]$out) {
  $exe=Get-PreviewFFmpeg
  if(-not $exe){throw (T '音效調整需要 FFmpeg（ffmpeg.exe），目前找不到。')}
- $pcm=Convert-ToPreviewWav $source
- if(-not $pcm){throw (T '音效調整需要 FFmpeg（ffmpeg.exe），目前找不到。')}
- $dur=Get-FxPcmDuration $pcm
- $peak=0.0;if([double]$p['Decay'] -gt 0){$peak=Get-FxPeakTime $pcm}
- $chain=Get-FxFilterChain $p $dur $peak
- $codec=if([IO.Path]::GetExtension($out).ToLowerInvariant() -eq '.ogg'){'-c:a libvorbis -q:a 6'}else{'-c:a pcm_s16le'}
- Invoke-FxFFmpeg $exe ('-hide_banner -loglevel error -nostdin -y -i "'+$pcm+'" -af "'+$chain+'" -map_metadata -1 -ar 44100 -ac 2 '+$codec+' "'+$out+'"')
+ $j=New-FxJob $exe $source $p $out
+ $j.RunSync()
+ $script:fxLastRender=$j
+ if($j.Error){throw (Get-FxJobErrorText $j)}
  if(-not [IO.File]::Exists($out) -or (New-Object IO.FileInfo $out).Length -lt 100){throw (T 'FFmpeg 沒有產生音效檔。')}
- Log ('SOUNDFX_RENDER '+[IO.Path]::GetFileName($source)+' -> '+[IO.Path]::GetFileName($out)+' af='+$chain)
+ Write-FxRenderLog $j
 }
-# New file in the chart folder: <name>_fx01.wav / .ogg (same format as the original; other formats become WAV).
+function Get-FxLimitNote {
+ if($script:fxLastRender -and $script:fxLastRender.Limited){return (' '+(T '（音量太大，已自動限制最大聲，避免破音）'))}
+ return ''
+}# New file in the chart folder: <name>_fx01.wav / .ogg (same format as the original; other formats become WAV).
 function Get-FxNewFilePath([string]$source) {
  $dir=[IO.Path]::GetDirectoryName([IO.Path]::GetFullPath([string]$script:file))
  $ext=[IO.Path]::GetExtension($source).ToLowerInvariant()
@@ -4906,16 +4971,31 @@ function Get-FxBgmIds {
  return $bgm
 }
 function Test-FxNoteChannel($n){return (($script:displayChannels -contains [string]$n.Channel) -and [string]$n.Channel -ne '01')}
+# v0.9.6: the panel list is rebuilt after every edit; it took ~100 ms on a 1,000-Note chart (a function call per Note and
+# a disk check per sound every time). Now: one plain loop, and file lookups are remembered for a few seconds.
+$script:fxSrcCache=@{}
+function Get-FxSourceCached([string]$id) {
+ $k=$id+'|'+[string]$script:sounds[$id]+'|'+[string]$script:sourcePaths[$id]+'|'+[string]$script:file
+ $now=[Environment]::TickCount
+ $e=$script:fxSrcCache[$k]
+ if($e -and ($now-[int]$e.At) -lt 4000 -and ($now-[int]$e.At) -ge 0){return $e.Path}
+ $src=$null;try{$src=Resolve-ReferenceSource $id}catch{}
+ $script:fxSrcCache[$k]=[pscustomobject]@{Path=$src;At=$now}
+ return $src
+}
 function Get-FxSoundRows {
  $bgm=Get-FxBgmIds
  $count=@{}
- foreach($n in $script:events){if(Test-FxNoteChannel $n){$k=[string]$n.Id;$count[$k]=1+[int]$count[$k]}}
+ $disp=New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+ foreach($c in @($script:displayChannels)){[void]$disp.Add([string]$c)}
+ [void]$disp.Remove('01')
+ foreach($n in $script:events){if($disp.Contains([string]$n.Channel)){$k=[string]$n.Id;$count[$k]=1+[int]$count[$k]}}
  $vol=Get-WavVolumeMap
  $rows=New-Object System.Collections.ArrayList
  foreach($id in @($script:sounds.Keys | Sort-Object)){
   $id=[string]$id
   if($bgm.ContainsKey($id.ToUpperInvariant())){continue}
-  $src=$null;try{$src=Resolve-ReferenceSource $id}catch{}
+  $src=Get-FxSourceCached $id
   [void]$rows.Add([pscustomobject]@{Id=$id;Path=[string]$script:sounds[$id];Source=$src;Notes=[int]$count[$id];Volume=$(if($vol.ContainsKey($id)){[int]$vol[$id]}else{100})})
  }
  return @($rows.ToArray())
@@ -5280,9 +5360,22 @@ function Get-FxParams {
 function Set-FxParams($p) {
  foreach($d in $script:fxDefs){$v=[double]$p[$d.Key];$script:fxUi.Sliders[$d.Key].Value=$v;$script:fxUi.Boxes[$d.Key].Text=(Format-FxNum $v)}
 }
+function Get-FxRowsSignature($rows) {
+ $sb=New-Object System.Text.StringBuilder
+ foreach($r in $rows){[void]$sb.Append($r.Id).Append('=').Append($r.Path).Append('|').Append($r.Notes).Append('|').Append([bool]$r.Source).Append(';')}
+ return $sb.ToString()
+}
 function Build-FxSoundList([string]$want) {
  $script:fxRows=@(Get-FxSoundRows)
  $combo=$script:fxUi.SoundCombo
+ # v0.9.6: same list as shown (labels unchanged) -> keep the items, only hand them the fresh rows
+ $sig=Get-FxRowsSignature $script:fxRows
+ if($sig -eq $script:fxRowsSig -and $combo.Items.Count -eq $script:fxRows.Count -and $combo.SelectedItem -and [string]$combo.SelectedItem.Tag.Id -eq $want){
+  for($i=0;$i -lt $script:fxRows.Count;$i++){$combo.Items[$i].Tag=$script:fxRows[$i]}
+  Update-FxRow
+  return
+ }
+ $script:fxRowsSig=$sig
  $script:fxRebuilding=$true
  try{
   $combo.Items.Clear()
@@ -5305,6 +5398,7 @@ function Switch-FxParamsTo($r) {
  if($script:fxRebuilding){return}
  $newId=$(if($r){[string]$r.Id}else{$null})
  if($newId -eq $script:fxCurId){return}
+ if($script:fxJob){Stop-FxPreviewJob}   # v0.9.6: a preview of the previous sound is not finished / played
  if($script:fxCurId){$script:fxParamsById[[string]$script:fxCurId]=Get-FxParams}
  if($newId){if($script:fxParamsById.ContainsKey($newId)){Set-FxParams $script:fxParamsById[$newId]}else{Set-FxParams (Get-FxDefaultParams)}}
  $script:fxCurId=$newId
@@ -5356,55 +5450,181 @@ function Invoke-FxVolumeApply {
  Save-UndoState ((T '調整 WAV{0} 音量') -f $r.Id)
  Set-WavVolumeLine $r.Id $v
  $script:dirty=$true
- Refresh-References;Draw-Chart
+ # v0.9.6: a volume changes no Note: no chart redraw; only this sound's line in the reference list and the panel row change
+ Update-RefListVolume ([string]$r.Id)
  Complete-UndoState
  [void]$script:fxVolPending.Remove([string]$r.Id)
+ $r.Volume=$v
+ if($script:fxSyncTimer){$script:fxSyncTimer.Stop()}   # the list did not change: no rebuild after the edit
  Log ('SOUNDFX_VOLUME id='+$r.Id+' vol='+$v)
- Build-FxSoundList $r.Id
  Set-FxStatus ((T '已把 WAV{0} 的音量設為 {1}（可 Ctrl+Z）。') -f $r.Id,$v)
 }
+# v0.9.6: previews start at once (NAudio; the WPF MediaPlayer needed ~0.35 s to open every file) and the volume
+# slider changes the volume of what is playing. MediaPlayer stays as the fallback.
 function Start-FxPlay([string]$path,[int]$vol) {
  Stop-SoundPreview
- $script:previewPlayer.Open((New-Object System.Uri($path)))
- $script:previewPlayer.Volume=[double][math]::Max(0.0,[math]::Min(1.0,$vol/100.0))
- $script:previewPlayer.Play()
+ $v=[double][math]::Max(0.0,[math]::Min(1.0,$vol/100.0))
+ $fast=$false
+ try{Initialize-FxDsp;[DtxFxPlayer]::Play($path,[single]$v);$fast=$true}catch{Log ('SOUNDFX_PLAYER_FALLBACK '+$_.Exception.Message)}
+ if(-not $fast){
+  $script:previewPlayer.Open((New-Object System.Uri($path)))
+  $script:previewPlayer.Volume=$v
+  $script:previewPlayer.Play()
+ }
  $script:previewTimer.Start()
+}
+# The volume of the preview that is playing follows the slider (both players).
+function Set-FxPlayingVolume([int]$vol) {
+ $v=[double][math]::Max(0.0,[math]::Min(1.0,$vol/100.0))
+ if('DtxFxPlayer' -as [type]){[DtxFxPlayer]::SetVolume([single]$v)}
+ try{if($script:previewPlayer.Source){$script:previewPlayer.Volume=$v}}catch{}
+}
+function Test-FxPreviewBlocked {
+ if(($script:playbackEngine -and $script:playbackEngine.IsPlaying) -or (Test-PlaybackEditLocked)){Set-FxStatus (T '播放中不能試聽，請先按「⏸ 暫停」（F3）。');return $true}
+ return $false
 }
 function Invoke-FxPreviewOriginal {
  $r=Get-FxCurrentRow;if(-not $r -or -not $r.Source){return}
- if(($script:playbackEngine -and $script:playbackEngine.IsPlaying) -or (Test-PlaybackEditLocked)){Set-FxStatus (T '播放中不能試聽，請先按「⏸ 暫停」（F3）。');return}
- $pcm=Convert-ToPreviewWav $r.Source
+ if(Test-FxPreviewBlocked){return}
+ $pcm=Get-PreviewWavTarget $r.Source
+ if(-not ([IO.File]::Exists($pcm) -and (New-Object IO.FileInfo $pcm).Length -gt 44)){$pcm=Convert-ToPreviewWav $r.Source}
  if(-not $pcm){Set-FxStatus (T '音效調整需要 FFmpeg（ffmpeg.exe），目前找不到。');return}
  Start-FxPlay $pcm (Get-FxVolumeValue)
  Set-FxStatus ((T '正在播放原音 WAV{0}（最多 3 秒）') -f $r.Id)
 }
+# ---- v0.9.6: preview in the background. The UI never waits for FFmpeg; a newer request cancels the older one,
+# only the last one is played; the same sound with the same settings is played from the cache at once.
+# A result that no longer fits (other sound chosen, chart changed, playback started, panel closed) is dropped and deleted.
+$script:fxJob=$null;$script:fxJobTimer=$null;$script:fxPreviewCache=@{};$script:fxPreviewOrder=New-Object System.Collections.ArrayList;$script:fxCancelled=New-Object System.Collections.ArrayList
+$script:fxPreviewCacheMax=24
+function Get-FxPreviewKey([string]$source,$p) {
+ $fi=New-Object IO.FileInfo($source)
+ $k=New-Object System.Text.StringBuilder
+ [void]$k.Append($fi.FullName).Append('|').Append($fi.Length).Append('|').Append($fi.LastWriteTimeUtc.Ticks)
+ foreach($d in $script:fxDefs){[void]$k.Append('|').Append($d.Key).Append('=').Append((Format-FxNum ([double]$p[$d.Key])))}
+ return $k.ToString()
+}
+function Add-FxPreviewCache([string]$key,[string]$file,[bool]$limited) {
+ $script:fxPreviewCache[$key]=[pscustomobject]@{File=$file;Limited=$limited}
+ [void]$script:fxPreviewOrder.Remove($key);[void]$script:fxPreviewOrder.Add($key)
+ while($script:fxPreviewOrder.Count -gt $script:fxPreviewCacheMax){
+  $old=[string]$script:fxPreviewOrder[0];$script:fxPreviewOrder.RemoveAt(0)
+  $e=$script:fxPreviewCache[$old];[void]$script:fxPreviewCache.Remove($old)
+  if($e -and -not ('DtxFxPlayer' -as [type] -and [string][DtxFxPlayer]::Current -eq [string]$e.File)){try{[IO.File]::Delete([string]$e.File);[void]$script:fxPreviewFiles.Remove([string]$e.File)}catch{}}
+ }
+}
 function Invoke-FxPreview {
  $r=Get-FxCurrentRow;if(-not $r -or -not $r.Source){return}
- if(($script:playbackEngine -and $script:playbackEngine.IsPlaying) -or (Test-PlaybackEditLocked)){Set-FxStatus (T '播放中不能試聽，請先按「⏸ 暫停」（F3）。');return}
- Stop-SoundPreview
- [void][IO.Directory]::CreateDirectory($script:cacheDir)
- $out=Join-Path $script:cacheDir ('fxprev_'+[DateTime]::Now.Ticks+'.wav')
- Invoke-FxRender $r.Source (Get-FxParams) $out
- [void]$script:fxPreviewFiles.Add($out)
- Start-FxPlay $out (Get-FxVolumeValue)
- Set-FxStatus ((T '正在試聽調整後的 WAV{0}（最多 3 秒）') -f $r.Id)
-}
-function Remove-FxPreviewFiles {
- foreach($f in @($script:fxPreviewFiles)){try{if([IO.File]::Exists([string]$f)){[IO.File]::Delete([string]$f)};[void]$script:fxPreviewFiles.Remove($f)}catch{}}
-}
-function Invoke-FxOutput([string]$mode) {
- $r=Get-FxCurrentRow;if(-not $r){return}
+ if(Test-FxPreviewBlocked){return}
  $p=Get-FxParams
- if($mode -eq 'overwrite'){
-  if(Invoke-FxOverwrite $r.Id $p){Set-FxParams (Get-FxDefaultParams);[void]$script:fxParamsById.Remove([string]$r.Id);Set-FxStatus ((T '已覆蓋原檔 {0}；滑桿已歸零（避免重複套用）。') -f [IO.Path]::GetFileName($r.Source))}
+ $key=Get-FxPreviewKey $r.Source $p
+ $hit=$script:fxPreviewCache[$key]
+ if($hit -and [IO.File]::Exists([string]$hit.File)){
+  Stop-FxPreviewJob
+  [void]$script:fxPreviewOrder.Remove($key);[void]$script:fxPreviewOrder.Add($key)
+  Start-FxPlay ([string]$hit.File) (Get-FxVolumeValue)
+  Set-FxStatus (((T '正在試聽調整後的 WAV{0}（最多 3 秒）') -f $r.Id)+$(if($hit.Limited){' '+(T '（音量太大，已自動限制最大聲，避免破音）')}else{''}))
+  Log ('SOUNDFX_PREVIEW_CACHED WAV'+$r.Id)
   return
  }
- Set-FxStatus (T '正在產生新音效…')
- $res=Invoke-FxCreate $mode $r.Id $p
- Build-FxSoundList $r.Id   # stay on the original, so the next try starts from it again (never adjusts an adjusted copy by accident)
- $msg=((T '已建立 {0}，引用 WAV{1}。') -f $res.File,$res.Id)
- if($mode -ne 'a'){$msg+=' '+((T '{0} 個 Note 已換成新音效。') -f $res.Notes)}else{$msg+=' '+(T '之後放 Note 會用這個新音效。')}
- Set-FxStatus ($msg+' '+(T '可 Ctrl+Z 復原引用與 Note（檔案會保留，存檔時再問要不要刪）。'))
+ Start-FxPreviewJob $r $p $key
+}
+function Start-FxPreviewJob($r,$p,[string]$key) {
+ $exe=Get-PreviewFFmpeg
+ if(-not $exe){throw (T '音效調整需要 FFmpeg（ffmpeg.exe），目前找不到。')}
+ Stop-SoundPreview   # also cancels the render that is still running
+ [void][IO.Directory]::CreateDirectory($script:cacheDir)
+ $out=Join-Path $script:cacheDir ('fxprev_'+[DateTime]::Now.Ticks+'.wav')
+ $j=New-FxJob $exe ([string]$r.Source) $p $out
+ $j.Tag=[string]$r.Id
+ [void]$script:fxPreviewFiles.Add($out)
+ $script:fxJob=[pscustomobject]@{Job=$j;Key=$key;Id=[string]$r.Id;File=[string]$script:file;Out=$out;Watch=[Diagnostics.Stopwatch]::StartNew()}
+ $j.Start()
+ Set-FxStatus ((T '正在產生試聽…（WAV{0}）') -f $r.Id)
+ if(-not $script:fxJobTimer -and [System.Windows.Threading.Dispatcher]::CurrentDispatcher){
+  $tm=New-Object System.Windows.Threading.DispatcherTimer
+  $tm.Interval=[TimeSpan]::FromMilliseconds(20)
+  $tm.Add_Tick({UiSafe {Receive-FxPreviewJob}})
+  $script:fxJobTimer=$tm
+ }
+ if($script:fxJobTimer){$script:fxJobTimer.Start()}
+}
+function Receive-FxPreviewJob {
+ Clear-FxCancelledJobs
+ $s=$script:fxJob
+ if(-not $s){if($script:fxJobTimer -and $script:fxCancelled.Count -eq 0){$script:fxJobTimer.Stop()};return}
+ if(-not $s.Job.IsDone){return}
+ $script:fxJob=$null
+ if($script:fxJobTimer -and $script:fxCancelled.Count -eq 0){$script:fxJobTimer.Stop()}
+ Complete-FxPreviewJob $s
+}
+function Complete-FxPreviewJob($s) {
+ $j=$s.Job
+ if($j.Error){
+  [void]$script:fxPreviewFiles.Remove([string]$s.Out)
+  if([string]$j.ErrorKind -ne 'cancelled'){$m=Get-FxJobErrorText $j;Log ('SOUNDFX_ERROR '+$m);Set-FxStatus ('⚠ '+$m)}
+  return
+ }
+ Write-FxRenderLog $j
+ $playing=(($script:playbackEngine -and $script:playbackEngine.IsPlaying) -or (Test-PlaybackEditLocked))
+ if(-not $script:fxOpen -or [string]$s.Id -ne [string]$script:fxCurId -or [string]$s.File -ne [string]$script:file -or $playing){
+  try{[IO.File]::Delete([string]$s.Out)}catch{}
+  [void]$script:fxPreviewFiles.Remove([string]$s.Out)
+  Log ('SOUNDFX_PREVIEW_STALE WAV'+$s.Id)
+  return
+ }
+ Add-FxPreviewCache ([string]$s.Key) ([string]$s.Out) ([bool]$j.Limited)
+ Start-FxPlay ([string]$s.Out) (Get-FxVolumeValue)
+ Set-FxStatus (((T '正在試聽調整後的 WAV{0}（最多 3 秒）') -f $s.Id)+$(if($j.Limited){' '+(T '（音量太大，已自動限制最大聲，避免破音）')}else{''}))
+ Log ('SOUNDFX_PREVIEW WAV'+$s.Id+' ms='+[int]$s.Watch.ElapsedMilliseconds)
+}
+# Cancels the render that is still running (its FFmpeg is stopped at once; the job deletes its own files when it ends).
+function Stop-FxPreviewJob {
+ $s=$script:fxJob
+ if(-not $s){return}
+ $script:fxJob=$null
+ try{$s.Job.Cancel()}catch{}
+ [void]$script:fxCancelled.Add($s)
+ if($script:fxJobTimer){$script:fxJobTimer.Start()}
+}
+# A cancelled job that still finished (cancel came after its last step) leaves a file: delete it.
+function Clear-FxCancelledJobs([int]$waitMs=0) {
+ foreach($s in @($script:fxCancelled)){
+  if($waitMs -gt 0 -and -not $s.Job.IsDone){[void]$s.Job.Wait($waitMs)}
+  if(-not $s.Job.IsDone){continue}
+  try{if([IO.File]::Exists([string]$s.Out)){[IO.File]::Delete([string]$s.Out)}}catch{}
+  [void]$script:fxPreviewFiles.Remove([string]$s.Out)
+  [void]$script:fxCancelled.Remove($s)
+ }
+}
+function Remove-FxPreviewFiles {
+ try{Stop-FxPreviewJob}catch{}
+ try{if('DtxFxPlayer' -as [type]){[DtxFxPlayer]::Stop()}}catch{}
+ Clear-FxCancelledJobs 3000
+ foreach($f in @($script:fxPreviewFiles)){try{if([IO.File]::Exists([string]$f)){[IO.File]::Delete([string]$f)};[void]$script:fxPreviewFiles.Remove($f)}catch{}}
+ $script:fxPreviewCache=@{};$script:fxPreviewOrder.Clear()
+ # leftovers of an editor that was closed by force (only this editor's own preview / job files)
+ try{if([IO.Directory]::Exists($script:cacheDir)){foreach($f in @([IO.Directory]::GetFiles($script:cacheDir,'~fxjob_*'))+@([IO.Directory]::GetFiles($script:cacheDir,'fxprev_*'))){try{[IO.File]::Delete($f)}catch{}}}}catch{}
+}# v0.9.6: saving waits for the render (the chart changes only after it is done, with all the checks as before).
+# Clicks that arrived while it worked are dropped, so one click never makes two files.
+$script:fxBusyUntil=[DateTime]::MinValue
+function Invoke-FxOutput([string]$mode) {
+ if([DateTime]::UtcNow -lt $script:fxBusyUntil){Log ('SOUNDFX_OUTPUT_IGNORED_DOUBLE_CLICK '+$mode);return}
+ $r=Get-FxCurrentRow;if(-not $r){return}
+ $p=Get-FxParams
+ $script:fxLastRender=$null
+ try{
+  if($mode -eq 'overwrite'){
+   if(Invoke-FxOverwrite $r.Id $p){Set-FxParams (Get-FxDefaultParams);[void]$script:fxParamsById.Remove([string]$r.Id);Set-FxStatus (((T '已覆蓋原檔 {0}；滑桿已歸零（避免重複套用）。') -f [IO.Path]::GetFileName($r.Source))+(Get-FxLimitNote))}
+   return
+  }
+  Set-FxStatus (T '正在產生新音效…')
+  $res=Invoke-FxCreate $mode $r.Id $p
+  Build-FxSoundList $r.Id   # stay on the original, so the next try starts from it again (never adjusts an adjusted copy by accident)
+  $msg=((T '已建立 {0}，引用 WAV{1}。') -f $res.File,$res.Id)
+  if($mode -ne 'a'){$msg+=' '+((T '{0} 個 Note 已換成新音效。') -f $res.Notes)}else{$msg+=' '+(T '之後放 Note 會用這個新音效。')}
+  Set-FxStatus ($msg+' '+(T '可 Ctrl+Z 復原引用與 Note（檔案會保留，存檔時再問要不要刪）。')+(Get-FxLimitNote))
+ }finally{$script:fxBusyUntil=[DateTime]::UtcNow.AddMilliseconds(400)}
 }
 function Invoke-FxSavePreset {
  $dlg=New-Object Microsoft.Win32.SaveFileDialog
@@ -5545,7 +5765,7 @@ function New-FxContent {
   [void]$script:fxUi.FxRows.Children.Add((New-FxParamRow $d))
  }
  $script:fxUi.SoundCombo.Add_SelectionChanged({UiSafe {if(-not $script:fxRebuilding){Update-FxRow}}})
- $script:fxUi.VolSlider.Add_ValueChanged({if(-not $script:fxSync){$v=[int]$script:fxUi.VolSlider.Value;$script:fxUi.VolBox.Text=[string]$v;$r=Get-FxCurrentRow;if($r){$script:fxVolPending[[string]$r.Id]=$v}}})
+ $script:fxUi.VolSlider.Add_ValueChanged({if(-not $script:fxSync){$v=[int]$script:fxUi.VolSlider.Value;$script:fxUi.VolBox.Text=[string]$v;$r=Get-FxCurrentRow;if($r){$script:fxVolPending[[string]$r.Id]=$v};if('DtxFxPlayer' -as [type]){[DtxFxPlayer]::SetVolume([single]($v/100.0))};try{if($script:previewPlayer.Source){$script:previewPlayer.Volume=$v/100.0}}catch{}}})
  $script:fxUi.VolBox.Add_LostFocus({$v=Get-FxVolumeValue;$script:fxSync=$true;try{$script:fxUi.VolSlider.Value=$v}finally{$script:fxSync=$false};$script:fxUi.VolBox.Text=[string]$v;$r=Get-FxCurrentRow;if($r -and $v -ne [int]$r.Volume){$script:fxVolPending[[string]$r.Id]=$v}})
  $script:fxUi.OrigBtn.Add_Click({FxSafe {Invoke-FxPreviewOriginal}})
  $script:fxUi.VolApplyBtn.Add_Click({FxSafe {Invoke-FxVolumeApply}})
@@ -9089,7 +9309,8 @@ function New-ArrSource($audio,$layout,[double]$fadeMs,$env) {
  for($i=0;$i -lt $k;$i++){$t[$i]=[double]$env[$i].T;$g[$i]=[double]$env[$i].G}
  return (New-Object DtxArrangeSource($audio,$s,$e,($fadeMs/1000.0),$t,$g))
 }
-function Export-ArrBgm($source,[string]$original,[string]$out,[double]$lead=0.0) {
+# $clean: OGG without any metadata tags (saved parts).
+function Export-ArrBgm($source,[string]$original,[string]$out,[double]$lead=0.0,[bool]$clean=$false) {
  if([string]::Equals([IO.Path]::GetFullPath($out),[IO.Path]::GetFullPath($original),[StringComparison]::OrdinalIgnoreCase)){throw (T '不可覆蓋原始 BGM 檔案，請換一個檔名。')}
  if([IO.Path]::GetExtension($out).ToLowerInvariant() -eq '.wav'){$source.WriteWav16($out,$lead);return 'wav'}
  $ff=Get-PreviewFFmpeg
@@ -9097,7 +9318,7 @@ function Export-ArrBgm($source,[string]$original,[string]$out,[double]$lead=0.0)
  $tmp=Join-Path ([IO.Path]::GetTempPath()) ('dtx_arr_'+[Guid]::NewGuid().ToString('N')+'.wav');$errFile=[IO.Path]::GetTempFileName()
  try{
   $source.WriteWav16($tmp,$lead)
-  $proc=Start-Process -FilePath $ff -ArgumentList ('-y -i "'+$tmp+'" -c:a libvorbis -q:a 6 "'+$out+'"') -WindowStyle Hidden -Wait -PassThru -RedirectStandardError $errFile
+  $proc=Start-Process -FilePath $ff -ArgumentList ('-y -i "'+$tmp+'"'+$(if($clean){' -map_metadata -1 -fflags +bitexact -flags:a +bitexact -metadata:s:a:0 encoder='}else{''})+' -c:a libvorbis -q:a 6 "'+$out+'"') -WindowStyle Hidden -Wait -PassThru -RedirectStandardError $errFile
   if($proc.ExitCode -ne 0){throw ((T 'ffmpeg 失敗（代碼 ')+$proc.ExitCode+(T '）：')+((Get-Content -LiteralPath $errFile -Tail 4 -ErrorAction SilentlyContinue) -join ' '))}
  }finally{foreach($f in $tmp,$errFile){try{[IO.File]::Delete($f)}catch{}}}
  return 'ffmpeg'
@@ -9181,14 +9402,16 @@ function Show-ArrangeDialog([string]$only='',[string]$full='') {
    <Button x:Name="ArrZoomIn" Content="🔍＋ 拉近" Padding="10,2" Margin="0,0,6,0"/><Button x:Name="ArrZoomOut" Content="🔍－ 拉遠" Padding="10,2" Margin="0,0,6,0"/><Button x:Name="ArrZoomAll" Content="顯示全部" Padding="10,2" Margin="0,0,14,0"/>
    <TextBlock x:Name="ArrHover" Foreground="#FFE08A" FontWeight="SemiBold" VerticalAlignment="Center"/>
   </StackPanel>
-  <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-   <TextBlock x:Name="ArrSelText" Width="300" VerticalAlignment="Center" Foreground="#7FD4FF" FontWeight="SemiBold" TextWrapping="Wrap"/>
-   <Button x:Name="ArrCutBtn" Content="✂ 刪除此段" Padding="14,6" Margin="0,0,8,0" Background="#7A3346" Foreground="White"/>
-   <Button x:Name="ArrRepBtn" Content="🔁 重複此段" Padding="14,6" Margin="0,0,22,0" Background="#315F8B" Foreground="White"/>
-   <Button x:Name="ArrUndoBtn" Content="↶ 上一步" Padding="12,6" Margin="0,0,8,0" ToolTip="只退回這個視窗裡的上一個動作（Ctrl+Z）"/>
-   <Button x:Name="ArrResetBtn" Content="↺ 全部還原" Padding="12,6" Margin="0,0,8,0"/>
-   <Button x:Name="ArrClearVol" Content="清除音量點" Padding="12,6"/>
-  </StackPanel>
+  <WrapPanel x:Name="ArrSelRow" Orientation="Horizontal" Margin="0,12,0,0">
+   <TextBlock x:Name="ArrSelText" Width="260" VerticalAlignment="Center" Foreground="#7FD4FF" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
+   <Button x:Name="ArrCutBtn" Content="✂ 刪除此段" Padding="14,6" Margin="0,0,8,4" Background="#7A3346" Foreground="White"/>
+   <Button x:Name="ArrRepBtn" Content="🔁 重複此段" Padding="14,6" Margin="0,0,8,4" Background="#315F8B" Foreground="White"/>
+   <Button x:Name="ArrSaveSelBtn" Content="💾 儲存此段…" Padding="14,6" Margin="0,0,22,4" Background="#4E5A2A" Foreground="White" ToolTip="把框選的範圍另存成新音檔。原檔和譜面都不會改變。" ToolTipService.ShowOnDisabled="True"/>
+   <Button x:Name="ArrUndoBtn" Content="↶ 上一步" Padding="12,6" Margin="0,0,8,4" ToolTip="只退回這個視窗裡的上一個動作（Ctrl+Z）"/>
+   <Button x:Name="ArrResetBtn" Content="↺ 全部還原" Padding="12,6" Margin="0,0,8,4"/>
+   <Button x:Name="ArrClearVol" Content="清除音量點" Padding="12,6" Margin="0,0,0,4"/>
+  </WrapPanel>
+  <TextBlock x:Name="ArrSaveInfo" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,2,0,0" Foreground="#8DF0A8"/>
   <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
    <Button x:Name="ArrPlay" Content="▶ 播放" Padding="14,6" Margin="0,0,8,0" ToolTip="從選取的地方（沒有選取就從頭）播放剪接後的結果；波形上按右鍵＝從滑鼠位置播放"/>
    <Button x:Name="ArrPlayJoin" Content="▶ 試聽接點" Padding="14,6" Margin="0,0,8,0" ToolTip="播放接點前後各 3 秒；再按一次＝下一個接點"/>
@@ -9206,7 +9429,7 @@ function Show-ArrangeDialog([string]$only='',[string]$full='') {
 '@
  $win=[Windows.Markup.XamlReader]::Parse((Convert-UiXaml $xaml))
  try{$win.Owner=$window}catch{}
- $ui=@{};foreach($n in 'ArrTabs','ArrTabTrim','ArrTrimRow','ArrHeadBtn','ArrHeadText','ArrTailBtn','ArrTailText','ArrClearLines','ArrFadeIn','ArrFadeOut','ArrInfo','ArrWarn','ArrSnapText','ArrModeGrid','ArrGridRow','ArrMeter','ArrDouble','ArrHalf','ArrBpm','ArrBpmSet','ArrRedo','ArrModeSel','ArrModeVol','ArrSnap','ArrHelp','ArrWave','ArrScroll','ArrZoomIn','ArrZoomOut','ArrZoomAll','ArrHover','ArrSelText','ArrCutBtn','ArrRepBtn','ArrUndoBtn','ArrResetBtn','ArrClearVol','ArrPlay','ArrPlayJoin','ArrStop','ArrFade','ArrSummary','ArrDone','ArrClose'){$ui[$n]=$win.FindName($n)}
+ $ui=@{};foreach($n in 'ArrTabs','ArrTabTrim','ArrTrimRow','ArrHeadBtn','ArrHeadText','ArrTailBtn','ArrTailText','ArrClearLines','ArrFadeIn','ArrFadeOut','ArrInfo','ArrWarn','ArrSnapText','ArrModeGrid','ArrGridRow','ArrMeter','ArrDouble','ArrHalf','ArrBpm','ArrBpmSet','ArrRedo','ArrModeSel','ArrModeVol','ArrSnap','ArrHelp','ArrWave','ArrScroll','ArrZoomIn','ArrZoomOut','ArrZoomAll','ArrHover','ArrSelText','ArrCutBtn','ArrRepBtn','ArrSaveSelBtn','ArrSaveInfo','ArrUndoBtn','ArrResetBtn','ArrClearVol','ArrPlay','ArrPlayJoin','ArrStop','ArrFade','ArrSummary','ArrDone','ArrClose'){$ui[$n]=$win.FindName($n)}
  $mx=0.0;foreach($v in $peaks.Peaks){if($v -gt $mx){$mx=[double]$v}};if($mx -le 0.0001){$mx=1.0}
  $seg0=$(if($only){Get-ArrGridSeg $map $eff $dur}else{New-ArrSeg 0 $script:arrEnd})
  $segs=New-Object System.Collections.ArrayList;[void]$segs.Add((New-ArrSeg $seg0.B0 $seg0.B1))
@@ -9226,7 +9449,7 @@ function Show-ArrangeDialog([string]$only='',[string]$full='') {
  $ui.ArrWave.Add_MouseWheel({param($s,$e)UiSafe {$at=Get-ArrTimeAtX ($e.GetPosition($script:ar.Ui.ArrWave).X);Set-ArrZoom $(if($e.Delta -gt 0){1.6}else{1.0/1.6}) $at;$e.Handled=$true}})
  $ui.ArrScroll.Add_ValueChanged({UiSafe {if(-not $script:ar.Busy){Set-ArrView ([double]$script:ar.Ui.ArrScroll.Value) ([double]$script:ar.L)}}})
  $ui.ArrZoomIn.Add_Click({UiSafe {Set-ArrZoom 2.0 (Get-ArrCenter)}});$ui.ArrZoomOut.Add_Click({UiSafe {Set-ArrZoom 0.5 (Get-ArrCenter)}});$ui.ArrZoomAll.Add_Click({UiSafe {Set-ArrView 0.0 ([double]$script:ar.Total)}})
- $ui.ArrCutBtn.Add_Click({UiSafe {Invoke-ArrEdit $true}});$ui.ArrRepBtn.Add_Click({UiSafe {Invoke-ArrEdit $false}})
+ $ui.ArrCutBtn.Add_Click({UiSafe {Invoke-ArrEdit $true}});$ui.ArrRepBtn.Add_Click({UiSafe {Invoke-ArrEdit $false}});$ui.ArrSaveSelBtn.Add_Click({UiSafe {Save-ArrSelection}})
  $ui.ArrUndoBtn.Add_Click({UiSafe {Undo-ArrStep}})
  $ui.ArrResetBtn.Add_Click({UiSafe {if(Test-ArrChanged){Push-ArrUndo;$g=New-Object System.Collections.ArrayList;[void]$g.Add((New-ArrSeg $script:ar.Seg0.B0 $script:ar.Seg0.B1));$script:ar.Segs=$g;$script:ar.Env=New-Object System.Collections.ArrayList;$script:ar.SelA=-1;$script:ar.SelB=-1;$script:ar.Head0=$null;$script:ar.Tail0=$null;Update-ArrAll}}})
  $ui.ArrClearVol.Add_Click({UiSafe {if($script:ar.Env.Count -gt 0){Push-ArrUndo;$script:ar.Env=New-Object System.Collections.ArrayList;Update-ArrAll}}})
@@ -9359,8 +9582,8 @@ function Render-ArrOverlay {
  $hd=New-Object System.Windows.Shapes.Rectangle;$hd.Width=2;$hd.Height=$H;$hd.Fill=(Brush '#FFFFFF');$hd.IsHitTestVisible=$false;$hd.Visibility='Collapsed';[void]$cv.Children.Add($hd);[void]$o.Add($hd);$a.HeadEl=$hd
  $a.Overlay=$o.ToArray()
  if($a.Head -ge 0){[System.Windows.Controls.Canvas]::SetLeft($hd,(Get-ArrX $a.Head)-1);$hd.Visibility='Visible'}
- $ui.ArrCutBtn.IsEnabled=($a.SelB -gt $a.SelA);$ui.ArrRepBtn.IsEnabled=($a.SelB -gt $a.SelA);$ui.ArrUndoBtn.IsEnabled=($a.Undo.Count -gt 0)
- $ui.ArrPlayJoin.IsEnabled=($a.Layout.Count -gt 1);$ch=Test-ArrChanged;$ui.ArrDone.IsEnabled=($ch -or $a.Only);foreach($q in $ui.ArrCutBtn,$ui.ArrRepBtn,$ui.ArrDone){$q.Foreground=(Brush $(if($q.IsEnabled){'#FFFFFF'}else{'#7A7F92'}))}
+ $ui.ArrCutBtn.IsEnabled=($a.SelB -gt $a.SelA);$ui.ArrRepBtn.IsEnabled=($a.SelB -gt $a.SelA);$ui.ArrSaveSelBtn.IsEnabled=($a.SelB -gt $a.SelA);$ui.ArrUndoBtn.IsEnabled=($a.Undo.Count -gt 0)
+ $ui.ArrPlayJoin.IsEnabled=($a.Layout.Count -gt 1);$ch=Test-ArrChanged;$ui.ArrDone.IsEnabled=($ch -or $a.Only);foreach($q in $ui.ArrCutBtn,$ui.ArrRepBtn,$ui.ArrSaveSelBtn,$ui.ArrDone){$q.Foreground=(Brush $(if($q.IsEnabled){'#FFFFFF'}else{'#7A7F92'}))}
 $ui.ArrResetBtn.IsEnabled=$ch;$ui.ArrClearVol.IsEnabled=($a.Env.Count -gt 0)
  $ui.ArrSummary.Text=(Get-ArrSummary)
 }
@@ -9868,9 +10091,9 @@ function Invoke-ArrOnlyFinish {
  if($c -eq 0){Save-ArrAudioOnly}elseif($c -eq 1){New-ArrDtx}
 }
 function Get-ArrExportExt([string]$orig) {$e=[IO.Path]::GetExtension($orig).ToLowerInvariant();if($e -eq '.wav'){return $e};if(Get-PreviewFFmpeg){return '.ogg'};return '.wav'}
-function Get-ArrFreeName([string]$dir,[string]$orig,[string]$ext) {
- $stem=[IO.Path]::GetFileNameWithoutExtension($orig);$name=$stem+'_cut'+$ext
- for($i=2;[IO.File]::Exists([IO.Path]::Combine($dir,$name)) -and $i -lt 1000;$i++){$name=$stem+'_cut'+$i+$ext}
+function Get-ArrFreeName([string]$dir,[string]$orig,[string]$ext,[string]$tag='_cut') {
+ $stem=[IO.Path]::GetFileNameWithoutExtension($orig);$name=$stem+$tag+$ext
+ for($i=2;[IO.File]::Exists([IO.Path]::Combine($dir,$name)) -and $i -lt 1000;$i++){$name=$stem+$tag+$i+$ext}
  return $name
 }
 # Writes the result (between the lines, with fades); $lead = seconds of silence in front.
@@ -9892,6 +10115,52 @@ function Save-ArrAudioOnly {
  if(Test-ArrFileInUse $out){[System.Windows.MessageBox]::Show((T '目前的譜面正在使用這個檔案，請換一個檔名。'),(T '音檔剪裁'),'OK','Warning')|Out-Null;return}
  $warn=Export-ArrResult $out
  $a.Done=$true;$a.Win.Close();$status.Text=((T '已輸出剪好的音檔：')+[IO.Path]::GetFileName($out)+(T '（譜面沒有改動）')+$warn)
+}
+# 💾 Save this part: the selected range as a new audio file. It is what is heard there now (cuts, repeats, join fades, volume curve),
+# without the start / end lines and their fades; 5 ms at both ends against clicks. Only the file is written: chart, sections,
+# lines, selection, undo and the window stay as they are, so the next part can be selected and saved right away.
+function Get-ArrSelRange {
+ $a=$script:ar;if($a.SelB -le $a.SelA -or $a.SelA -lt 0){return $null}
+ $t0=[double](Get-ArrSecAtBar $a.Layout $a.Map $a.Eff $a.Dur $a.SelA);$t1=[double](Get-ArrSecAtBar $a.Layout $a.Map $a.Eff $a.Dur $a.SelB)
+ if($t1-$t0 -lt 0.01){return $null}
+ return [pscustomobject]@{A=$t0;B=$t1}
+}
+# '' = the file may be written; otherwise why not (the source audio, the copy that is played, a sound of the open chart).
+function Test-ArrSelTarget([string]$out) {
+ $a=$script:ar;$full=[IO.Path]::GetFullPath($out)
+ foreach($p in @($a.Src.Original,$a.Src.Path)){if($p -and [string]::Equals($full,[IO.Path]::GetFullPath([string]$p),[StringComparison]::OrdinalIgnoreCase)){return (T '不能覆蓋原本的音檔，請換一個檔名。')}}
+ if(Test-ArrFileInUse $full){return (T '目前的譜面正在使用這個檔案，請換一個檔名。')}
+ return ''
+}
+function Export-ArrSelection([string]$out) {
+ $a=$script:ar;$r=Get-ArrSelRange;if(-not $r){throw (T '請先在波形上拖曳，選取要處理的範圍。')}
+ $out=[IO.Path]::GetFullPath($out);$why=Test-ArrSelTarget $out;if($why){throw $why}
+ $src=New-ArrSource $a.Audio $a.Layout (Get-ArrFadeMs) $a.Env;$src.SetTrim($r.A,$r.B,0.005,0.005)
+ # written next to the target first: a failed export never leaves half a file, and never destroys a file that was there
+ $ext=[IO.Path]::GetExtension($out);$tmp=[IO.Path]::Combine([IO.Path]::GetDirectoryName($out),'~'+[IO.Path]::GetFileNameWithoutExtension($out)+'.'+[Guid]::NewGuid().ToString('N').Substring(0,8)+$ext)
+ try{
+  $how=Export-ArrBgm $src ([string]$a.Src.Original) $tmp 0.0 $true
+  if([IO.File]::Exists($out)){[IO.File]::Replace($tmp,$out,$null)}else{[IO.File]::Move($tmp,$out)}
+ }catch{try{if([IO.File]::Exists($tmp)){[IO.File]::Delete($tmp)}}catch{};throw}
+ $sec=[double]$src.OutSeconds
+ Log ('ARR_SEL_EXPORT out='+[IO.Path]::GetFileName($out)+' via='+$how+' from='+[math]::Round($r.A,4)+' to='+[math]::Round($r.B,4)+' seconds='+[math]::Round($sec,4)+' sections='+$a.Layout.Count+' points='+$a.Env.Count+' clipped='+$src.Clipped)
+ return [pscustomobject]@{Seconds=$sec;How=$how;Clipped=[long]$src.Clipped}
+}
+function Select-ArrSelTarget {
+ $a=$script:ar;$orig=[string]$a.Src.Original;$ext=Get-ArrExportExt $orig
+ $dlg=New-Object System.Windows.Forms.SaveFileDialog;$dlg.Title=(T '儲存此段（新音檔）')
+ $dlg.Filter=$(if($ext -eq '.ogg'){'OGG (*.ogg)|*.ogg|WAV (*.wav)|*.wav'}else{'WAV (*.wav)|*.wav|OGG (*.ogg)|*.ogg'})
+ $dir=[IO.Path]::GetDirectoryName($orig);$dlg.InitialDirectory=$dir;$dlg.FileName=(Get-ArrFreeName $dir $orig $ext '_part')
+ if($dlg.ShowDialog((Get-FormsOwner)) -ne [System.Windows.Forms.DialogResult]::OK){return ''}
+ return [IO.Path]::GetFullPath($dlg.FileName)
+}
+function Set-ArrSaveInfo([string]$text,[bool]$bad) {$i=$script:ar.Ui.ArrSaveInfo;$i.Text=$text;$i.Foreground=(Brush $(if($bad){'#FFC46B'}else{'#8DF0A8'}));$i.Visibility='Visible'}
+function Save-ArrSelection {
+ if(-not (Get-ArrSelRange)){Set-ArrSaveInfo (T '請先在波形上拖曳，選取要處理的範圍。') $true;return}
+ $out=Select-ArrSelTarget;if(-not $out){return}
+ $why=Test-ArrSelTarget $out;if($why){Set-ArrSaveInfo ('⚠ '+$why) $true;return}
+ try{$r=Export-ArrSelection $out}catch{Log ('ARR_SEL_EXPORT_FAIL '+$_.Exception.Message);Set-ArrSaveInfo ('⚠ '+(T '儲存失敗：')+$_.Exception.Message) $true;return}
+ Set-ArrSaveInfo (((T '已儲存此段：{0}（{1} 秒）') -f [IO.Path]::GetFileName($out),$r.Seconds.ToString('0.00',[Globalization.CultureInfo]::InvariantCulture))+(T '（原檔和譜面都沒有改動）')+$(if($r.Clipped -gt 0){(T '；⚠ 音量調高的地方有破音，請把音量曲線調低一點')}else{''})) ([bool]($r.Clipped -gt 0))
 }
 # New chart for the cut file: beat grid of the result -> #BPM, tempo changes, bar lengths, BGM.
 function New-ArrDtx {
@@ -11070,10 +11339,26 @@ function Update-PlaybackVisual {
 }
 function Draw-Chart {
  $drawWatch=[System.Diagnostics.Stopwatch]::StartNew()
+ if($script:drawRequest){try{[void]$script:drawRequest.Abort()}catch{};$script:drawRequest=$null}
  Draw-ChartCore
  if($script:anchorUi){try{Update-AnchorWindow}catch{Log ('ANCHOR_WINDOW_UPDATE_FAILED '+$_.Exception.Message)}}
- if($drawWatch.ElapsedMilliseconds -gt 30){Log ('DRAW_SLOW ms='+$drawWatch.ElapsedMilliseconds+' events='+$script:events.Count)}
+ $ms=[int]$drawWatch.ElapsedMilliseconds
+ if($ms -gt 30){
+  # v0.9.6: at most one DRAW_SLOW line every 10 s (with how many and the slowest), not one per wheel tick
+  $script:drawSlowCount++;if($ms -gt $script:drawSlowMax){$script:drawSlowMax=$ms}
+  $now=[Environment]::TickCount
+  if(($now-$script:drawSlowAt) -ge 10000 -or ($now-$script:drawSlowAt) -lt 0){Log ('DRAW_SLOW ms='+$ms+' events='+$script:events.Count+' slow='+$script:drawSlowCount+' maxMs='+$script:drawSlowMax);$script:drawSlowAt=$now;$script:drawSlowCount=0;$script:drawSlowMax=0}
+ }
 }
+$script:drawSlowAt=-100000;$script:drawSlowCount=0;$script:drawSlowMax=0;$script:drawRequest=$null
+# v0.9.6: scrolling asks for ONE redraw that runs when the queued wheel / scrollbar input is done (Background priority),
+# so a fast wheel spin draws once instead of once per tick (30 ticks: 1.8 s frozen before). A click first draws what is
+# pending, so it always lands on what is on screen (see Sync-ChartDraw).
+function Request-ChartDraw {
+ if($script:drawRequest){return}
+ $script:drawRequest=$window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Background,[Action]{$script:drawRequest=$null;UiSafe {Draw-Chart}})
+}
+function Sync-ChartDraw {if($script:drawRequest){Draw-Chart}}
 # 補丁 20: bars where the tempo really changes get a red "!" next to the bar number (edit view).
 # Key = everything that can move a tempo: #BPM / #BPMxx / #xxx02 lines and the 03/08 Notes.
 function Get-BpmMarkKey {
@@ -15400,7 +15685,7 @@ $ChartScroll.Add_ValueChanged({param($sender,$evt)
  if($target -ne $script:topBar){
   if(-not $script:playbackEngine){$script:playbackViewBar=$null}
   $script:topBar=$target
-  Draw-Chart
+  Request-ChartDraw
   $status.Text=((T '快速定位到小節 {0:D3}') -f [int][math]::Floor([double]$script:topBar))
  }
 })
@@ -15420,7 +15705,7 @@ $Chart.Add_MouseWheel({param($sender,$evt)
  $next=[math]::Round($next*16.0)/16.0
  $script:topBar=[math]::Max(0.0,[math]::Min([double]$ChartScroll.Maximum,$next))
  $evt.Handled=$true
- Draw-Chart
+ Request-ChartDraw
 })
 $Chart.Add_MouseMove({param($sender,$e)
  if(Test-PlaybackEditLocked){return}
@@ -15525,6 +15810,7 @@ $window.Add_PreviewKeyDown({param($sender,$e)
 $Chart.Add_MouseDown({param($s,$e)
  if(Test-PlaybackEditLocked){$e.Handled=$true;return}
  UiSafe {
+  Sync-ChartDraw
   if(-not $script:file){return}
   if($script:laneReplace){Stop-LaneReplace (T '已取消整條軌道音效替換。');$e.Handled=$true;return}
   $p=$e.GetPosition($Chart);$w=[double]$Chart.ActualWidth;$cw=($w-54)/[double]$script:laneCount

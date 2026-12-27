@@ -3,6 +3,7 @@
 [English](Docs/README.en.md)
 
 作者：一條海參(Alvinfang3333)。本程式由 Claude（Anthropic 的 AI）協助製作。
+本編輯器無須連網使用
 
 DTXMania（4.19／NX）用的 DTX 鼓譜編輯器（Windows 10/11、Windows PowerShell 5.1、WPF）。**BETA：請用譜面副本編輯。**
 

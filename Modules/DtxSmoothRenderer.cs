@@ -579,7 +579,8 @@ public sealed class DtxSmoothRenderer : IDisposable {
                 // The WPF canvas is already created when the renderer is initialized.
                 FormattedText t=new FormattedText(b.ToString("D3"),CultureInfo.InvariantCulture,FlowDirection.LeftToRight,
                    new Typeface(new FontFamily("Consolas"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal),12,barLabelBrush,pixelsPerDip);
-                dc.DrawText(t,new Point(6,Math.Round(y+5)));
+                // bar number just ABOVE its own start line (inside its own bar), same as the edit view
+                dc.DrawText(t,new Point(6,Math.Round(BarLabelTop(y))));
                 for (int s=1;s<16;s++) {
                     double gy=y-(s/16.0)*barHeight;
                     dc.DrawRectangle((s%4==0)?majorLineBrush:minorLineBrush,null,new Rect(Left,gy,w-Left,1));
@@ -632,6 +633,8 @@ public sealed class DtxSmoothRenderer : IDisposable {
         double redrawMs=(System.Diagnostics.Stopwatch.GetTimestamp()-redrawStart)*1000.0/System.Diagnostics.Stopwatch.Frequency;
         if (redrawMs > maxRedrawMs) maxRedrawMs=redrawMs;
     }
+    // Top of the bar number text for a bar whose start line is drawn at lineY (Get-BarLabelTop in the editor).
+    private static double BarLabelTop(double lineY) { return lineY - 17.0; }
     // Same look as the edit view, so the marks do not vanish when playback starts.
     private void DrawTempoMarks(DrawingContext dc, double bar, int first, int last, double judgeY, double lowY, double highY, double w, double ppd) {
         if (tempoMarks.Length == 0) return;
@@ -659,7 +662,7 @@ public sealed class DtxSmoothRenderer : IDisposable {
             if (tm.Bar != lastBangBar) {
                 double by = judgeY + (bar - tm.Bar) * barHeight + cellHeight / 2.0;
                 FormattedText bang = new FormattedText("!", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, bold, 14.0, GetBrush("#FF3B3B"), ppd);
-                dc.DrawText(bang, new Point(32 + Math.Round((14 - bang.Width) / 2.0), Math.Round(by + 2)));
+                dc.DrawText(bang, new Point(32 + Math.Round((14 - bang.Width) / 2.0), Math.Round(BarLabelTop(by) - 2)));
                 lastBangBar = tm.Bar;
             }
             if (label.Length > 0 && (tm.Bar != lastLabelBar || Double.IsNaN(lastLabelY) || Math.Abs(lastLabelY - my) >= 16)) {

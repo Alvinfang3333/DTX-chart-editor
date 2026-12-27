@@ -839,6 +839,31 @@ BGM 剪裁完成：換用 	BGM trim done: now using 	BGM トリム完了：使�
 貼上整段小節	Paste whole bar	小節全体を貼り付け	마디 전체 붙여 넣기
 1. 貼上 NOTE，並刪除該小節現有的所有 NOTE	1. Paste the NOTEs and delete all existing NOTEs in that bar	1. NOTE を貼り付け、その小節の既存 NOTE をすべて削除	1. NOTE를 붙여 넣고 그 마디의 기존 NOTE를 모두 삭제
 2. 直接覆蓋：該小節內「有被貼上 NOTE 的音軌」，現有 NOTE 全部取代（其他音軌保留）	2. Overwrite: in that bar, lanes that receive pasted NOTEs have all existing NOTEs replaced (other lanes kept)	2. 上書き：その小節で「NOTE が貼り付けられるレーン」の既存 NOTE をすべて置き換え（他のレーンはそのまま）	2. 덮어쓰기: 그 마디에서 "NOTE가 붙여 넣어지는 레인"의 기존 NOTE를 모두 교체(다른 레인은 유지)
+來源小節 {0} 沒有可貼上的 Note（BGM 軌不複製），沒有做任何改變。	Source bar {0} has no Notes to paste (the BGM lane is not copied). Nothing was changed.	元の小節 {0} には貼り付けられる Note がありません（BGM レーンはコピーしません）。何も変更していません。	원본 마디 {0}에 붙여 넣을 노트가 없습니다(BGM 레인은 복사하지 않음). 아무것도 바꾸지 않았습니다.
+小節 {0} 貼回原位：貼上後和原本一樣，沒有任何改變。	Bar {0} was pasted back onto itself: the result is the same as before, nothing changed.	小節 {0} を元の位置に貼り付けました：貼り付け後も元と同じで、何も変わっていません。	마디 {0}을(를) 원래 자리에 붙여 넣었습니다: 붙여 넣은 뒤에도 원래와 같아서 아무것도 바뀌지 않았습니다.
+小節 {0} 貼上後和原本一樣，沒有任何改變。	Bar {0} is the same as before after pasting: nothing changed.	小節 {0} は貼り付け後も元と同じで、何も変わっていません。	마디 {0}은(는) 붙여 넣은 뒤에도 원래와 같아서 아무것도 바뀌지 않았습니다.
+已把小節 {0} 貼到 {1}：放入 {2} 個、移除 {3} 個	Pasted bar {0} to {1}: {2} added, {3} removed	小節 {0} を {1} に貼り付けました：{2} 個追加、{3} 個削除	마디 {0}을(를) {1}에 붙여 넣었습니다: {2}개 추가, {3}개 제거
+「貼到」的「到」不能比「從」小。	In "Paste to", "To" cannot be smaller than "From".	「貼り付け先」の「まで」は「から」より小さくできません。	"붙여 넣을 곳"의 "까지"는 "부터"보다 작을 수 없습니다.
+會把小節 {0} 貼到 {1}。	Bar {0} will be pasted to {1}.	小節 {0} を {1} に貼り付けます。	마디 {0}을(를) {1}에 붙여 넣습니다.
+會把小節 {0} 的前 {2} 個小節貼到 {1}。	The first {2} bars of {0} will be pasted to {1}.	小節 {0} の最初の {2} 小節を {1} に貼り付けます。	마디 {0} 중 앞의 {2}개 마디를 {1}에 붙여 넣습니다.
+會把小節 {0} 重複貼到 {1}（{2} 次）。	Bar {0} will be pasted repeatedly into {1} ({2} times).	小節 {0} を {1} に繰り返し貼り付けます（{2} 回）。	마디 {0}을(를) {1}에 반복해서 붙여 넣습니다({2}회).
+會把小節 {0} 重複貼到 {1}（{2} 次，最後一次只貼前 {3} 個小節）。	Bar {0} will be pasted repeatedly into {1} ({2} times; the last time only its first {3} bars).	小節 {0} を {1} に繰り返し貼り付けます（{2} 回、最後の回は最初の {3} 小節だけ）。	마디 {0}을(를) {1}에 반복해서 붙여 넣습니다({2}회, 마지막 회는 앞의 {3}개 마디만).
+超過第 999 小節，不能貼上。	This goes past bar 999 and cannot be pasted.	999 小節を超えるため貼り付けできません。	999 마디를 넘어서 붙여 넣을 수 없습니다.
+來源和目標有重疊：會先記下來源再貼上。	Source and target overlap: the source is recorded first, then pasted.	元と貼り付け先が重なっています：元を先に記録してから貼り付けます。	원본과 대상이 겹칩니다: 원본을 먼저 기록한 뒤 붙여 넣습니다.
+（來源小節在複製後改過，已照目前的譜面貼上）	(the source bars were edited after copying; pasted as they are now)	（コピー後に元の小節が変更されたため、現在の譜面のとおりに貼り付けました）	(복사한 뒤 원본 마디가 바뀌어서 현재 채보대로 붙여 넣었습니다)
+來源小節在複製後改過	the source bars were edited after copying	コピー後に元の小節が変更された	복사한 뒤 원본 마디가 바뀌어서
+貼回原位	pasted back onto itself	元の位置に貼り付けました	원래 자리에 붙여 넣었습니다
+貼上框選的 Note（{0} 個）	Paste selected Notes ({0})	選択した Note を貼り付け（{0} 個）	선택한 노트 붙여 넣기({0}개)
+貼上小節 {0}（到小節 {1}）	Paste bar {0} (to bar {1})	小節 {0} を貼り付け（小節 {1} へ）	마디 {0} 붙여 넣기(마디 {1}에)
+貼上整段小節（尚未複製小節）	Paste whole bar (no bar copied yet)	小節全体を貼り付け（まだ小節をコピーしていません）	마디 전체 붙여 넣기(아직 복사한 마디 없음)
+來源	Source	コピー元	원본
+要複製哪幾個小節（BGM 軌不複製）。	Which bars to copy (the BGM lane is not copied).	コピーする小節（BGM レーンはコピーしません）。	복사할 마디(BGM 레인은 복사하지 않음).
+貼到	Paste to	貼り付け先	붙여 넣을 곳
+貼到哪幾個小節。「到」空白＝貼一次；範圍比來源長會重複貼滿，比來源短只貼前面幾個小節。	Which bars to paste into. Empty "To" = paste once; a longer range repeats the source to fill it, a shorter one takes only the first bars.	貼り付ける小節。「まで」が空欄＝1 回だけ貼り付け；元より長い範囲は繰り返して埋め、短い範囲は最初の小節だけ貼り付けます。	붙여 넣을 마디. "까지"가 비어 있으면 한 번만 붙여 넣고, 원본보다 긴 범위는 반복해서 채우며, 짧은 범위는 앞의 마디만 붙여 넣습니다.
+「貼到」空白：按「只複製」只會複製來源。	"Paste to" is empty: "Copy only" just copies the source.	「貼り付け先」が空欄：「コピーのみ」は元をコピーするだけです。	"붙여 넣을 곳"이 비어 있음: "복사만"은 원본만 복사합니다.
+只複製	Copy only	コピーのみ	복사만
+✔ 貼上	✔ Paste	✔ 貼り付け	✔ 붙여 넣기
+請在「貼到：從小節」輸入要貼到的小節（0–999）。	Enter the bar to paste to in "Paste to: From bar" (0–999).	「貼り付け先：開始小節」に貼り付ける小節（0–999）を入力してください。	"붙여 넣을 곳: 시작 마디"에 붙여 넣을 마디(0–999)를 입력하세요.
 已取消貼上整段小節	Paste whole bar cancelled	小節全体の貼り付けを取り消しました	마디 전체 붙여 넣기를 취소했습니다
 貼上整段小節 	Paste whole bar 	小節全体を貼り付け 	마디 전체 붙여 넣기 
 已貼上 {0} 個 Note 到小節 {1:D3}（{2}；移除 {3} 個原有 Note）	Pasted {0} Notes to bar {1:D3} ({2}; removed {3} existing Notes)	{0} 個の Note を小節 {1:D3} に貼り付けました（{2}；既存の Note {3} 個を削除）	Note {0}개를 마디 {1:D3}에 붙여 넣었습니다({2}; 기존 Note {3}개 삭제)
@@ -10394,17 +10419,38 @@ function Show-ChoiceDialog([string]$title,[string]$message,[string[]]$labels,$ow
  [void]$dlg.ShowDialog()
  return [int]$script:choiceResult
 }
+function Get-ChartOriginBar {
+ if($script:activeTimeline -and $script:playbackMarkerSec -ge 0){return [double](Get-PlaybackBarAtSeconds ([double]$script:playbackMarkerSec))}
+ return [double](Get-ViewOriginBar)
+}
+function Get-EditBarLineY([int]$bar) {
+ # y of the line drawn at the start of $bar (Draw-Chart draws it half a grid cell below the bar start)
+ return (Get-PlaybackJudgeY)+((Get-ChartOriginBar)-[double]$bar)*[double]$script:barHeight+(Get-BarLineHalfCell $bar)
+}
+function Get-BarLabelTop([double]$lineY) { return $lineY-17.0 }   # bar number: just ABOVE its own start line, i.e. inside its own bar
 function Get-BarFromPoint($pt) {
- # Whole-bar actions use the bar the pointer is inside (between its two bar lines), not the nearest 1/16 line.
- if($script:activeTimeline -and $script:playbackMarkerSec -ge 0){
-  $barFloat=(Get-PlaybackBarAtSeconds ([double]$script:playbackMarkerSec))+((Get-PlaybackJudgeY)-[double]$pt.Y)/$script:barHeight
- }else{
-  $barFloat=(Get-ViewOriginBar)+((Get-PlaybackJudgeY)-[double]$pt.Y)/$script:barHeight
+ # Whole-bar actions use the bar the pointer is inside: between the line of this bar and the line of the next bar.
+ $y=[double]$pt.Y
+ $barFloat=(Get-ChartOriginBar)+((Get-PlaybackJudgeY)-$y)/[double]$script:barHeight
+ $bar=[int][math]::Floor($barFloat)
+ for($i=0;$i -lt 3;$i++){
+  if($y -lt (Get-EditBarLineY ($bar+1))){$bar++}
+  elseif($y -ge (Get-EditBarLineY $bar)){$bar--}
+  else{break}
  }
- # bar lines are drawn half a grid cell below each bar start (see Draw-Chart), so shift by that half cell
- $b0=[int][math]::Floor($barFloat)
- $bar=[int][math]::Floor($barFloat+(Get-BarLineHalfCell $b0)/[double]$script:barHeight+1e-9)
  return [int][math]::Max(0,[math]::Min(999,$bar))
+}
+function Get-BarHighlightRect([int]$from,[int]$to) {
+ if($to -lt $from){$to=$from}
+ $top=Get-EditBarLineY ($to+1);$bottom=Get-EditBarLineY $from
+ return [pscustomobject]@{Top=$top;Height=[math]::Max(1.0,$bottom-$top)}
+}
+function Get-MenuCellInBar($cell,[int]$bar) {
+ # cut lines / anchors use the nearest grid point, but never outside the highlighted bar
+ if(-not $cell){return $null}
+ $b=[int]$cell.Bar;$s=[int]$cell.Slot
+ if($b -gt $bar){$b=$bar;$s=15}elseif($b -lt $bar){$b=$bar;$s=0}
+ return @{Bar=$b;Lane=$cell.Lane;Slot=$s}
 }
 function Get-BarLineHalfCell([int]$bar) {
  # same line spacing as Draw-Chart: 16 lines, or the beat grid (1/16..1/32) when it is on
@@ -10418,109 +10464,247 @@ function Get-BarLineHalfCell([int]$bar) {
  if($lineCells -lt 1){$lineCells=16}
  return [double]$script:barHeight/(2.0*$lineCells)
 }
-function Copy-BarRange([int]$from,[int]$to) {
+function Get-BarSnapshot([int]$from,[int]$to) {
+ # the drum Notes of bars $from..$to as they are now (BGM lane 01 never included); empty bars still count in Span
  if($to -lt $from){$tmp=$from;$from=$to;$to=$tmp}
- if($from -lt 0 -or $to -gt 999){return $false}
  $chs=Get-BarCopyChannels
  $notes=@($script:events | Where-Object {[int]$_.Bar -ge $from -and [int]$_.Bar -le $to -and ($chs -contains [string]$_.Channel)})
- if($notes.Count -eq 0){
-  if($from -eq $to){$status.Text=((T '小節 {0:D3} 沒有可複製的 Note（BGM 軌不複製）') -f $from)}
-  else{$status.Text=((T '小節 {0:D3}–{1:D3} 沒有可複製的 Note（BGM 軌不複製）') -f $from,$to)}
+ return [pscustomobject]@{Bar=$from;Span=($to-$from+1);Notes=@(foreach($n in $notes){[pscustomobject]@{BarOff=([int]$n.Bar-$from);Channel=[string]$n.Channel;Numer=[int]$n.Numer;Denom=[int]$n.Denom;Id=[string]$n.Id}})}
+}
+function Get-BarNoteSig($notes,[int]$bar0=0) {
+ # order-free signature: bar offset | channel | reduced position | WAV ID
+ $keys=@(foreach($n in @($notes)){
+  $nu=[int]$n.Numer;$de=[int]$n.Denom;if($de -lt 1){$de=1}
+  $a=[math]::Abs($nu);$b=$de;while($b -ne 0){$t=$a%$b;$a=$b;$b=$t};if($a -lt 1){$a=1}
+  $off=$(if($null -ne $n.PSObject.Properties['BarOff']){[int]$n.BarOff}else{[int]$n.Bar-$bar0})
+  ('{0}|{1}|{2}/{3}|{4}' -f $off,[string]$n.Channel,[int]($nu/$a),[int]($de/$a),([string]$n.Id).ToUpperInvariant())
+ })
+ return ((@($keys | Sort-Object)) -join ';')
+}
+function Format-BarSpanText([int]$from,[int]$to) { if($to -le $from){return ('{0:D3}' -f $from)};return ('{0:D3}–{1:D3}' -f $from,$to) }
+function Copy-BarRange([int]$from,[int]$to,[switch]$Loud) {
+ if($to -lt $from){$tmp=$from;$from=$to;$to=$tmp}
+ if($from -lt 0 -or $to -gt 999){return $false}
+ $snap=Get-BarSnapshot $from $to
+ if($snap.Notes.Count -eq 0){
+  if($from -eq $to){$msg=((T '小節 {0:D3} 沒有可複製的 Note（BGM 軌不複製）') -f $from)}
+  else{$msg=((T '小節 {0:D3}–{1:D3} 沒有可複製的 Note（BGM 軌不複製）') -f $from,$to)}
+  $status.Text=$msg;if($Loud){Prompt $msg}
   return $false
  }
- $script:barClipboard=[pscustomobject]@{Bar=$from;Span=($to-$from+1);Notes=@(foreach($n in $notes){[pscustomobject]@{BarOff=([int]$n.Bar-$from);Channel=[string]$n.Channel;Numer=[int]$n.Numer;Denom=[int]$n.Denom;Id=[string]$n.Id}})}
- if($from -eq $to){$status.Text=((T '已複製小節 {0:D3} 的 {1} 個 Note（不含 BGM 軌）；右鍵目標小節選「貼上整段小節」') -f $from,$notes.Count)}
- else{$status.Text=((T '已複製小節 {0:D3}–{1:D3} 的 {2} 個 Note（不含 BGM 軌）；右鍵目標小節選「貼上整段小節」') -f $from,$to,$notes.Count)}
- Log ('COPY_BAR bar='+$from+' to='+$to+' count='+$notes.Count)
+ $script:barClipboard=$snap
+ if($from -eq $to){$status.Text=((T '已複製小節 {0:D3} 的 {1} 個 Note（不含 BGM 軌）；右鍵目標小節選「貼上整段小節」') -f $from,$snap.Notes.Count)}
+ else{$status.Text=((T '已複製小節 {0:D3}–{1:D3} 的 {2} 個 Note（不含 BGM 軌）；右鍵目標小節選「貼上整段小節」') -f $from,$to,$snap.Notes.Count)}
+ Log ('COPY_BAR bar='+$from+' to='+$to+' count='+$snap.Notes.Count)
  return $true
 }
 function Copy-WholeBar([int]$bar) { [void](Copy-BarRange $bar $bar) }
 function Get-BarClipboardSpan { $bc=$script:barClipboard;if(-not $bc){return 0};$sp=0;try{$sp=[int]$bc.Span}catch{};if($sp -lt 1){$sp=1};return $sp }
-function Paste-WholeBar([int]$target) {
- $bc=$script:barClipboard
- if(-not $bc){$status.Text=(T '尚未複製整段小節');return}
- $span=Get-BarClipboardSpan
- $last=$target+$span-1
- if($target -lt 0 -or $target -gt 999){return}
- if($last -gt 999){Prompt ((T '要貼上的範圍超過第 999 小節，已取消')+' ('+$target+'–'+$last+')');return}
- $chs=Get-BarCopyChannels
- $activeBgm=Get-ActiveBgmId
+function Get-BarPastePlan($src,[int]$dstFrom,[int]$dstTo,[int]$mode) {
+ # Target bars dstFrom..dstTo get source bar (i mod span); a longer target repeats the source, a shorter one takes the first bars.
+ $span=[int]$src.Span;if($span -lt 1){$span=1}
+ $len=$dstTo-$dstFrom+1
+ $byOff=@{};foreach($c in @($src.Notes)){$o=[int]$c.BarOff;if(-not $byOff.ContainsKey($o)){$byOff[$o]=New-Object System.Collections.ArrayList};[void]$byOff[$o].Add($c)}
  $created=New-Object System.Collections.ArrayList
- foreach($c in $bc.Notes){
-  if($activeBgm -and [string]$c.Id -eq $activeBgm){Prompt ('WAV'+$activeBgm+(T ' 是目前 BGM 引用，不能貼到鼓組音軌；已取消'));return}
-  if(-not $script:sounds.ContainsKey([string]$c.Id)){Prompt ((T '剪貼簿含有不存在的 WAV')+$c.Id+(T ' 引用；請重新複製小節。已取消'));return}
-  $off=0;try{$off=[int]$c.BarOff}catch{}
-  [void]$created.Add((MakeNote ($target+$off) ([string]$c.Channel) ([int]$c.Numer) ([int]$c.Denom) ([string]$c.Id)))
+ for($i=0;$i -lt $len;$i++){
+  $o=$i%$span
+  if($byOff.ContainsKey($o)){foreach($c in $byOff[$o]){[void]$created.Add((MakeNote ($dstFrom+$i) ([string]$c.Channel) ([int]$c.Numer) ([int]$c.Denom) ([string]$c.Id)))}}
  }
- $existing=@($script:events | Where-Object {[int]$_.Bar -ge $target -and [int]$_.Bar -le $last -and ($chs -contains [string]$_.Channel)})
- # bars of different length (#xxx02): positions are kept as fractions of the bar, so warn first
- $lenWarn=''
- if(Get-Command Get-BarLengthRatio -ErrorAction SilentlyContinue){
-  for($i=0;$i -lt $span;$i++){
-   $rs=[double](Get-BarLengthRatio ([int]$bc.Bar+$i));$rt=[double](Get-BarLengthRatio ($target+$i))
-   if([math]::Abs($rs-$rt) -gt 0.0001){$lenWarn=((T '⚠ 小節長度不同：來源小節 {0:D3} 是 {1} 拍，目標小節 {2:D3} 是 {3} 拍；Note 會照「在小節裡的比例」放。') -f ([int]$bc.Bar+$i),($rs*4),($target+$i),($rt*4));break}
-  }
- }
- $srcTxt=$(if($span -eq 1){'{0:D3}' -f [int]$bc.Bar}else{'{0:D3}–{1:D3}' -f [int]$bc.Bar,([int]$bc.Bar+$span-1)})
- $dstTxt=$(if($span -eq 1){'{0:D3}' -f $target}else{'{0:D3}–{1:D3}' -f $target,$last})
- $mode=2
- if($existing.Count -gt 0){
-  $msg=((T '小節 {0} 已有 {1} 個 Note。要怎麼貼上小節 {2} 的 {3} 個 Note？') -f $dstTxt,$existing.Count,$srcTxt,$created.Count)
-  if($lenWarn){$msg=$lenWarn+"`n`n"+$msg}
-  $choice=Show-ChoiceDialog (T '貼上整段小節') $msg @((T '1. 貼上 NOTE，並刪除該小節現有的所有 NOTE'),(T '2. 直接覆蓋：該小節內「有被貼上 NOTE 的音軌」，現有 NOTE 全部取代（其他音軌保留）'),(T '取消'))
-  if($choice -eq 0){$mode=1}elseif($choice -eq 1){$mode=2}else{$status.Text=(T '已取消貼上整段小節');return}
- }elseif($lenWarn){
-  $choice=Show-ChoiceDialog (T '貼上整段小節') $lenWarn @((T '照樣貼上'),(T '取消'))
-  if($choice -ne 0){$status.Text=(T '已取消貼上整段小節');return}
- }
+ $chs=Get-BarCopyChannels
+ $existing=@($script:events | Where-Object {[int]$_.Bar -ge $dstFrom -and [int]$_.Bar -le $dstTo -and ($chs -contains [string]$_.Channel)})
  $toRemove=New-Object System.Collections.ArrayList
  if($mode -eq 1){foreach($x in $existing){[void]$toRemove.Add($x)}}
  else{
-  # per bar: a lane is replaced only in the bars where the clipboard has Notes on that lane
+  # per bar: a lane is replaced only in the bars where something is pasted on that lane
   $pastedCh=@{};foreach($n in $created){$pastedCh[([string]$n.Bar)+'|'+[string]$n.Channel]=$true}
   foreach($x in $existing){if($pastedCh.ContainsKey(([string]$x.Bar)+'|'+[string]$x.Channel)){[void]$toRemove.Add($x)}}
  }
+ $rm=[System.Collections.Generic.HashSet[object]]::new();foreach($x in $toRemove){[void]$rm.Add($x)}
+ $after=@(@($existing | Where-Object {-not $rm.Contains($_)})+@($created))
+ $changed=((Get-BarNoteSig $existing $dstFrom) -ne (Get-BarNoteSig $after $dstFrom))
+ return [pscustomobject]@{Created=$created;Existing=$existing;ToRemove=$toRemove;Changed=$changed;Len=$len;Repeat=[int][math]::Ceiling($len/[double]$span)}
+}
+function Invoke-BarPaste($src,[int]$dstFrom,[int]$dstTo=-1,[string]$note='') {
+ # One paste = one undo step. Returns $true only when the chart really changed.
+ if(-not $src){$status.Text=(T '尚未複製整段小節');return $false}
+ $span=[int]$src.Span;if($span -lt 1){$span=1}
+ if($dstTo -lt 0){$dstTo=$dstFrom+$span-1}
+ if($dstFrom -lt 0 -or $dstFrom -gt 999 -or $dstTo -lt $dstFrom){return $false}
+ if($dstTo -gt 999){Prompt ((T '要貼上的範圍超過第 999 小節，已取消')+' ('+$dstFrom+'–'+$dstTo+')');return $false}
+ $srcTxt=Format-BarSpanText ([int]$src.Bar) ([int]$src.Bar+$span-1)
+ $dstTxt=Format-BarSpanText $dstFrom $dstTo
+ if(@($src.Notes).Count -eq 0){
+  $msg=((T '來源小節 {0} 沒有可貼上的 Note（BGM 軌不複製），沒有做任何改變。') -f $srcTxt)
+  $status.Text=$msg;Prompt $msg;Log ('PASTE_BAR_NOCHANGE from='+$src.Bar+' span='+$span+' to='+$dstFrom+' toEnd='+$dstTo+' reason=empty-source');return $false
+ }
+ $activeBgm=Get-ActiveBgmId
+ foreach($c in @($src.Notes)){
+  if($activeBgm -and [string]$c.Id -eq $activeBgm){Prompt ('WAV'+$activeBgm+(T ' 是目前 BGM 引用，不能貼到鼓組音軌；已取消'));return $false}
+  if(-not $script:sounds.ContainsKey([string]$c.Id)){Prompt ((T '剪貼簿含有不存在的 WAV')+$c.Id+(T ' 引用；請重新複製小節。已取消'));return $false}
+ }
+ $plan1=Get-BarPastePlan $src $dstFrom $dstTo 1
+ $plan2=Get-BarPastePlan $src $dstFrom $dstTo 2
+ $inPlace=($dstFrom -eq [int]$src.Bar -and $dstTo -eq ([int]$src.Bar+$span-1))
+ $noChange={
+  if($inPlace){$m=((T '小節 {0} 貼回原位：貼上後和原本一樣，沒有任何改變。') -f $dstTxt)}else{$m=((T '小節 {0} 貼上後和原本一樣，沒有任何改變。') -f $dstTxt)}
+  $status.Text=$m;Prompt $m
+  Log ('PASTE_BAR_NOCHANGE from='+$src.Bar+' span='+$span+' to='+$dstFrom+' toEnd='+$dstTo+' inPlace='+$inPlace)
+ }
+ if(-not $plan1.Changed -and -not $plan2.Changed){& $noChange;return $false}
+ # bars of different length (#xxx02): positions are kept as fractions of the bar, so warn first
+ $lenWarn=''
+ if(Get-Command Get-BarLengthRatio -ErrorAction SilentlyContinue){
+  for($i=0;$i -lt $plan1.Len;$i++){
+   $sb=[int]$src.Bar+($i%$span)
+   $rs=[double](Get-BarLengthRatio $sb);$rt=[double](Get-BarLengthRatio ($dstFrom+$i))
+   if([math]::Abs($rs-$rt) -gt 0.0001){$lenWarn=((T '⚠ 小節長度不同：來源小節 {0:D3} 是 {1} 拍，目標小節 {2:D3} 是 {3} 拍；Note 會照「在小節裡的比例」放。') -f $sb,($rs*4),($dstFrom+$i),($rt*4));break}
+  }
+ }
+ $mode=2
+ if($plan1.Existing.Count -gt 0){
+  $msg=((T '小節 {0} 已有 {1} 個 Note。要怎麼貼上小節 {2} 的 {3} 個 Note？') -f $dstTxt,$plan1.Existing.Count,$srcTxt,$plan1.Created.Count)
+  if($lenWarn){$msg=$lenWarn+"`n`n"+$msg}
+  $choice=Show-ChoiceDialog (T '貼上整段小節') $msg @((T '1. 貼上 NOTE，並刪除該小節現有的所有 NOTE'),(T '2. 直接覆蓋：該小節內「有被貼上 NOTE 的音軌」，現有 NOTE 全部取代（其他音軌保留）'),(T '取消'))
+  if($choice -eq 0){$mode=1}elseif($choice -eq 1){$mode=2}else{$status.Text=(T '已取消貼上整段小節');return $false}
+ }elseif($lenWarn){
+  $choice=Show-ChoiceDialog (T '貼上整段小節') $lenWarn @((T '照樣貼上'),(T '取消'))
+  if($choice -ne 0){$status.Text=(T '已取消貼上整段小節');return $false}
+ }
+ $plan=$(if($mode -eq 1){$plan1}else{$plan2})
+ if(-not $plan.Changed){& $noChange;return $false}
  Save-UndoState ((T '貼上整段小節 ')+$dstTxt)
  try{
-  foreach($x in $toRemove){Mark-Edited $x;[void]$script:events.Remove($x)}
+  foreach($x in $plan.ToRemove){Mark-Edited $x;[void]$script:events.Remove($x)}
   # the pasted Notes are not left selected: a click right after the paste must not drag them away
   Clear-Selection
-  foreach($n in $created){Mark-Edited $n;[void]$script:events.Add($n)}
+  foreach($n in $plan.Created){Mark-Edited $n;[void]$script:events.Add($n)}
   $script:dirty=$true
   Draw-Chart
   Complete-UndoState
  }catch{Cancel-PendingEdit;throw}
- $status.Text=((T '已貼上 {0} 個 Note 到小節 {1}（{2}；移除 {3} 個原有 Note）') -f $created.Count,$dstTxt,$(if($mode -eq 1){(T '清空後貼上')}else{(T '覆蓋同軌 NOTE')}),$toRemove.Count)
- Log ('PASTE_BAR from='+$bc.Bar+' span='+$span+' to='+$target+' mode='+$mode+' count='+$created.Count+' removed='+$toRemove.Count)
- Write-OperationHistory 'PASTE_BAR' 0 '貼上整段小節' 'OK' @{from=$bc.Bar;span=$span;to=$target;mode=$mode;count=$created.Count;removed=$toRemove.Count}
+ if(Get-Command Show-BarPasteResult -ErrorAction SilentlyContinue){try{Show-BarPasteResult $dstFrom $dstTo}catch{Log ('PASTE_BAR_SHOW_FAILED '+$_.Exception.Message)}}
+ $status.Text=((T '已把小節 {0} 貼到 {1}：放入 {2} 個、移除 {3} 個') -f $srcTxt,$dstTxt,$plan.Created.Count,$plan.ToRemove.Count)+$note
+ Log ('PASTE_BAR from='+$src.Bar+' span='+$span+' to='+$dstFrom+' toEnd='+$dstTo+' repeat='+$plan.Repeat+' mode='+$mode+' count='+$plan.Created.Count+' removed='+$plan.ToRemove.Count+' changed=True')
+ Write-OperationHistory 'PASTE_BAR' 0 '貼上整段小節' 'OK' @{from=$src.Bar;span=$span;to=$dstFrom;toEnd=$dstTo;repeat=$plan.Repeat;mode=$mode;count=$plan.Created.Count;removed=$plan.ToRemove.Count}
+ return $true
 }
-function Show-BarRangeCopyDialog([int]$bar) {
+function Paste-WholeBar([int]$target) {
+ $bc=$script:barClipboard
+ if(-not $bc){$status.Text=(T '尚未複製整段小節');return $false}
+ return (Invoke-BarPaste $bc $target -1)
+}
+function Get-BarPasteDescription([int]$sf,[int]$st,[int]$df,[int]$dt) {
+ # one line under the range window: what "Paste" will do
+ if($sf -lt 0 -or $st -lt 0 -or $df -lt 0){return ''}
+ if($st -lt $sf){$tmp=$sf;$sf=$st;$st=$tmp}
+ $span=$st-$sf+1
+ if($dt -lt 0){$dt=$df+$span-1}
+ if($dt -lt $df){return (T '「貼到」的「到」不能比「從」小。')}
+ $len=$dt-$df+1
+ $s=Format-BarSpanText $sf $st;$d=Format-BarSpanText $df $dt
+ $txt=''
+ if($len -eq $span){$txt=((T '會把小節 {0} 貼到 {1}。') -f $s,$d)}
+ elseif($len -lt $span){$txt=((T '會把小節 {0} 的前 {2} 個小節貼到 {1}。') -f $s,$d,$len)}
+ elseif($len%$span -eq 0){$txt=((T '會把小節 {0} 重複貼到 {1}（{2} 次）。') -f $s,$d,[int]($len/$span))}
+ else{$txt=((T '會把小節 {0} 重複貼到 {1}（{2} 次，最後一次只貼前 {3} 個小節）。') -f $s,$d,[int][math]::Ceiling($len/[double]$span),($len%$span))}
+ if($dt -gt 999){$txt+=' '+(T '超過第 999 小節，不能貼上。')}
+ elseif($df -le $st -and $dt -ge $sf){$txt+=' '+(T '來源和目標有重疊：會先記下來源再貼上。')}
+ return $txt
+}
+function Get-BarRangeDefaults([int]$menuBar,[bool]$onSelection) {
+ $bc=$script:barClipboard
+ if($bc){$sp=Get-BarClipboardSpan;return [pscustomobject]@{SrcFrom=[int]$bc.Bar;SrcTo=([int]$bc.Bar+$sp-1);DstFrom=$menuBar;DstTo=[math]::Min(999,$menuBar+$sp-1)}}
+ if($onSelection -and $script:selection.Count -ge 2){
+  $bars=@($script:selection | ForEach-Object {[int]$_.Bar} | Sort-Object)
+  return [pscustomobject]@{SrcFrom=[int]$bars[0];SrcTo=[int]$bars[-1];DstFrom=-1;DstTo=-1}
+ }
+ return [pscustomobject]@{SrcFrom=$menuBar;SrcTo=$menuBar;DstFrom=-1;DstTo=-1}
+}
+function Invoke-BarRangePaste([int]$sf,[int]$st,[int]$df,[int]$dt=-1) {
+ # From the range window: the source is taken from the chart as it is now (a snapshot, so overlapping targets are safe).
+ # The bar clipboard only changes when the paste really happened.
+ if($st -lt $sf){$tmp=$sf;$sf=$st;$st=$tmp}
+ if($sf -lt 0 -or $st -gt 999){return $false}
+ $snap=Get-BarSnapshot $sf $st
+ $note=''
+ $bc=$script:barClipboard
+ if($bc -and [int]$bc.Bar -eq $sf -and (Get-BarClipboardSpan) -eq $snap.Span -and (Get-BarNoteSig $bc.Notes) -ne (Get-BarNoteSig $snap.Notes)){$note=' '+(T '（來源小節在複製後改過，已照目前的譜面貼上）')}
+ $ok=Invoke-BarPaste $snap $df $dt $note
+ if($ok){$script:barClipboard=$snap}
+ return $ok
+}
+function Show-BarRangeCopyDialog([int]$bar,[bool]$onSelection=$false) {
+ $def=Get-BarRangeDefaults $bar $onSelection
  $dlg=New-Object System.Windows.Window
  $dlg.Title=(T '指定小節範圍複製／貼上');$dlg.SizeToContent='WidthAndHeight';$dlg.ResizeMode='NoResize'
  $dlg.WindowStartupLocation='CenterOwner';try{$dlg.Owner=$window}catch{}
  $dlg.Background=(Brush '#151D35');$dlg.Foreground=(Brush '#E9EEFF')
- $sp=New-Object System.Windows.Controls.StackPanel;$sp.Margin=[System.Windows.Thickness]::new(18);$sp.MinWidth=380
- $mk={param($label,$val)
-  $row=New-Object System.Windows.Controls.StackPanel;$row.Orientation='Horizontal';$row.Margin=[System.Windows.Thickness]::new(0,0,0,10)
-  $tb=New-Object System.Windows.Controls.TextBlock;$tb.Text=$label;$tb.Width=170;$tb.VerticalAlignment='Center';$tb.Foreground=(Brush '#E9EEFF')
-  $bx=New-Object System.Windows.Controls.TextBox;$bx.Text=$val;$bx.Width=80;$bx.Padding=[System.Windows.Thickness]::new(4,2,4,2)
-  [void]$row.Children.Add($tb);[void]$row.Children.Add($bx);[void]$sp.Children.Add($row);return $bx}
- $script:brFrom=& $mk (T '來源：從小節') ('{0:D3}' -f $bar)
- $script:brTo=& $mk (T '來源：到小節') ('{0:D3}' -f $bar)
- $script:brDst=& $mk (T '貼到：從小節（空白＝只複製）') ''
- $hint=New-Object System.Windows.Controls.TextBlock;$hint.Text=(T 'Note 位置完全照原本的格子（含 1/32、三連音）；BGM 軌不複製。可用 Ctrl+Z 一次復原。');$hint.TextWrapping='Wrap';$hint.MaxWidth=380;$hint.Foreground=(Brush '#9FB0DD');$hint.Margin=[System.Windows.Thickness]::new(0,0,0,12)
+ $sp=New-Object System.Windows.Controls.StackPanel;$sp.Margin=[System.Windows.Thickness]::new(18);$sp.MinWidth=430
+ $head={param($title,$hint)
+  $h=New-Object System.Windows.Controls.TextBlock;$h.Text=$title;$h.FontWeight=[System.Windows.FontWeights]::Bold;$h.FontSize=14;$h.Foreground=(Brush '#FFFFFF');$h.Margin=[System.Windows.Thickness]::new(0,0,0,2)
+  $s=New-Object System.Windows.Controls.TextBlock;$s.Text=$hint;$s.TextWrapping='Wrap';$s.MaxWidth=430;$s.Foreground=(Brush '#9FB0DD');$s.Margin=[System.Windows.Thickness]::new(0,0,0,6)
+  [void]$sp.Children.Add($h);[void]$sp.Children.Add($s)}
+ $row={param($v1,$v2)
+  $r=New-Object System.Windows.Controls.StackPanel;$r.Orientation='Horizontal';$r.Margin=[System.Windows.Thickness]::new(0,0,0,14)
+  $boxes=@()
+  foreach($spec in @(@((T '從小節'),$v1),@((T '到小節'),$v2))){
+   $tb=New-Object System.Windows.Controls.TextBlock;$tb.Text=$spec[0];$tb.VerticalAlignment='Center';$tb.Foreground=(Brush '#E9EEFF');$tb.Margin=[System.Windows.Thickness]::new(0,0,6,0)
+   $bx=New-Object System.Windows.Controls.TextBox;$bx.Text=$spec[1];$bx.Width=70;$bx.Padding=[System.Windows.Thickness]::new(4,2,4,2);$bx.Margin=[System.Windows.Thickness]::new(0,0,18,0)
+   [void]$r.Children.Add($tb);[void]$r.Children.Add($bx);$boxes+=$bx
+  }
+  [void]$sp.Children.Add($r);return ,$boxes}
+ $fmt={param($v) if([int]$v -ge 0){'{0:D3}' -f [int]$v}else{''}}
+ & $head (T '來源') (T '要複製哪幾個小節（BGM 軌不複製）。')
+ $sb=& $row (& $fmt $def.SrcFrom) (& $fmt $def.SrcTo)
+ & $head (T '貼到') (T '貼到哪幾個小節。「到」空白＝貼一次；範圍比來源長會重複貼滿，比來源短只貼前面幾個小節。')
+ $db=& $row (& $fmt $def.DstFrom) (& $fmt $def.DstTo)
+ $script:brUi2=@{SrcFrom=$sb[0];SrcTo=$sb[1];DstFrom=$db[0];DstTo=$db[1]}
+ $hint=New-Object System.Windows.Controls.TextBlock;$hint.Text=(T 'Note 位置完全照原本的格子（含 1/32、三連音）；BGM 軌不複製。可用 Ctrl+Z 一次復原。');$hint.TextWrapping='Wrap';$hint.MaxWidth=430;$hint.Foreground=(Brush '#9FB0DD');$hint.Margin=[System.Windows.Thickness]::new(0,0,0,8)
  [void]$sp.Children.Add($hint)
+ $res=New-Object System.Windows.Controls.TextBlock;$res.TextWrapping='Wrap';$res.MaxWidth=430;$res.Foreground=(Brush '#8FE3B0');$res.Margin=[System.Windows.Thickness]::new(0,0,0,4)
+ $err=New-Object System.Windows.Controls.TextBlock;$err.TextWrapping='Wrap';$err.MaxWidth=430;$err.Foreground=(Brush '#FF6B6B');$err.Margin=[System.Windows.Thickness]::new(0,0,0,8)
+ [void]$sp.Children.Add($res);[void]$sp.Children.Add($err)
+ $script:brUi2.Result=$res;$script:brUi2.Error=$err
+ $script:brParse={param($box) $v=-1;$s=$box.Text.Trim();if($s -eq ''){return -2};if(-not [int]::TryParse($s,[ref]$v) -or $v -lt 0 -or $v -gt 999){return -3};return $v}
+ $script:brRefresh={
+  $u=$script:brUi2;$a=& $script:brParse $u.SrcFrom;$z=& $script:brParse $u.SrcTo;$d=& $script:brParse $u.DstFrom;$e=& $script:brParse $u.DstTo
+  if($a -lt 0 -or $z -lt 0){$u.Result.Text='';return}
+  if($d -lt 0){$u.Result.Text=$(if($d -eq -2){(T '「貼到」空白：按「只複製」只會複製來源。')}else{''});return}
+  if($e -eq -3){$u.Result.Text=(T '請輸入 0–999 的小節號碼。');return}
+  $u.Result.Text=Get-BarPasteDescription $a $z $d $(if($e -ge 0){$e}else{-1})
+ }
+ # "to" filled in by the window follows "from" (same length as the source) until the user types in "to" itself
+ $script:brUi2.DstToAuto=($def.DstTo -ge 0);$script:brUi2.Setting=$false
+ $script:brSyncTo={
+  $u=$script:brUi2;if(-not $u.DstToAuto){return}
+  $a=& $script:brParse $u.SrcFrom;$z=& $script:brParse $u.SrcTo;$d=& $script:brParse $u.DstFrom
+  if($a -lt 0 -or $z -lt 0 -or $d -lt 0){return}
+  $u.Setting=$true;try{$u.DstTo.Text=('{0:D3}' -f ($d+[math]::Abs($z-$a)))}finally{$u.Setting=$false}
+ }
+ foreach($bx in @($sb[0],$sb[1],$db[0])){$bx.Add_TextChanged({UiSafe {$script:brUi2.Error.Text='';& $script:brSyncTo;& $script:brRefresh}})}
+ $db[1].Add_TextChanged({UiSafe {if(-not $script:brUi2.Setting){$script:brUi2.DstToAuto=$false};$script:brUi2.Error.Text='';& $script:brRefresh}})
+ & $script:brRefresh
  $btns=New-Object System.Windows.Controls.StackPanel;$btns.Orientation='Horizontal';$btns.HorizontalAlignment='Right'
  $script:barRangeResult=$null
- foreach($spec in @(@((T '✔ 確定'),'ok'),@((T '取消'),'cancel'))){
+ foreach($spec in @(@((T '只複製'),'copy','#3A4F7A'),@((T '✔ 貼上'),'paste','#3D4F9A'),@((T '取消'),'cancel','#3A4566'))){
   $b=New-Object System.Windows.Controls.Button;$b.Content=$spec[0];$b.Tag=$spec[1];$b.Padding=[System.Windows.Thickness]::new(14,6,14,6);$b.Margin=[System.Windows.Thickness]::new(8,0,0,0)
-  $b.Foreground=(Brush '#FFFFFF');$b.Background=(Brush $(if($spec[1] -eq 'ok'){'#3D4F9A'}else{'#3A4566'}))
+  $b.Foreground=(Brush '#FFFFFF');$b.Background=(Brush $spec[2])
   $b.Add_Click({param($sender,$args)
-   if([string]$sender.Tag -eq 'ok'){
-    $a=0;$z=0;$d=-1
-    if(-not [int]::TryParse($script:brFrom.Text.Trim(),[ref]$a) -or -not [int]::TryParse($script:brTo.Text.Trim(),[ref]$z) -or $a -lt 0 -or $z -lt 0 -or $a -gt 999 -or $z -gt 999){[System.Windows.MessageBox]::Show((T '請輸入 0–999 的小節號碼。'))|Out-Null;return}
-    if($script:brDst.Text.Trim()){if(-not [int]::TryParse($script:brDst.Text.Trim(),[ref]$d) -or $d -lt 0 -or $d -gt 999){[System.Windows.MessageBox]::Show((T '請輸入 0–999 的小節號碼。'))|Out-Null;return}}
-    $script:barRangeResult=@{From=$a;To=$z;Dest=$d}
+   $u=$script:brUi2;$kind=[string]$sender.Tag
+   if($kind -ne 'cancel'){
+    $bad=$null;$a=& $script:brParse $u.SrcFrom;$z=& $script:brParse $u.SrcTo
+    if($a -lt 0){$bad=$u.SrcFrom}elseif($z -lt 0){$bad=$u.SrcTo}
+    $d=-1;$e=-1
+    if(-not $bad -and $kind -eq 'paste'){
+     $d=& $script:brParse $u.DstFrom;$e=& $script:brParse $u.DstTo
+     if($d -lt 0){$bad=$u.DstFrom}elseif($e -eq -3){$bad=$u.DstTo}
+     elseif($e -ge 0 -and $e -lt $d){$bad=$u.DstTo}
+    }
+    if($bad){
+     $u.Error.Text=$(if([object]::ReferenceEquals($bad,$u.DstFrom) -and $bad.Text.Trim() -eq ''){(T '請在「貼到：從小節」輸入要貼到的小節（0–999）。')}elseif([object]::ReferenceEquals($bad,$u.DstTo) -and $e -ge 0){(T '「貼到」的「到」不能比「從」小。')}else{(T '請輸入 0–999 的小節號碼。')})
+     $null=$bad.Focus();$bad.SelectAll();return
+    }
+    $script:barRangeResult=@{Kind=$kind;From=$a;To=$z;Dest=$d;DestTo=$(if($e -ge 0){$e}else{-1})}
    }
    [System.Windows.Window]::GetWindow($sender).Close()
   })
@@ -10528,24 +10712,54 @@ function Show-BarRangeCopyDialog([int]$bar) {
  }
  [void]$sp.Children.Add($btns)
  $dlg.Content=$sp
- $null=$script:brFrom.Focus()
+ $null=$sb[0].Focus()
  [void]$dlg.ShowDialog()
  $r=$script:barRangeResult
  if(-not $r){return}
- if(Copy-BarRange ([int]$r.From) ([int]$r.To)){if([int]$r.Dest -ge 0){Paste-WholeBar ([int]$r.Dest)}}
+ if($r.Kind -eq 'copy'){[void](Copy-BarRange ([int]$r.From) ([int]$r.To) -Loud);return}
+ [void](Invoke-BarRangePaste ([int]$r.From) ([int]$r.To) ([int]$r.Dest) ([int]$r.DestTo))
 }
-function Show-BarHighlight([int]$bar) {
+function Show-BarHighlight([int]$bar,[int]$endBar=-1) {
  try{
-  $y0=(Get-PlaybackJudgeY)-([double]$bar+1.0-(Get-ViewOriginBar))*[double]$script:barHeight+(Get-BarLineHalfCell ($bar+1))
-  $r=New-Object System.Windows.Shapes.Rectangle
-  $r.Width=[math]::Max(0.0,[double]$Chart.ActualWidth-54.0);$r.Height=[double]$script:barHeight
-  $r.Fill=(Brush '#2E5BFF');$r.Opacity=0.18;$r.Stroke=(Brush '#7FA2FF');$r.StrokeThickness=1;$r.IsHitTestVisible=$false
-  [System.Windows.Controls.Canvas]::SetLeft($r,54.0);[System.Windows.Controls.Canvas]::SetTop($r,$y0)
-  [void]$Chart.Children.Add($r);return $r
+  if($endBar -lt $bar){$endBar=$bar}
+  $rc=Get-BarHighlightRect $bar $endBar
+  $bd=New-Object System.Windows.Controls.Border
+  $bd.Width=[math]::Max(0.0,[double]$Chart.ActualWidth-54.0);$bd.Height=[double]$rc.Height
+  $bd.Background=(Brush '#2E2E5BFF');$bd.BorderBrush=(Brush '#7FA2FF');$bd.BorderThickness=[System.Windows.Thickness]::new(1);$bd.IsHitTestVisible=$false
+  $lb=New-Object System.Windows.Controls.TextBlock
+  $lb.Text=$(if($endBar -gt $bar){(T '小節 {0:D3}～{1:D3}') -f $bar,$endBar}else{(T '小節 {0:D3}') -f $bar})
+  $lb.FontSize=11;$lb.Foreground=(Brush '#DCE6FF');$lb.Background=(Brush '#CC1A2A5A');$lb.Padding=[System.Windows.Thickness]::new(4,1,4,1)
+  # top-left of the highlight; kept on screen when the top of the bar is scrolled out of view
+  $lbTop=[math]::Max(2.0,[math]::Min([double]$rc.Height-18.0,2.0-[double]$rc.Top))
+  $lb.HorizontalAlignment='Left';$lb.VerticalAlignment='Top';$lb.Margin=[System.Windows.Thickness]::new(2,$lbTop,0,0)
+  $bd.Child=$lb
+  [System.Windows.Controls.Canvas]::SetLeft($bd,54.0);[System.Windows.Controls.Canvas]::SetTop($bd,[double]$rc.Top)
+  [void]$Chart.Children.Add($bd);return $bd
  }catch{return $null}
-}function Show-SelectionMenu($point){
+}
+function Set-BarMenuHighlight([int]$from,[int]$to) {
+ try{if($script:barMenuHighlight){[void]$Chart.Children.Remove($script:barMenuHighlight)}}catch{}
+ $script:barMenuHighlight=Show-BarHighlight $from $to
+}
+function Show-BarPasteResult([int]$from,[int]$to) {
+ # bring the start of the target into view (only when it is not visible) and flash the target bars for about 1.5 s
+ $visTop=[double]$script:topBar+(Get-PlaybackJudgeY)/[double]$script:barHeight
+ if([double]$from -lt [double]$script:topBar -or ([double]$from+1.0) -gt $visTop){
+  $script:playbackViewBar=$null
+  $script:topBar=[double][math]::Max(0.0,[math]::Min([double]$ChartScroll.Maximum,[double]$from-0.25))
+  Draw-Chart
+ }
+ $hl=Show-BarHighlight $from $to
+ if(-not $hl){return}
+ $tm=New-Object System.Windows.Threading.DispatcherTimer;$tm.Interval=[TimeSpan]::FromMilliseconds(1500)
+ $tm.Tag=$hl
+ $tm.Add_Tick({param($s,$e) try{$s.Stop();[void]$Chart.Children.Remove($s.Tag)}catch{}})
+ $tm.Start()
+}
+function Show-SelectionMenu($point){
  $menu=New-Object System.Windows.Controls.ContextMenu
- foreach($spec in @(@((T '複製'),'Copy'),@((T '剪下'),'Cut'),@((T '貼上'),'Paste'),@((T '刪除'),'Delete'))){
+ $pasteHead=$(if($script:clipboard.Count -gt 0){(T '貼上框選的 Note（{0} 個）') -f $script:clipboard.Count}else{T '貼上'})
+ foreach($spec in @(@((T '複製'),'Copy'),@((T '剪下'),'Cut'),@($pasteHead,'Paste'),@((T '刪除'),'Delete'))){
   $item=New-Object System.Windows.Controls.MenuItem
   $item.Header=[string]$spec[0];$item.Tag=[string]$spec[1]
   $item.IsEnabled= if($item.Tag -eq 'Paste'){$script:clipboard.Count -gt 0}else{$script:selection.Count -gt 0}
@@ -10577,22 +10791,33 @@ function Show-BarHighlight([int]$bar) {
   }
   [void]$menu.Items.Add($srm)
  }
- $barNo=-1;if($script:pasteCursor){$barNo=[int]$script:pasteCursor.Bar}
- $menuBar=$barNo;if($null -ne $script:menuBar -and [int]$script:menuBar -ge 0){$menuBar=[int]$script:menuBar}
+ # Everything in this menu works on the HIGHLIGHTED bar (the bar the pointer is inside).
+ # Cut lines and anchors keep the nearest grid point, clamped into that bar.
+ $menuBar=-1;if($script:pasteCursor){$menuBar=[int]$script:pasteCursor.Bar}
+ if($null -ne $script:menuBar -and [int]$script:menuBar -ge 0){$menuBar=[int]$script:menuBar}
+ if($script:pasteCursor -and $menuBar -ge 0){$script:pasteCursor=Get-MenuCellInBar $script:pasteCursor $menuBar}
+ $barNo=$menuBar
+ $menuOnSel=[bool]$script:menuOnSelection
  if($barNo -ge 0){
   [void]$menu.Items.Add((New-Object System.Windows.Controls.Separator))
   $ci=New-Object System.Windows.Controls.MenuItem;$ci.Header=((T '複製整段小節 NOTE（小節 {0:D3}）') -f $menuBar);$ci.Tag=('CopyBar:'+$menuBar)
   $pi=New-Object System.Windows.Controls.MenuItem;$pi.Tag=('PasteBar:'+$menuBar)
-  $spn=Get-BarClipboardSpan
-  if($spn -gt 1){$pi.Header=((T '貼上 {0} 個小節（到小節 {1:D3}–{2:D3}）') -f $spn,$menuBar,[math]::Min(999,$menuBar+$spn-1))}else{$pi.Header=((T '貼上整段小節（到小節 {0:D3}）') -f $menuBar)}
-  $pi.IsEnabled=[bool]$script:barClipboard
   $ri=New-Object System.Windows.Controls.MenuItem;$ri.Header=(T '📋 指定小節範圍複製／貼上…');$ri.Tag=('RangeBar:'+$menuBar)
+  if($menuOnSel){$ri.Tag=('RangeBarSel:'+$menuBar)}
+  $spn=Get-BarClipboardSpan
+  if($script:barClipboard){
+   $cb=[int]$script:barClipboard.Bar;$pEnd=[math]::Min(999,$menuBar+$spn-1)
+   $pi.Header=((T '貼上小節 {0}（到小節 {1}）') -f (Format-BarSpanText $cb ($cb+$spn-1)),(Format-BarSpanText $menuBar $pEnd))
+   $pi.Add_MouseEnter({param($s,$e) try{$pp=([string]$s.Tag).Split(':');$b=[int]$pp[1];Set-BarMenuHighlight $b ([math]::Min(999,$b+(Get-BarClipboardSpan)-1))}catch{}})
+   $pi.Add_MouseLeave({param($s,$e) try{$pp=([string]$s.Tag).Split(':');$b=[int]$pp[1];Set-BarMenuHighlight $b $b}catch{}})
+  }else{$pi.Header=(T '貼上整段小節（尚未複製小節）')}
+  $pi.IsEnabled=[bool]$script:barClipboard
   foreach($bi in @($ci,$pi,$ri)){
    $bi.Add_Click({param($sender,$args)
     UiSafe {
      $parts=([string]$sender.Tag).Split(':');$bn=[int]$parts[1]
      $script:pasteCursor=$null
-     if($parts[0] -eq 'CopyBar'){Copy-WholeBar $bn}elseif($parts[0] -eq 'RangeBar'){Show-BarRangeCopyDialog $bn}else{Paste-WholeBar $bn}
+     if($parts[0] -eq 'CopyBar'){Copy-WholeBar $bn}elseif($parts[0] -eq 'RangeBar'){Show-BarRangeCopyDialog $bn $false}elseif($parts[0] -eq 'RangeBarSel'){Show-BarRangeCopyDialog $bn $true}else{[void](Paste-WholeBar $bn)}
      $script:pasteCursor=$null
     }
    })
@@ -10651,7 +10876,7 @@ function Show-BarHighlight([int]$bar) {
  }
  $script:barMenuHighlight=$null
  if($menuBar -ge 0){$script:barMenuHighlight=Show-BarHighlight $menuBar}
- $menu.Add_Closed({ try{if($script:barMenuHighlight){[void]$Chart.Children.Remove($script:barMenuHighlight)}}catch{};$script:barMenuHighlight=$null })
+ $menu.Add_Closed({ try{if($script:barMenuHighlight){[void]$Chart.Children.Remove($script:barMenuHighlight)}}catch{};$script:barMenuHighlight=$null;$script:menuOnSelection=$false })
  $menu.PlacementTarget=$Chart
  $menu.Placement='MousePoint'
  $menu.IsOpen=$true
@@ -11092,14 +11317,15 @@ function Draw-ChartCore {
   if($playingViewport){$y=$judgeY+($playBar-$bar)*$barHeight+$halfCell}
   else{$y=$judgeY+($origin-$bar)*$barHeight+$halfCell}
   $ysBar.Add($y)
-  Txt ('{0:D3}' -f $bar) 6 ($y+5) '#70DCEC' 11
+  # bar number sits just ABOVE its own start line, inside its own bar (the bar a right-click there highlights)
+  Txt ('{0:D3}' -f $bar) 6 (Get-BarLabelTop $y) '#70DCEC' 11
   if($bpmMarks.ContainsKey($bar)){
    $bang=New-Object System.Windows.Controls.TextBlock
    $bang.Text='!';$bang.Foreground=(Brush '#FF3B3B');$bang.FontSize=14;$bang.FontWeight=[System.Windows.FontWeights]::Bold
    $bang.Width=14;$bang.TextAlignment='Center';$bang.Background=(Brush '#01000000')
    $bang.ToolTip=(Format-BpmMarkTip $bar $bpmMarks[$bar])
    [System.Windows.Controls.ToolTipService]::SetInitialShowDelay($bang,150)
-   [System.Windows.Controls.Canvas]::SetLeft($bang,32);[System.Windows.Controls.Canvas]::SetTop($bang,[math]::Round($y+2+$script:drawYOffset))
+   [System.Windows.Controls.Canvas]::SetLeft($bang,32);[System.Windows.Controls.Canvas]::SetTop($bang,[math]::Round((Get-BarLabelTop $y)-2+$script:drawYOffset))
    [void]$script:drawTarget.Children.Add($bang)
    $bpmBb=$null;if($script:bpmMarkMap){$bpmBb=$script:bpmMarkMap.BarBeats}
    $lastLy=[double]::NaN
@@ -15307,7 +15533,7 @@ $Chart.Add_MouseDown({param($s,$e)
    $script:lastTarget=$target
    $hit=Get-HitNote $p
    $script:dragPreviewSlots=0
-   if($e.ChangedButton -eq [System.Windows.Input.MouseButton]::Right){$script:pasteCursor=$target;$script:menuBar=Get-BarFromPoint $p}
+   if($e.ChangedButton -eq [System.Windows.Input.MouseButton]::Right){$script:pasteCursor=$target;$script:menuBar=Get-BarFromPoint $p;$script:menuOnSelection=[bool]($hit -and (Contains-Selected $hit) -and $script:selection.Count -ge 2)}
    if($e.ChangedButton -eq [System.Windows.Input.MouseButton]::Right){
     if($hit -and -not (Contains-Selected $hit)){Clear-Selection;[void]$script:selection.Add($hit);Draw-Chart}
     Show-SelectionMenu $p

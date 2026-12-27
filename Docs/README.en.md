@@ -129,7 +129,7 @@ Click a title to open it.
 
 <br>
 
-- **Whole-bar copy / paste** (select mode, right-click) uses the bar under the mouse, highlighted while the menu is open. "📋 Copy / paste a bar range…" takes a source range and a target bar, several bars at once; exact positions (1/32, triplets) are kept and the BGM lane is not copied. Pasted Notes are no longer left selected, so a click right after the paste cannot drag them away.
+- **Whole-bar copy / paste** (select mode, right-click): every bar item in the menu uses the highlighted bar under the mouse (its number is shown at the top left of the highlight, the same as the number in the grid). "📋 Copy / paste a bar range…" has a Source and a Paste to section and shows the result as you type; a longer target repeats the source, a shorter one takes only the first bars. Exact positions (1/32, triplets) are kept and the BGM lane is not copied. If a paste would change nothing, you are told so and no undo step is added. Pasted Notes are not left selected, so a click right after the paste cannot drag them away.
 - **Dragging a selection**: up / down moves only after one whole grid cell (less is a click); left / right moves into another drum lane after one whole lane width. The selection keeps its layout and stops at LC / RD; it never enters the BGM or accompaniment lanes. Notes that change lane become notes of that lane (open hi-hat dragged to SN becomes snare). One Ctrl+Z undoes it.
 - **Saving**: overwriting the original asks one question only; the old file is kept as `_editor\<chart>.dtx.bak` and `#BGMADJUST` is kept as it is.
 - **The current BGM** is marked in the left sound list with a yellow frame and a small "BGM" tag.
@@ -333,10 +333,9 @@ Get-ChildItem -Recurse | Unblock-File
 
 ## Virus scan
 
-- The released ZIP was scanned on VirusTotal: **only 1 of 64 antivirus engines (Huorong) flagged it**, and we consider that a false positive. Results can change later; see the [latest scan report](https://www.virustotal.com/gui/file/bf2e6b53d45841fdb2c263534dbc20a4c9dac6031fe4d1b04a848aa928247dd4).
+- Every released ZIP is scanned on VirusTotal; the scan report and the SHA256 are on the [release page](https://github.com/Alvinfang3333/DTX-chart-editor/releases). An earlier v0.9.5 build on 2026-12-27 was flagged by 1 of 64 antivirus engines (Huorong), which we consider a false positive.
 - Everything is readable source code; the only binary is the official NAudio file.
 - The editor itself never goes online and needs no administrator rights.
-- SHA256 of the ZIP: `bf2e6b53d45841fdb2c263534dbc20a4c9dac6031fe4d1b04a848aa928247dd4`
 
 <details>
 <summary><b>Why is it flagged, and how can I check it myself?</b></summary>

@@ -3,10 +3,19 @@
 [English](Docs/README.en.md)
 
 DTXMania（4.19／NX）用的 DTX 鼓譜編輯器（Windows 10/11、Windows PowerShell 5.1、WPF）。**BETA：請用譜面副本編輯。**
+<img width="1905" height="973" alt="ScreenHunter 337" src="https://github.com/user-attachments/assets/5a9aa8cf-5ff4-4965-9dd6-0ac007e4ddcb" />![Uploading ScreenHunter 338.jpg…]()
+
 
 作者：一條海參。本程式由 Claude（Anthropic 的 AI）協助製作。
 
-**v0.9.5 新功能**：RD（Ride）獨立一軌，並可一鍵切換 CY／RD 合併（9 軌）或分離（10 軌）的顯示；🎚 音效調整可停靠在譜面旁邊；〰 波形改用低音頻，來源可選 BGM、任一音檔或 MusicXML 的貝斯聲部，音檔可當「參考音軌」一起播放（有參考靜音，不會存進譜面）；📤 匯出 MusicXML（易讀／精確兩種模式）；🎮 預覽可選 DTXMania 4.19 或 NX；自動備份與當機後還原；試聽暫存檔自動清理；開檔和復原更快；窄視窗的工具列與標題列不再重疊。
+**v0.9.5 新功能**：RD（Ride）獨立一軌，並可一鍵切換 CY／RD 合併（9 軌）或分離（10 軌）的顯示；<img width="122" height="241" alt="圖片" src="https://github.com/user-attachments/assets/674d076a-e609-4df2-a716-424037e0d2b8" />
+
+🎚 音效調整可停靠在譜面旁邊；〰 波形改用低音頻，來源可選 BGM、任一音檔或 MusicXML 的貝斯聲部，音檔可當「參考音軌」一起播放（有參考靜音，不會存進譜面）<img width="1173" height="523" alt="ScreenHunter 339" src="https://github.com/user-attachments/assets/d7d3352d-fa98-474f-a465-d22ed88cbec3" />
+
+；📤 匯出 MusicXML（易讀／精確兩種模式）；🎮 預覽可選 DTXMania 4.19 或 NX；自動備份與當機後還原；試聽暫存檔自動清理；開檔和復原更快；窄視窗的工具列與標題列不再重疊。<img width="592" height="568" alt="ScreenHunter 340" src="https://github.com/user-attachments/assets/0198f6a9-e945-4170-9f2f-5c967c277482" />
+
+
+
 
 ## 安裝需求
 
